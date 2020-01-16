@@ -8,35 +8,37 @@ We extract events from written text using the rule-based event extraction framew
     <th colspan=4>Mention</th>
   </tr>
   <tr>
-    <th>Class</th>
-    <th>Trigger<sup>+</sup></th>
+    <th>Relation label</th>
     <th>Arguments</th>
-    <th>Label</th>
+    <th>Example</th>
+    
   </tr>
   <tr>
-    <td>Relation<br>Event</td>
-    <td>TextBound</td>
-    <td>Variable<br>Definition</td>
     <td>Definition</td>
+    <td>Variable<br>Definition</td>
+    <td>[[https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/DefinitionExample.png|alt=Definition Image]]</td>
+
+
+    
   </tr>
   <tr>
-    <td>Relation<br>Event</td>
-    <td>TextBound</td>
-    <td>Variable<br>Unit</td>
     <td>Unit</td>
+    <td>Variable<br>Unit</td>
+     <td>[[https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/UnitExample.png|alt=Unit Image]]</td>
   </tr>
   <tr>
-    <td>Relation<br>Event</td>
-    <td>TextBound</td>
-    <td>Variable<br>Value</td>
     <td>Parameter Setting</td>
+    <td>Variable<br>Value</td>
+    <td>[[https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/ParamSettingExample.png|alt=Parameter Setting Image]]</td>
   </tr>
   <tr>
-    <td>Relation<br>Event</td>
-    <td>TextBound</td>
-    <td>Variable<br>ValueMost<br>ValueLeast</td>
     <td>Parameter Setting Interval</td>
+    <td>Variable<br>ValueMost<br>ValueLeast</td>
+    <td>[[https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/ParamSettingIntervalExample.png|alt=Parameter Setting Interval Image]]</td>
+  </tr>
+
   </tr>
 
 </table>
 <sup>+</sup> A trigger is a word or a phrase that is used in a rule-based system to identify an event.
+
