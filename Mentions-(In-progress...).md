@@ -8,7 +8,7 @@ We extract events from written text using the rule-based event extraction framew
     <th colspan=4>Mention</th>
   </tr>
   <tr>
-    <th>Relation label</th>
+    <th>Relation Label</th>
     <th>Arguments</th>
     <th>Example</th>
     
