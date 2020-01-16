@@ -15,7 +15,7 @@ We extract events from written text using the rule-based event extraction framew
   </tr>
   <tr>
     <td>Definition</td>
-    <td>Variable<br>Definition</td>
+    <td>variable<br>definition</td>
     <td>[[https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/DefinitionExample.png|alt=Definition Image]]</td>
 
 
@@ -23,17 +23,17 @@ We extract events from written text using the rule-based event extraction framew
   </tr>
   <tr>
     <td>Unit</td>
-    <td>Variable<br>Unit</td>
+    <td>variable<br>unit</td>
      <td>[[https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/UnitExample.png|alt=Unit Image]]</td>
   </tr>
   <tr>
     <td>Parameter Setting</td>
-    <td>Variable<br>Value</td>
+    <td>variable<br>value</td>
     <td>[[https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/ParamSettingExample.png|alt=Parameter Setting Image]]</td>
   </tr>
   <tr>
     <td>Parameter Setting Interval</td>
-    <td>Variable<br>ValueMost<br>ValueLeast</td>
+    <td>variable<br>valueMost<br>valueLeast</td>
     <td>[[https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/ParamSettingIntervalExample.png|alt=Parameter Setting Interval Image]]</td>
   </tr>
 
