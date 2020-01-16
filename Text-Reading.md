@@ -5,11 +5,6 @@ It can be started up directly from the command line in one fell swoop
 ```bash
 > sbt webapp/run
 ```
-or from within `sbt` with
-```bash
-> sbt
-sbt:eidos> webapp/run
-```
 
 `sbt` may take several minutes to bring up the application, especially the first time, as various
 dependencies are downloaded and the reader itself is compiled.  Numerous logging messages should keep
