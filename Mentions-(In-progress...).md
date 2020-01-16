@@ -14,7 +14,7 @@ We extract events from written text using the rule-based event extraction framew
   <tr>
     <td>Definition</td>
     <td>variable<br>definition</td>
-    <td>[[https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/DefinitionExample.png|alt=Definition Image]]</td>
+    <td><img src="https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/DefinitionExample.png" alt="Definition Image" width="450"/></td>
 
 
     
@@ -22,17 +22,17 @@ We extract events from written text using the rule-based event extraction framew
   <tr>
     <td>Unit</td>
     <td>variable<br>unit</td>
-     <td>[[https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/UnitExample.png|alt=Unit Image]]</td>
+     <td><img src="https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/UnitExample.png" alt="Unit Image" width="350"/></td>
   </tr>
   <tr>
     <td>Parameter Setting</td>
     <td>variable<br>value</td>
-    <td>[[https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/ParamSettingExample.png|alt=Parameter Setting Image]]</td>
+    <td><img src="https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/ParamSettingExample.png" alt="Parameter Setting Image" width="800"/></td>
   </tr>
   <tr>
     <td>Parameter Setting Interval</td>
     <td>variable<br>valueMost<br>valueLeast</td>
-    <td>[[https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/ParamSettingIntervalExample.png|alt=Parameter Setting Interval Image]]</td>
+    <td><img src="https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/ParamSettingIntervalExample.png" alt="Parameter Setting Interval Image" width="700"/></td>
   </tr>
 
   </tr>
