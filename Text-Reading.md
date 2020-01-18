@@ -58,6 +58,6 @@ Further, if you have a set of predefined entities (e.g., a gazetteer), you can p
 > curl \
   --header "Content-Type: application/json"  \
   --request POST \
-  --data '{"text":"where rain is the average rainfall in the valley", "entities":["RAIN"]}' \
+  --data '{"text":"where rain is the average rainfall in the valley", "entities":["rain"]}' \
   http://localhost:9000/process_text
 ```
