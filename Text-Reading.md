@@ -61,3 +61,5 @@ Further, if you have a set of predefined entities (e.g., a gazetteer), you can p
   --data '{"text":"where rain is the average rainfall in the valley", "entities":["rain"]}' \
   http://localhost:9000/process_text
 ```
+
+Variables found in this way will have the label `VariableGazetteer`.
