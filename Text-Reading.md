@@ -49,3 +49,15 @@ Using `CURL` we can do the same with:
   --data '{"text": "where LAI is the simulated leaf area index"}' \
   http://localhost:9000/process_text
 ```
+
+#### Reading with predefined entities
+
+Further, if you have a set of predefined entities (e.g., a gazetteer), you can pass them to the webservice as a list of strings and the reader will incorporate them.  
+
+```bash
+> curl \
+  --header "Content-Type: application/json"  \
+  --request POST \
+  --data '{"text":"where rain is the average rainfall in the valley", "entities":["RAIN"]}' \
+  http://localhost:9000/process_text
+```
