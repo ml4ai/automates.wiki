@@ -63,3 +63,19 @@ Further, if you have a set of predefined entities (e.g., a gazetteer), you can p
 ```
 
 Variables found in this way will have the label `VariableGazetteer`.
+
+
+#### Grounding mentions to the Scientific Variables Ontology 
+
+Mentions extracted with the `process_text` endpoint described above can be grounded to the Scientific Variables Ontology (http://www.geoscienceontology.org/). Currently, SVO grounding is based on string matching. You can ground mentions by using `CURL` with the webapp running:
+
+```bash
+> curl \ 
+  --header "Content-type: text/plain" \
+  --request POST \
+  --data '<mentions_json_string>' \
+  http://localhost:9000/groundMentions
+```
+
+To make the post request, replace the `<mentions_json_string>` placeholder with the json string produced by the `process_text` endpoint. The (stringified) json has to have the 'documents' and 'mentions' keys to run correctly (the endpoint takes care of that). 
+
