@@ -74,7 +74,7 @@ Mentions extracted with the `process_text` endpoint described above can be groun
   --header "Content-type: text/plain" \
   --request POST \
   --data '<mentions_json_string>' \
-  http://localhost:9000/groundMentions
+  http://localhost:9000/groundMentionsToSVO
 ```
 
 To make the post request, replace the `<mentions_json_string>` placeholder with the json string produced by the `process_text` endpoint. The (stringified) json has to have the 'documents' and 'mentions' keys to run correctly (the endpoint takes care of that). 
