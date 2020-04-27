@@ -11,8 +11,8 @@ TBD
 
 ### 1.2. Technical Overview
 
-Input: Fortran source code
-Output: Extracted comments, as a Python data structure
+* Input: Fortran source code
+* Output: Extracted comments, as a Python data structure
 
 The get_comments tool extracts comments from the source code into a form suitable for subsequent analysis.  It currently returns a dictionary that maps each subprogram name p in the input file to a dictionary that holds source comments associated with the head, neck, and foot of p.  Here, "head" refers to the point immediately preceding the declaration of the subprogram; "neck" refers to the point immediately after the subprogram declaration and before any declarations or code in the subprogram body; and "foot" refers to the point immediately after the end of the subprogram and before the next subprogram (if any) or the end of the file.  This is illustrated in Figure 1.
 
@@ -22,8 +22,10 @@ Figure 1: Comments extracted by the get_comments tool
 ## 2. Program Translation: f2grfn
 ### 2.1. Usage
 F2grfn tool can be used in two ways.
-A standalone F2grfn python executable script can be run directly to process Fortran source files all the way up to AIR intermediate representation.
-f2grfn_standalone.py script is located under `delphi/script` directory.
+
+* A standalone F2grfn python executable script can be run directly to process Fortran source files all the way up to AIR intermediate representation.
+* f2grfn_standalone.py script is located under `delphi/script` directory.
+
 The script is recommended to run in the delphi directory as it is the root directory of the project so that the tool can scan entire Fortran files under the root and its subdirectories to generate a module log file, which holds all the necessary information about the modules. The basic command-line to run the tool is as below:
 ```
 $ python3.7 f2grfn_standalone.py -f <fortran_file>
