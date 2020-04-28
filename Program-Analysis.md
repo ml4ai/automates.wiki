@@ -50,10 +50,11 @@ The f2grfn tool parses the source code to be analyzed, constructs an intermediat
 
 #### 2.2.1. Organization
 Conceptually, f2grfn is structured as a pipeline consisting of the following components:
-A preprocessor that processes the input code to work around problems in the Open Fortran Parser (OFP) module used to parse the Fortran code.
-A parser that translates the input program into a collection of abstract syntax trees (ASTs) for its constituent components.  f2grfn currently uses the open-source OpenFortranParser (OFP) tool for this, but in principle any parser capable of handling Fortran code would be suitable.
-A rectifier that performs tree-to-tree transformations on the ASTs produced by OFP to regularize the representation and simplify subsequent processing.
-A translator that maps the ASTs obtained from the rectified ASTs obtained from the rectifier to the AIR output used by subsequent analyses.
+
+1) A *preprocessor* that processes the input code to work around problems in the Open Fortran Parser (OFP) module used to parse the Fortran code.
+2) A *parser that* translates the input program into a collection of abstract syntax trees (ASTs) for its constituent components.  f2grfn currently uses the open-source [OpenFortranParser](https://github.com/OpenFortranProject/open-fortran-parser) (OFP) tool for this, but in principle any parser capable of handling Fortran code would be suitable.
+3) A *rectifier* that performs tree-to-tree transformations on the ASTs produced by OFP to regularize the representation and simplify subsequent processing.
+4) A *translator* that maps the ASTs obtained from the rectified ASTs obtained from the rectifier to the AIR output used by subsequent analyses.
 
 #### 2.2.2. Preprocessor
 
