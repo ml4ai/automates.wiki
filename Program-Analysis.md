@@ -24,7 +24,7 @@ Figure 1: Comments extracted by the get_comments tool
 The f2grfn tool can be invoked in two ways: (1) as a standalone tool invoked from the command-line, and (2) as a library that can be invoked from within a program.
 
 #### 2.1.1. Command-line Invocation
-The command-line invocation is via a Python script `f2grfn_standalone.py` that is located in the directory `delphi/script`.  It processes Fortran source files all the way up to AIR intermediate representation.
+The command-line invocation is via a Python script `f2grfn_standalone.py` located in the directory `delphi/script`.  It processes Fortran source files all the way up to AIR intermediate representation.
 
 ```
 $ python3.7 f2grfn_standalone.py -f <fortran_file>
@@ -41,10 +41,9 @@ Options:
 ```
 
 #### 2.1.2. Invocation from a Program
-`fortran_to_grfn`, a main function of `f2grfn.py`, can be embedded in another program.
-There are only two functions that the users have to add to their program.
-`fortran_to_grfn`: This function translates Fortran source file to Python IR and all the way up to AIR for any module files that the input Fortran file uses. Then, it returns the translated Python IR in a string to the caller.
-`generate_grfn`: This function translates Python IR to AIR intermediate representation. It requires a Python IR in a string that the `fortran_to_grfn` function translates to.
+`f2grfn` can be invoked from a program via the following functions: 
+- `fortran_to_grfn`: This function translates Fortran source file to Python IR and all the way up to AIR for any module files that the input Fortran file uses. Then, it returns the translated Python IR in a string to the caller.
+- `generate_grfn`: This function translates Python IR to AIR intermediate representation. It requires a Python IR in a string that the `fortran_to_grfn` function translates to.
 
 ### 2.2. Technical Overview
 The f2grfn tool parses the source code to be analyzed, constructs an intermediate representation of the input code, and translates this to the AIR intermediate representation.  
