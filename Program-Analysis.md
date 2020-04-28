@@ -90,8 +90,8 @@ An important AST normalization step performed by the rectifier is the eliminatio
 
 #### 2.2.5  XML-to-AIR Translator
 
-**Input:** AST in XML format
-**Output:** AutoMATES Intermediate Representation (AIR)
+ **Input:** AST in XML format
+ **Output:** AutoMATES Intermediate Representation (AIR)
 
 After the original XML produced by the OFP has been cleaned up, the resulting XML AST is used to create the AutoMATES Intermediate Representation (AIR) of the original Fortran file. This is a multi-step process which involves the following steps:
 
