@@ -21,16 +21,17 @@ Figure 1: Comments extracted by the get_comments tool
 
 ## 2. Program Translation: f2grfn
 ### 2.1. Usage
-F2grfn tool can be used in two ways.
+The f2grfn tool can be invoked in two ways: (1) as a standalone tool invoked from the command-line, and (2) as a library that can be invoked from within a program.
 
-* A standalone F2grfn python executable script can be run directly to process Fortran source files all the way up to AIR intermediate representation.
-* f2grfn_standalone.py script is located under `delphi/script` directory.
+#### 2.1.1. Command-line Invocation
+The command-line invocation is via a Python script `f2grfn_standalone.py` that is located in the directory `delphi/script`.  It processes Fortran source files all the way up to AIR intermediate representation.
 
-The script is recommended to run in the delphi directory as it is the root directory of the project so that the tool can scan entire Fortran files under the root and its subdirectories to generate a module log file, which holds all the necessary information about the modules. The basic command-line to run the tool is as below:
 ```
 $ python3.7 f2grfn_standalone.py -f <fortran_file>
 ```
-For the compatibility issue, the tool requires a minimum of Python version 3.7.
+
+This script should be run in the `delphi` directory. It requires Python version >= 3.7.
+
 Options:
 ```
 -f : Set input Fortran file
@@ -39,6 +40,7 @@ Options:
 -m : Set name of the module log file (Default: modFileLog.json).
 ```
 
+#### 2.1.2. Invocation from a Program
 `fortran_to_grfn`, a main function of `f2grfn.py`, can be embedded in another program.
 There are only two functions that the users have to add to their program.
 `fortran_to_grfn`: This function translates Fortran source file to Python IR and all the way up to AIR for any module files that the input Fortran file uses. Then, it returns the translated Python IR in a string to the caller.
