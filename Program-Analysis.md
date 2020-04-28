@@ -86,12 +86,12 @@ f2grfn uses the Open Fortran Parser (OFP) to transform Fortran source code to an
 Our experiments indicate that—possibly due to idiosyncracies in legacy Fortran syntax—the ASTs produced by OFP can have weirdnesses that complicate downstream processing.  The function of the rectify module is to transform the ASTs obtained from OFP in order to normalize them and make their structure more regular and predictable, so as to simplify their subsequent processing.  An additional function is to separate the XML-to-AIR translation from particular characteristics of OFP's output ASTs, to make it easier to replace OFP with other Fortran parsers in the future.
 An important AST normalization step performed by the rectifier is the elimination GOTO statements, which have no analog in either Python or AIR.  For this we implement an appropriate subset of the GOTO-eliminating AST transformations described in the following paper:
 
-    Ana M. Erosa and Laurie J. Hendren.  "Taming Control Flow: A Structured Approach to Eliminating Goto Statements".  Proceedings of 1994 IEEE International Conference on Computer Languages (ICCL'94). IEEE, 1994.
+> Ana M. Erosa and Laurie J. Hendren.  "Taming Control Flow: A Structured Approach to Eliminating Goto Statements".  Proceedings of 1994 IEEE International Conference on Computer Languages (ICCL'94). IEEE, 1994.
 
 #### 2.2.5  XML-to-AIR Translator
 
-* Input: AST in XML format
-* Output: AutoMATES Intermediate Representation (AIR)
+**Input:** AST in XML format
+** Output:** AutoMATES Intermediate Representation (AIR)
 
 After the original XML produced by the OFP has been cleaned up, the resulting XML AST is used to create the AutoMATES Intermediate Representation (AIR) of the original Fortran file. This is a multi-step process which involves the following steps:
 
