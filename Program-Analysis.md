@@ -34,10 +34,10 @@ This script should be run in the `delphi` directory. It requires Python version 
 
 Options:
 ```
--f : Set input Fortran file
--d : Set target directory to save generated intermediate files (Default: current directory).
--r : Set root directory to begin scanning (Default: Current directory).
--m : Set name of the module log file (Default: modFileLog.json).
+-f filename : filename is the input Fortran file
+-d dirname : dirname is the target directory to save generated intermediate files (default: current directory).
+-r dirname : dirname is the root directory to begin scanning (Default: current directory).
+-m filename : filename is the name of the module log file (Default: modFileLog.json).
 ```
 
 #### 2.1.2. Invocation from a Program
