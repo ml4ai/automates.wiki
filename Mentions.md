@@ -14,7 +14,7 @@ We extract events from written text using the rule-based event extraction framew
   <tr>
     <td>Definition</td>
     <td>variable<br>definition</td>
-    <td><img src="https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/DefinitionExample.png" alt="Definition Image" width="350"/></td>
+    <td><img src="images/tr/DefinitionExample.png" alt="Definition Image" width="350"/></td>
 
 
     
