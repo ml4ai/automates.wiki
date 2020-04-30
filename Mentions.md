@@ -22,17 +22,17 @@ We extract events from written text using the rule-based event extraction framew
   <tr>
     <td>Unit</td>
     <td>variable<br>unit</td>
-     <td><img src="https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/UnitExample.png" alt="Unit Image" width="250"/></td>
+     <td><img src="images/tr/UnitExample.png" alt="Unit Image" width="250"/></td>
   </tr>
   <tr>
     <td>Parameter Setting</td>
     <td>variable<br>value</td>
-    <td><img src="https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/ParamSettingExample.png" alt="Parameter Setting Image" width="600"/></td>
+    <td><img src="images/tr/ParamSettingExample.png" alt="Parameter Setting Image" width="600"/></td>
   </tr>
   <tr>
     <td>Parameter Setting Interval</td>
     <td>variable<br>valueMost<br>valueLeast</td>
-    <td><img src="https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/ParamSettingIntervalExample.png" alt="Parameter Setting Interval Image" width="500"/></td>
+    <td><img src="images/tr/ParamSettingIntervalExample.png" alt="Parameter Setting Interval Image" width="500"/></td>
   </tr>
 
   </tr>
