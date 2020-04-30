@@ -18,7 +18,7 @@ The get_comments tool extracts comments from the source code into a form suitabl
 
 <figure class="image">
   <center>
-  <img src="images/pa/comments.png" alt="Figure 1: Comments extracted by the get_comments tool">
+  <img src="images/pa/comments.png" alt="Figure 1: Comments extracted by the get_comments tool"><br>
   <!-- width="350" -->
   <figcaption>Figure 1: Comments extracted by the get_comments tool</figcaption>
   </center>
