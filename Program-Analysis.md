@@ -16,7 +16,7 @@ TBD
 
 The get_comments tool extracts comments from the source code into a form suitable for subsequent analysis.  It currently returns a dictionary that maps each subprogram name p in the input file to a dictionary that holds source comments associated with the head, neck, and foot of p.  Here, "head" refers to the point immediately preceding the declaration of the subprogram; "neck" refers to the point immediately after the subprogram declaration and before any declarations or code in the subprogram body; and "foot" refers to the point immediately after the end of the subprogram and before the next subprogram (if any) or the end of the file.  This is illustrated in Figure 1.
 
-<img src="images/pa/comments.png" alt="Figure 1: Comments extracted by the get_comments tool" width="550"/><br>
+<img src="images/pa/comments.png" alt="Figure 1: Comments extracted by the get_comments tool" width="350"/><br>
 Figure 1: Comments extracted by the get_comments tool
 
 ## 2. Program Translation: f2grfn
