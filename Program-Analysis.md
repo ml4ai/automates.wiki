@@ -3,7 +3,7 @@
 The program analysis component of AutoMATES consists of two tools: get_comments, which extracts comments from the source code; and f2grfn, which parses the source code, constructs an intermediate representation of the input code, and translates this to the AIR intermediate representation.  
 
 <figure class="image">
-  <img src="images/pa/f2grfn-pipeline.png" alt="Figure 2: The f2grfn pipeline"><br>
+  <img src="images/pa/f2grfn-pipeline.PNG" alt="Figure 2: The f2grfn pipeline"><br>
   <figcaption>Figure 1: The Program Analysis Pipeline: An Overview</figcaption>
 </figure>
 
