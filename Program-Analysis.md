@@ -2,7 +2,10 @@
 
 The program analysis component of AutoMATES consists of two tools: get_comments, which extracts comments from the source code; and f2grfn, which parses the source code, constructs an intermediate representation of the input code, and translates this to the AIR intermediate representation.  
 
-> <insert schematic drawing of how these are set up>
+<figure class="image">
+  <img src="images/pa/f2grfn-pipeline.png" alt="Figure 2: The f2grfn pipeline"><br>
+  <figcaption>Figure 1: The Program Analysis Pipeline: An Overview</figcaption>
+</figure>
 
 ## 1. Comment Extraction: get_comments
 
@@ -14,11 +17,11 @@ TBD
 * Input: Fortran source code
 * Output: Extracted comments, as a Python data structure
 
-The get_comments tool extracts comments from the source code into a form suitable for subsequent analysis.  It currently returns a dictionary that maps each subprogram name p in the input file to a dictionary that holds source comments associated with the head, neck, and foot of p.  Here, "head" refers to the point immediately preceding the declaration of the subprogram; "neck" refers to the point immediately after the subprogram declaration and before any declarations or code in the subprogram body; and "foot" refers to the point immediately after the end of the subprogram and before the next subprogram (if any) or the end of the file.  This is illustrated in Figure 1.
+The get_comments tool extracts comments from the source code into a form suitable for subsequent analysis.  It currently returns a dictionary that maps each subprogram name p in the input file to a dictionary that holds source comments associated with the head, neck, and foot of p.  Here, "head" refers to the point immediately preceding the declaration of the subprogram; "neck" refers to the point immediately after the subprogram declaration and before any declarations or code in the subprogram body; and "foot" refers to the point immediately after the end of the subprogram and before the next subprogram (if any) or the end of the file.  This is illustrated in Figure 2.
 
 <figure class="image">
   <img src="images/pa/comments.png" alt="Figure 1: Comments extracted by the get_comments tool"><br>
-  <figcaption>Figure 1: Comments extracted by the get_comments tool</figcaption>
+  <figcaption>Figure 2: Comments extracted by the get_comments tool</figcaption>
 </figure>
 
 ## 2. Program Translation: f2grfn
