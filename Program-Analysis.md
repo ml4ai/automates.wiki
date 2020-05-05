@@ -1,34 +1,17 @@
-# The Program Analysis Component: Overview
+# 1. Overview
 
-The program analysis component of AutoMATES consists of two tools: get_comments, which extracts comments from the source code; and f2grfn, which parses the source code, constructs an intermediate representation of the input code, and translates this to the AIR intermediate representation.  
+The program analysis component of AutoMATES reads in Fortran source code, extracts comments, constructs an intermediate representation of the input code, and translates this to the AIR intermediate representation.  A high-level schematic is shown in Figure 1.
 
 <figure class="image">
   <img src="images/pa/f2grfn-pipeline.PNG" alt="Figure 2: The f2grfn pipeline"><br>
   <figcaption>Figure 1: The Program Analysis Pipeline: An Overview</figcaption>
 </figure>
 
-## 1. Comment Extraction: get_comments
-
-### 1.1. Usage
-TBD
-
-### 1.2. Technical Overview
-
-* Input: Fortran source code
-* Output: Extracted comments, as a Python data structure
-
-The get_comments tool extracts comments from the source code into a form suitable for subsequent analysis.  It currently returns a dictionary that maps each subprogram name p in the input file to a dictionary that holds source comments associated with the head, neck, and foot of p.  Here, "head" refers to the point immediately preceding the declaration of the subprogram; "neck" refers to the point immediately after the subprogram declaration and before any declarations or code in the subprogram body; and "foot" refers to the point immediately after the end of the subprogram and before the next subprogram (if any) or the end of the file.  This is illustrated in Figure 2.
-
-<figure class="image">
-  <img src="images/pa/comments.png" alt="Figure 1: Comments extracted by the get_comments tool"><br>
-  <figcaption>Figure 2: Comments extracted by the get_comments tool</figcaption>
-</figure>
-
 ## 2. Program Translation: f2grfn
 ### 2.1. Usage
 The f2grfn tool can be invoked in two ways: (1) as a standalone tool invoked from the command-line, and (2) as a library that can be invoked from within a program.
 
-#### 2.1.1. Command-line Invocation
+#### Command-line Invocation
 The command-line invocation is via a Python script `f2grfn_standalone.py` located in the directory `delphi/script`.  It processes Fortran source files all the way up to AIR intermediate representation.
 
 ```
@@ -45,7 +28,7 @@ Options:
 -m filename : filename is the name of the module log file (Default: modFileLog.json).
 ```
 
-#### 2.1.2. Invocation from a Program
+#### Invocation from a Program
 `f2grfn` can be invoked from a program via the following functions: 
 - `fortran_to_grfn`: This function translates Fortran source file to Python IR and all the way up to AIR for any module files that the input Fortran file uses. Then, it returns the translated Python IR in a string to the caller.
 - `generate_grfn`: This function translates Python IR to AIR intermediate representation. It requires a Python IR in a string that the `fortran_to_grfn` function translates to.
@@ -53,15 +36,26 @@ Options:
 ### 2.2. Technical Overview
 The f2grfn tool parses the source code to be analyzed, constructs an intermediate representation of the input code, and translates this to the AIR intermediate representation.  
 
-#### 2.2.1. Organization
-Conceptually, f2grfn is structured as a pipeline consisting of the following components:
+#### Organization
+Conceptually, f2grfn consists of the following components:
 
+1) A comment extractor, *get_comments*, that extracts [some] comments from the Fortran source files.
 1) A *preprocessor* that processes the input code to work around problems in the Open Fortran Parser (OFP) module used to parse the Fortran code.
 2) A *parser that* translates the input program into a collection of abstract syntax trees (ASTs) for its constituent components.  f2grfn currently uses the open-source [OpenFortranParser](https://github.com/OpenFortranProject/open-fortran-parser) (OFP) tool for this, but in principle any parser capable of handling Fortran code would be suitable.
 3) A *rectifier* that performs tree-to-tree transformations on the ASTs produced by OFP to regularize the representation and simplify subsequent processing.
 4) A *translator* that maps the ASTs obtained from the rectified ASTs obtained from the rectifier to the AIR output used by subsequent analyses.
 
-#### 2.2.2. Preprocessor
+#### Comment Extraction
+
+The get_comments tool extracts comments from the source code into a form suitable for subsequent analysis.  It currently returns a dictionary that maps each subprogram name p in the input file to a dictionary that holds source comments associated with the head, neck, and foot of p.  Here, "head" refers to the point immediately preceding the declaration of the subprogram; "neck" refers to the point immediately after the subprogram declaration and before any declarations or code in the subprogram body; and "foot" refers to the point immediately after the end of the subprogram and before the next subprogram (if any) or the end of the file.  This is illustrated in Figure 2.
+
+<figure class="image">
+  <img src="images/pa/comments.png" alt="Figure 1: Comments extracted by the get_comments tool"><br>
+  <figcaption>Figure 2: Comments extracted by the get_comments tool</figcaption>
+</figure>
+
+
+#### Preprocessor
 
 * Input: Fortran source code
 * Output: Preprocessed (normalized) Fortran source code
@@ -73,7 +67,7 @@ The primary function of the preprocessor is to transform the code to get around 
 3) Handling file inclusion.  The INCLUDE statement in Fortran directs the compiler to replace it with the contents of the file named (this is similar to the `#include` directive in C).  The preprocessor carries out this replacement process.
 4) Statement normalization.  Some Fortran constructs, e.g., CASE statements, can take a number of different forms with different default values.  The preprocessor normalizes them to a canonical form where the default values are made explicit.  A conceptually similar issue arises with implicit array declarations; the preprocessor makes such array declarations explicit.
 
-#### 2.2.3. Fortran Parser
+#### Fortran Parser
 
 * Input: Fortran source code
 * Output: Abstract syntax tree (AST) in XML format
@@ -83,7 +77,7 @@ f2grfn uses the Open Fortran Parser (OFP) to transform Fortran source code to an
 - OFP discards source-program comments, which are important for the AutoMATES project.  Unfortunately, the version of OFP that is distributed in source form does not produce ASTs, making it nontrivial to modify ofp source code to include comments in the generated AST.  We therefore opted for a solution where comments are extracted separately using the get_comments tool mentioned above.
 - OFP handles some Fortran constructs incorrectly.  For certain Fortran language constructs (e.g., continuation lines in Fortran-77 code; expressions with chained accesses to components of complex data structures) it throws runtime exceptions.  For certain other constructs (e.g., nested derived types) it produces ASTs whose structure does not correspond to that of the input code.  We deal with the first problem by rewriting the input code in the preprocessor module; and the second problem by repairing the ofp-generated ASTs in the rectifier module.
 
-#### 2.2.4. Rectifier
+#### Rectifier
 
 * Input: AST in XML format
 * Output: AST in XML format
@@ -94,7 +88,7 @@ An important AST normalization step performed by the rectifier is the eliminatio
 
 > Ana M. Erosa and Laurie J. Hendren.  "Taming Control Flow: A Structured Approach to Eliminating Goto Statements".  Proceedings of 1994 IEEE International Conference on Computer Languages (ICCL'94). IEEE, 1994.
 
-#### 2.2.5  XML-to-AIR Translator
+#### XML-to-AIR Translator
 
 * Input: AST in XML format
 * Output: AutoMATES Intermediate Representation (AIR)
