@@ -103,3 +103,16 @@ After the original XML produced by the OFP has been cleaned up, the resulting XM
 
 Detailed information about this format can be found [here](https://ml4ai.github.io/delphi/grfn_spec.html).
 
+In addition to generating the AIR representation of the input program, this component also produces summary information about input program modules.  Fortran programs can declare modules using the `MODULE` keywork, and the variables and subprograms declared within these modules can be imported into other parts of the program using the `USE` keyword.  In order to ensure scalability, we set ourselves the design objective that no program component would be analyzed more than once.  An immediate corollary is that it is necessary to create and cache summary information about each module so that, when a module is used, its summary information can be looked up without a need to re-analyze the module.  The summary information about the modules in a program is stored in the *module log file* for the program.  Information about each module is represented as a JSON dictionary and has the following fields:
+
+```
+    name:              <module_name>
+    file:              <file_containing_the_module>
+    module:            <list_of_used_modules>
+    symbol_export:     <list_of_symbols_exported_by_module>
+    subprogram_list:   <procedure_mapping_for_module>
+```
+
+The procedure mapping for each subprogram `p` defined in module `M` is a
+mapping from each possible tuple of argument types for p to the function to
+invoke for that argument type tuple.
