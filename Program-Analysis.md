@@ -103,7 +103,7 @@ After the original XML produced by the OFP has been cleaned up, the resulting XM
 
 Detailed information about this format can be found [here](https://ml4ai.github.io/delphi/grfn_spec.html).
 
-In addition to generating the AIR representation of the input program, this component also produces summary information about input program modules.  Fortran programs can declare modules using the `MODULE` keywork, and the variables and subprograms declared within these modules can be imported into other parts of the program using the `USE` keyword.  In order to ensure scalability, we set ourselves the design objective that, in order to analyze a program, it should not be necessary to analyze any program component more than once.  An immediate corollary is that it is necessary to create and cache summary information about each module so that, when a module is used, its summary information can be looked up without a need to re-analyze the module.  The summary information about the modules in a program is stored in the *module log file* for the program.  Information about each module is represented as a JSON dictionary and has the following fields:
+In addition to generating the AIR representation of the input program, the XML-to-AIR trnslator also produces summary information about input program modules.  Fortran programs can declare modules using the `MODULE` keywork, and the variables and subprograms declared within these modules can be imported into other parts of the program using the `USE` keyword.  In order to ensure scalability, we set ourselves the design objective that, in order to analyze a program, it should not be necessary to analyze any program component more than once.  An immediate corollary is that it is necessary to create and cache summary information about each module so that, when a module is used, its summary information can be looked up without a need to re-analyze the module.  The summary information about the modules in a program is stored in the *module log file* for the program.  Information about each module is represented as a JSON dictionary and has the following fields:
 
 ```
     name:              <module_name>
@@ -116,3 +116,16 @@ In addition to generating the AIR representation of the input program, this comp
 The procedure mapping for each subprogram `p` defined in module `M` is a
 mapping from each possible tuple of argument types for p to the function to
 invoke for that argument type tuple.
+
+# Handling Fortran Idiosyncracies
+
+Fortran has a number of idiosyncracies that made the project "interesting".  The following is a non-exhaustive list of examples.
+
+#### Significance of whitespace for token separation
+We are accustomed to whitespace being a token separator in code (i.e., outside comemnts and string literals), e.g., a character sequence `abc def` is typically understood as two tokens, `abc` and `def`.  Things are more complicated in Fortran.  Spaces matter in some "free-format" dialects (e.g., Fortran-90) but not in "fixed-format" ones (e.g., Fortran-77).  DSSAT mixes fixed-format and free-format files, which makes things interesting.  The OPF parser does not handle such aspects of fixed-format files, e.g., it chokes on the following line from the file `AUTPLT.for` (part of the code involved with PET in DSSAT):
+
+```
+	        IF (CROP .EQ. 'RI' .AND.(PLME .EQ. 'T' .OR. PLME. EQ. 'N')) THEN
+```
+(note the stray space in front of the last `EQ.` operator).  
+
