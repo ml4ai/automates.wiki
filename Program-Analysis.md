@@ -117,17 +117,41 @@ The procedure mapping for each subprogram `p` defined in module `M` is a
 mapping from each possible tuple of argument types for p to the function to
 invoke for that argument type tuple.  This is used, where possible, to statically resolve dynamic dispatch.
 
-# Handling Fortran Idiosyncracies
+# Fortran Idiosyncracies and OFP Problems
 
-Fortran has a number of idiosyncracies that made the project "interesting".  The following is a non-exhaustive list of examples.
+A number of Fortran idiosyncracies and OFP problems made the project "interesting".  The following is a non-exhaustive list of examples.
 
-#### Significance of whitespace for token separation
+#### Fortran: Whitespace as token separators
 We are accustomed to whitespace being a token separator in code (outside comments and string literals), e.g., a character sequence `abc def` is typically understood as two tokens, `abc` and `def`.  Things are more complicated in Fortran.  Spaces matter in some "free-format" dialects (e.g., Fortran-90) but not in "fixed-format" ones (e.g., Fortran-77).  DSSAT mixes fixed-format and free-format files, which makes things interesting.  For example, the file `AUTPLT.for` (part of the code involved with PET in DSSAT) contains the following line:
 
 ```
       IF (CROP .EQ. 'RI' .AND.(PLME .EQ. 'T' .OR. PLME. EQ. 'N')) THEN
 ```
-In this example, note the stray space in front of the last `EQ.` operator: since this is a Fortran-77 (fixed-format) file, the space character does not matter and the character sequence `. EQ.` is supposed to be recognized as the operator `.EQ.`.  Unfortunately, the OPF parser chokes on this code.
+In this example, note the stray space in front of the last `EQ.` operator: since this is a Fortran-77 (fixed-format) file, the space character does not matter and the character sequence `. EQ.` is supposed to be recognized as the operator `.EQ.`.  This problem occurs a number of times in several different files in the DSSAT codebase.  Unfortunately, the OFP parser chokes on this code.
+
+We could not see a straightforward way to solve this problem automatically, and in the end got around it by manually editing the source code.
+
+#### OFP: Comments and continuation lines
+OFP has trouble with continuation lines and comments in some fixed-format inputs.  We deal with this using the preprocessor to remove comments and merge continuation lines.
+
+#### OFP:  Expressions accessing nested structured data
+OFP has trouble handling expressions containing accesses to nested structured data.  Examples include:
+
+1) Field accesses of nested derived types.  E.g.: `ModuleDefs.for`:
+    ```
+    Value = SAVE_data % PLANT % BIOMAS
+    ```
+2) Substring of an element of an array of strings.  E.g.: `CSUTS.for`:
+    ```
+    IF(facadj(i)(1:1).EQ.'-')THEN
+    ```
+
+We did not see a simple way to deal with this, and got around the problem by manually editing the source code.
+
+
+    
 
 
 
+
+    
