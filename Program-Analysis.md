@@ -115,17 +115,19 @@ In addition to generating the AIR representation of the input program, the XML-t
 
 The procedure mapping for each subprogram `p` defined in module `M` is a
 mapping from each possible tuple of argument types for p to the function to
-invoke for that argument type tuple.
+invoke for that argument type tuple.  This is used, where possible, to statically resolve dynamic dispatch.
 
 # Handling Fortran Idiosyncracies
 
 Fortran has a number of idiosyncracies that made the project "interesting".  The following is a non-exhaustive list of examples.
 
 #### Significance of whitespace for token separation
-We are accustomed to whitespace being a token separator in code (i.e., outside comemnts and string literals), e.g., a character sequence `abc def` is typically understood as two tokens, `abc` and `def`.  Things are more complicated in Fortran.  Spaces matter in some "free-format" dialects (e.g., Fortran-90) but not in "fixed-format" ones (e.g., Fortran-77).  DSSAT mixes fixed-format and free-format files, which makes things interesting.  The OPF parser does not handle such aspects of fixed-format files, e.g., it chokes on the following line from the file `AUTPLT.for` (part of the code involved with PET in DSSAT):
+We are accustomed to whitespace being a token separator in code (outside comments and string literals), e.g., a character sequence `abc def` is typically understood as two tokens, `abc` and `def`.  Things are more complicated in Fortran.  Spaces matter in some "free-format" dialects (e.g., Fortran-90) but not in "fixed-format" ones (e.g., Fortran-77).  DSSAT mixes fixed-format and free-format files, which makes things interesting.  For example, the file `AUTPLT.for` (part of the code involved with PET in DSSAT) contains the following line:
 
 ```
-        IF (CROP .EQ. 'RI' .AND.(PLME .EQ. 'T' .OR. PLME. EQ. 'N')) THEN
+      IF (CROP .EQ. 'RI' .AND.(PLME .EQ. 'T' .OR. PLME. EQ. 'N')) THEN
 ```
-(note the stray space in front of the last `EQ.` operator).  
+In this example, note the stray space in front of the last `EQ.` operator: since this is a Fortran-77 (fixed-format) file, the space character does not matter and the character sequence `. EQ.` is supposed to be recognized as the operator `.EQ.`.  Unfortunately, the OPF parser chokes on this code.
+
+
 
