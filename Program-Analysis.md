@@ -154,6 +154,6 @@ When dealing with a problematic issue in Fortran processing, we have three alter
 
 1) If the problematic construct causes an error or exception in OFP, it has to be handled before the construct reaches OFP.  We have two alternatives:
     - If the problem construct can be transformed into something that OFP can handle using only local code manipulation, i.e., without requiring information from or changes to other parts of the code, it is done in the preprocessor.
-    - Otherwise it is handled by manually editing the input to replace the problematicc onstruct.
-2) If the problematic construct is processed normally by OFP but results in problems the structure of the AST generated, we use the rectifier module to post-process the generated AST and transform it to a desired structure.
+    - Otherwise it is handled by manually editing the input to replace the problematic construct.
+2) If the problematic construct is processed normally by OFP but results in a malformed AST, we use the rectifier module to post-process the generated AST and transform it to a desired structure.
 
