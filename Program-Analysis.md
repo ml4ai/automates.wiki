@@ -163,20 +163,17 @@ The preprocessor performs *local transformations* on the input source code befor
 
 The preprocessor is a natural place for code transformations that aim to work around OFP problems.  However, the requirement that preprocessor transformations be local, as mentioned above, limit its applicability in some situations.  For example, for the problem with field accesses of nested derived types mentioned above, the culprit code
 
-    ```
     Value = SAVE_data % PLANT % BIOMAS
-    ```
     
 could be transformed to something like
 
-    ```
      Type (PlantType) Plant_tmp
      ...
      Plant_tmp = SAVE_data % PLANT
      ...
      Value = Plant_tmp % BIOMAS
      
-    ```
+
 but this transformation is non-local and so is not currently performed by the preprocessor.  
 
 The reason the preprocessor limits itself to local transformations is that it is applied before the input has been parsed.  Its view of the input is therefore as a sequence of lines of text, i.e., it does not know the structure of the code.  This raises the possibility that non-local transformations applied without knowledge of program structure could introduce syntax errors or change the program's semantics.  (In principle, it would certainly be possible to add more smarts to the preprocessor so that it could deduce enough of the input program's syntactic structure to be able to apply the transformation shown above.  We did not have enough time to explore this.)
