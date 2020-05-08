@@ -7,8 +7,8 @@ The program analysis component of AutoMATES reads in Fortran source code, extrac
   <figcaption>Figure 1: The Program Analysis Pipeline: An Overview</figcaption>
 </figure>
 
-## 2. Program Translation: f2grfn
-### 2.1. Usage
+# 2. Program Translation: f2grfn
+## 2.1. Usage
 The f2grfn tool can be invoked in two ways: (1) as a standalone tool invoked from the command-line, and (2) as a library that can be invoked from within a program.
 
 #### Command-line Invocation
@@ -33,7 +33,7 @@ Options:
 - `fortran_to_grfn`: This function translates Fortran source file to Python IR and all the way up to AIR for any module files that the input Fortran file uses. Then, it returns the translated Python IR in a string to the caller.
 - `generate_grfn`: This function translates Python IR to AIR intermediate representation. It requires a Python IR in a string that the `fortran_to_grfn` function translates to.
 
-### 2.2. Technical Overview
+## 2.2. Technical Overview
 The f2grfn tool parses the source code to be analyzed, constructs an intermediate representation of the input code, and translates this to the AIR intermediate representation.  
 
 #### Organization
@@ -157,3 +157,25 @@ When dealing with a problematic issue in Fortran processing, we have three alter
     - Otherwise it is handled by manually editing the input to replace the problematic construct.
 2) If the problematic construct is processed normally by OFP but results in a malformed AST, we use the rectifier module to post-process the generated AST and transform it to a desired structure.
 
+# 4. Technical Details
+## 4.1. Preprocessor
+The preprocessor performs *local transformations* on the input source code before it is passed to the OFP parser.  Here, "local transformations" refers to code transformations that are applied to small snippets of code (typically just a line or two) without requiring information from, or inducing changes to, other parts of the input code.
+
+The preprocessor is a natural place for code transformations that aim to work around OFP problems.  However, the requirement that preprocessor transformations be local, as mentioned above, limit its applicability in some situations.  For example, for the problem with field accesses of nested derived types mentioned above, the culprit code
+    ```
+    Value = SAVE_data % PLANT % BIOMAS
+    ```
+could be transformed to something like
+    ```
+     Type (PlantType) Plant_tmp
+     ...
+     Plant_tmp = SAVE_data % PLANT
+     ...
+     Value = Plant_tmp % BIOMAS
+     
+    ```
+but this transformation is non-local and so is not currently performed by the preprocessor.  
+
+The reason the preprocessor limits itself to local transformations is that it is applied before the input has been parsed.  Its view of the input is therefore as a sequence of lines of text, i.e., it does not know the structure of the code.  This raises the possibility that non-local transformations applied without knowledge of program structure could introduce syntax errors or change the program's semantics.  (In principle, it would certainly be possible to add more smarts to the preprocessor so that it could deduce enough of the input program's syntactic structure to be able to apply the transformation shown above.  We did not have enough time to explore this.)
+
+## Rectifier
