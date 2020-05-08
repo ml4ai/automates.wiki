@@ -162,10 +162,13 @@ When dealing with a problematic issue in Fortran processing, we have three alter
 The preprocessor performs *local transformations* on the input source code before it is passed to the OFP parser.  Here, "local transformations" refers to code transformations that are applied to small snippets of code (typically just a line or two) without requiring information from, or inducing changes to, other parts of the input code.
 
 The preprocessor is a natural place for code transformations that aim to work around OFP problems.  However, the requirement that preprocessor transformations be local, as mentioned above, limit its applicability in some situations.  For example, for the problem with field accesses of nested derived types mentioned above, the culprit code
+
     ```
     Value = SAVE_data % PLANT % BIOMAS
     ```
+    
 could be transformed to something like
+
     ```
      Type (PlantType) Plant_tmp
      ...
