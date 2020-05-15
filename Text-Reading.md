@@ -1,5 +1,3 @@
-#TODO:
-
 # Table of contents
 1. [Text Reading and Alignment Pipeline](#pipeline)
    1. [Converting PDF files to text](#pipeline-pdf2text)
