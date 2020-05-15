@@ -1,0 +1,301 @@
+#TODO:
+
+# Table of contents
+1. [Text Reading and Alignment Pipeline](#pipeline)
+   1. [Converting PDF files to text](#pipeline-pdf2text)
+      1. [Overview](#pdf2text_overview)
+      2. [Usage](#pdf2text_usage)
+   2. [Extracting Events from Text](#pipeline-mentions)
+      1. [Overview](#mentions_overview)
+      2. [Usage](#mentions_usage)
+   3. [Grounding to Scientific Variables Ontology](#pipeline-svo)
+      1. [Overview](#svo_overview)
+      2. [Usage](#svo_usage)
+   4. [Aligning Elements](#pipeline_align)
+      1. [Overview](#align_overview)
+      2. [Usage](#align_usage)
+2. [Other Functionality](#other_func)
+   1. [Webapp](#webapp)
+   2. [Web service](#webservice)
+      1. [Running with predefined entities](#predefined)
+
+# Text Reading and Alignment Pipeline <a name="pipeline"></a>
+
+To contextualize the models lifted from source code, we have implemented a machine reading and alignment system that extracts model information from two sources: (a) the scientific papers and technical documents (further `document PDF`s) that describe a model of interest, from which we extract the variables, the definitions for those variables, and the parameter settings for the variables; and (b) the comments from the Fortran source code, from which we can extract the variables, variable definitions, and potentially the units. The system then aligns the information obtained from these two sources with the source code variables as well as equation variables extracted from the scientific papers with the use of our equation reading system (#todo: link eq reading). 
+
+With the alignment pipeline, we align the following elements:
+
+| Link Element   | Source             | Description          | Processing  |
+|:------------:|:-------------:|:-------------:|:-----:|
+| `text_var`     | document PDF | a variable extracted from free text| text reading, rule-based extraction |
+| `text_span`      | document PDF  | the description associated with the text variable | text reading, rule-based extraction |
+| `equation_span` | document PDF | the LaTeX representation of the variable extracted from a document PDF formala | equation reading |
+| `comment_span` | source code | the description associated with the source comment variable | text reading, rule-based extraction |
+| `identifier` | source code | source code variable | program analysis |
+| `svo_grounding` | Scientific Variable Ontology | the Scientific Variable Ontology concept associated with the variable | SPARQL endpoint |
+
+
+#TODO: import the image correctly:
+
+<img src="docs/documentation/deliverable_reports/m11_milestone_report/figs/grounding.png" alt="Element Alignment" width="350"/>
+
+
+Below, we provide an overview of the components of the pipeline along with usage instructions.
+
+## Step 1: Convert PDFs to text <a name="pipeline-pdf2text"></a>
+
+
+### Overview <a name="pdf2text_overview"></a>
+As our text reading system works on plain text while most scientific publications come in the form of PDF files, we have to go through the process of PDF-to-text conversion. We perform this step by using [Science Parse.](https://github.com/allenai/science-parse) 
+
+Science Parse produces a document with full text of the publication along with some metadata, e.g., the year of publication, the list of authors, the document ID, etc. We extract events from three types of components Science Parse produces: the abstract, section headings, and section bodies. As the PDF-to-text conversion process is always noisy, before extracting events, excessively noisy text (e.g., poorly converted tables) is filtered out using common sense heuristics (e.g., sentence length). In the future, we hope to find a table reading tool---tables contain a lot of information presented in more concise and structured way compared to free text, which would make them useful input to the reading system we use. 
+
+Source comments come as plain text, so our text reading system can be applied to them directly after minor pre-processing (e.g., trimming each comment line).
+
+### Usage: <a name="pdf2text_usage"></a>
+
+To perform the step, you need to have Science Parse running. One option to do that is to clone the [Science Parse git repo](https://github.com/allenai/science-parse) and run the science-parse-server-assembly jar with the following command: 
+
+```
+java -Xmx8g -jar science-parse-server-assembly-2.0.3.jar
+```
+The conversion can then be done in bulk by running:
+
+```
+sbt 'runMain org.clulab.aske.automates.apps.ParsePdfsToJson <directory_containing_pdfs> <output_directory>'
+```
+
+
+## Step 2: Extract events from text <a name="pipeline-mentions"></a>
+
+### Overview <a name="mentions_overview"></a>
+
+We extract events from free text using the rule-based event extraction framework Odin (for details, see https://github.com/clulab/processors/wiki/ODIN-(Open-Domain-INformer). Extracted events are stored as Mentions, Scala objects that contain all the essential information about the event, including the text of the mention, the trigger<sup>+</sup> (if present), the arguments, and more. The number of arguments in each mention depends on the type of event extracted. The relations and events currently extracted are summarized in the table below:
+
+<table>
+
+  <tr>
+    <th colspan=4>Mentions</th>
+  </tr>
+  <tr>
+    <th>Relation Label</th>
+    <th>Arguments</th>
+    <th>Example</th>
+    
+  </tr>
+  <tr>
+    <td>Definition</td>
+    <td>variable<br>definition</td>
+    <td><img src="images/tr/DefinitionExample.png" alt="Definition Image" width="350"/></td>
+
+
+    
+  </tr>
+  <tr>
+    <td>Unit</td>
+    <td>variable<br>unit</td>
+     <td><img src="images/tr/UnitExample.png" alt="Unit Image" width="250"/></td>
+  </tr>
+  <tr>
+    <td>Parameter Setting</td>
+    <td>variable<br>value</td>
+    <td><img src="images/tr/ParamSettingExample.png" alt="Parameter Setting Image" width="600"/></td>
+  </tr>
+  <tr>
+    <td>Parameter Setting Interval</td>
+    <td>variable<br>valueMost<br>valueLeast</td>
+    <td><img src="images/tr/ParamSettingIntervalExample.png" alt="Parameter Setting Interval Image" width="500"/></td>
+  </tr>
+
+  </tr>
+
+</table>
+<sup>+</sup> A trigger is a word or a phrase that is used in a rule-based system to identify an event.
+
+
+We apply this event extraction framework to reading the text of both scientific publications and source comments. Event extraction includes applying Odin grammar rules to free text and refining the produced Mentions using a set of heuristics (e.g., expanding variable descriptions to complete phrases and filtering out apparent false positives). As a result of reading text of documents, we obtain two types of alignment elements: `text_var`, which is the `variable` argument of extracted `Definition` mentions (e.g., _LAI_, _Tmax_) and `text_span`, which is the `definition` argument of extracted `Definition` mentions (e.g., _leaf area index_, _maximum temperature_). Further, we will expand the inventory of text-based link elements to include parameter settings (or constraints) and units, both of which we extract, but are not currently aligning. 
+
+Applying the event extraction framework to reading source comments, we extract comment definition mentions with two arguments: variable and definition, with the latter used as the `comment_span` element in the alignment pipeline. Source comments that we use follow a standard pattern of `<variable name> <variable definition> (<optional unit>)`, so simple rules with basic heuristics (e.g., a variable cannot be a number) are currently sufficient; additionally, if source code variables are available in the input to the alignment pipeline, we only keep comment definitions whose variables overlap with the source code variables.
+
+Extracting mentions from scientific publications is a relatively time-consuming step (#todo: time estimate), so it is done offline. Source comments tend to be sparse enough to allow for quick processing, which means that unlike text mentions, mentions from source comments can be extracted as part of running the full pipeline ([see the code here](https://github.com/ml4ai/automates/blob/b1f7061d5fe2e9b4e6259219c3e88b2469e99b41/src/text_reading/src/main/scala/org/clulab/utils/AlignmentUtils.scala#L65)).
+
+### Usage: <a name="mentions_usage"></a>
+
+To extract mentions from the json files we produced during Step 1, use the `/jsonDoc_to_mentions` endpoint. The endpoint takes as input a json file with the following structure: 
+
+* `'json' : <path to the serialized Document json file>`. 
+
+To send requests via the endpoint, you need to have the webapp running (see more [here](#webapp)). You can extract mentions by using `CURL`:
+
+```bash
+> curl \ 
+  --header "Content-type: application/json" \
+  --request POST \
+  --data '<input JSON file>' \
+  http://localhost:9000/jsonDoc_to_mentions
+```
+
+**NOTE:** Steps 1 and 2 can be done jointly by using the `pdf_to_mentions` endpoint, which requires that Science Parse is running and takes as input a JSON with the following parameter:
+ * `pdf`: the path to the PDF file to process
+
+```bash
+> curl \ 
+  --header "Content-type: application/json" \
+  --request POST \
+  --data '<input JSON file>' \
+  http://localhost:9000/pdf_to_mentions
+```
+
+**Note**: an alternative way to extract mentions from PDFs is described [here. ](https://github.com/ml4ai/automates/blob/master/docs/documentation/TR-standalone-reading-instructions.md)
+
+## Step 3 (optional): Ground extracted events to the Scientific Variable Ontology (SVO) <a name="pipeline-svo"></a>
+
+### Overview <a name="svo_overview"></a>
+Mentions extracted during Step 2 can be grounded to the [Scientific Variables Ontology](http://www.geoscienceontology.org/). We ground text variables (`text_var`s) to SVO concepts through the associated descriptions (`text_span`s) using string matching. We use the terms in the description for grounding to SVO because they, unlike short variable names, are expressed in natural language, which makes them less ambiguous and more likely to be present in the ontology (e.g., _leaf are index_ is present in the SVO, while _LAI_ is not). 
+
+
+### Usage: <a name="svo_usage"></a>
+
+Querying the ontology is a time-consuming step and can be done in advance via the `\groundMentionsToSVO` endpoint by using `CURL` with the [webapp](#webapp) running and a JSON file with following structure as input:
+
+* `"mentions"`: path to the serialized mention JSON file
+
+```bash
+> curl \ 
+  --header "Content-type: text/plain" \
+  --request POST \
+  --data '<mentions_json_string>' \
+  http://localhost:9000/groundMentionsToSVO
+```
+
+Grounding to SVO can also be done during running the alignment pipeline with `groundToSVO` toggle set to `true`. 
+
+## Step 4: Align information from all the sources <a name="pipeline_align"></a>
+
+### Overview <a name="align_overview"></a>
+Currently, we produce the following alignments:
+
+- Document equation (`equation_span`) -> document text span (`text_span`) (Link type 1):
+
+  We align document text spans to the variables in the latex representation of the document equation, produced using computer vision-based equation reading system (#todo: link eq reading wiki). We chunk the latex equation. Every chunk, which is a potential variable, is normalized by removing LaTeX control sequences and replacing spelt out Greek letters with unicode (e.g., `E_\text{PEN}` -> `EPEN`). We then string match the normalized chunk to the text span (`text_span` is the definition argument of the mention) via the variable argument of the mention, e.g.:
+
+  `E_\text{PEN}` (latex chunk) -> `EPEN` (normalized chunk) -> `EPEN` (text_var) -> `results of the Penman model` (text_span)
+
+  The chunks that did not have an exact match are discarded. 
+  
+- Source code identifier (`identifier`) -> source code comment text span (`comment_span`) (Link type 2):
+
+  Since source code identifier and source code comments come from the same code base, they match exactly (case-insensitive). This mean we can align source code identifier to the source comment text span by finding a comment definition mention whose variable argument matches the identifier exactly. 
+  
+- Source code comment text span (`comment_span`) -> document text span (`text_span`) (Link type 3):
+
+  The alignment is based on comparing _word embeddings_ from the words in the extracted definitions from free text and source code comments. Formally, each of the vector embeddings for the words in the description of a source code variable (`identifier`) are compared (using [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity)) with each of the embeddings for the words in the definition of a text variable (`text_var`). The score for the alignment between the variables is the sum of the average vector similarity and the maximum vector similarity, for a score
+which ranges between [-2.0, 2.0] (from least similar to most similar) (#todo: not sure this is true---seen values over 2.0; check with Becky how to normalize). The intuition is that the alignment is based on the overall similarity as well as the single best semantic match. 
+  
+- Document in-text variable (`text_var`) -> document text span (`text_span`) (not pictured)
+
+  We produce these two elements jointly as arguments from a definition mention, which means no additional alignment step is required.  
+
+- Document in-text variable (`text_var`) -> SVO concept (`svo_grounding`) (not pictured)
+
+  We query the SVO ontology for each text mention, so no additional alignment step is required.  
+
+With the exception of comment_span/text_span alignment, which includes both string edit distance and embedding-based similarity and is not currently normalized, elements are aligned using Levenshtein (string edit) distance and are normalized to range between 0 (no match) and 1 (perfect match). 
+
+### Usage: <a name="align_usage"></a>
+
+The alignment pipeline can be run via the `/align` endpoint. It accepts a `POST` request and takes as input a JSON object which points to the input file:
+
+* `pathToJson`: path to the input file
+
+The input file is a JSON and is structured as follows:
+
+* `mentions`: the mentions extracted in Step 2 as a json object (required)
+* `equations`: latex representations of the document equations produced by the equation reading system as an array of strings (optional)
+* `source_code`: {`variables`: array of source code variable JSON objects produced by program analysis, `comments`: source comment JSON object produced by program analysis} (optional)
+* `SVOgroundings`: SVO groundings produced by `/groundMentionsToSVO` endpoint as an array of JSON objects (optional)
+
+Either all or some of the elements can be aligned. For any alignment to take place, either equations or source code have to be provided in the input json in addition to the required mentions. 
+
+# Other Functionality: <a name="other_func"></a>
+
+## Webapp <a name="webapp"></a>
+
+The webapp provides the most colorful, graphical, and perhaps easiest to understand output.
+It can be started up directly from the command line in one fell swoop
+```bash
+> sbt webapp/run
+```
+
+`sbt` may take several minutes to bring up the application, especially the first time, as various
+dependencies are downloaded and the reader itself is compiled.  Numerous logging messages should keep
+you posted on the progress.
+
+After starting the webapp, use a web browser to navigate to `localhost:9000`.  There you should
+see something like this:
+
+<img src="https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/aske_tr_webapp.png" alt="webapp image" />
+
+You can now submit texts for the AutoMATES reader to process.  Please note that the very first submission will
+require extra time as lazily loaded parts of the system are initialized, but subsequent texts
+will be processed much more quickly.
+
+To eventually escape from `sbt`, you can stop the web server with Control-D and then quit the
+program with `exit`.
+
+## Web Service <a name="webservice"></a>
+When the webapp is run, it exposes a web service at port `9000` via the `/process_text` endpoint. It accepts a `POST` request and requires JSON with the following parameter:
+
+* `text`: the text you wish to submit for parsing by Eidos.
+
+For example, we can use the Python `requests` library to interact with the web service with the following:
+
+```python
+import requests
+
+text = """where LAI is the simulated leaf area index"""
+
+webservice = 'http://localhost:9000'
+res = requests.post('%s/process_text' %webservice, headers={'Content-type': 'application/json'}, json={'text': text})
+
+json_dict = res.json()
+```
+
+Using `CURL` we can do the same with:
+
+```bash
+> curl \
+  --header "Content-type: application/json" \
+  --request POST \
+  --data '{"text": "where LAI is the simulated leaf area index"}' \
+  http://localhost:9000/process_text
+```
+
+#### Reading with predefined entities <a name="predefined_entities"></a>
+
+Further, if you have a set of predefined entities (e.g., a gazetteer), you can pass them to the webservice as a list of strings and the reader will incorporate them.  
+
+```bash
+> curl \
+  --header "Content-Type: application/json"  \
+  --request POST \
+  --data '{"text":"where rain is the average rainfall in the valley", "entities":["rain"]}' \
+  http://localhost:9000/process_text
+```
+
+Variables found in this way will have the label `VariableGazetteer`.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
