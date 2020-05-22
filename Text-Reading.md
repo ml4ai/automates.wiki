@@ -54,7 +54,7 @@ Science Parse produces a document with full text of the publication along with s
 
 As the PDF-to-text conversion process is always noisy, before extracting events, excessively noisy text (e.g., poorly converted tables) is filtered out using common sense heuristics (e.g., sentence length). 
 
-Source comments come as plain text, so our text reading system can be applied to them directly after minor pre-processing (e.g., trimming each comment line).
+Source comments come as plain text, so our text reading system can be applied to them directly after minor pre-processing (e.g., trimming each comment line). The system is readily available for the DSSAT-style comment blocks (#todo Paul or Clay, is that right?), but will need to be modified to read other types of comments. 
 
 ### Usage: <a name="pdf2text_usage"></a>
 
