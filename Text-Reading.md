@@ -23,9 +23,9 @@ To contextualize the models lifted from source code, we have implemented a machi
 
 With the alignment pipeline, we align the following elements:
 
-| Link Element   | Source             | Description          | Processing  | Link Type ([Figure 1](#linkElementsFig)) |
-|:------------:|:-------------:|:-------------:|:-----:| :-----:|
-| `text_var`     | document PDF | a variable extracted from free text| text reading, rule-based extraction |
+| Link Element   | Source             | Description          | Processing  | 
+|:------------:|:-------------:|:-------------:|:-----:| 
+| `text_var`     | document PDF | a variable extracted from free text| text reading, rule-based extraction | 
 | `text_span`      | document PDF  | the description associated with the text variable | text reading, rule-based extraction |
 | `equation_span` | document PDF | the LaTeX representation of the variable extracted from a document PDF formala | equation reading |
 | `comment_span` | source code | the description associated with the source comment variable | text reading, rule-based extraction |
