@@ -156,7 +156,7 @@ To send requests via the endpoint, you need to have the webapp running (see more
 
 #### Rule Writing: <a name="ruleWriting"></a>
 
-The rules are flexible and can be written to extract events with multiple arguments, can use dependency graphs or surface patterns, add constrains to extractions using regular expressions, incorporate previously extracted events, etc. Here we provide two examples of the rules we use in our reading system (see all the rules [here](https://github.com/ml4ai/automates/tree/master/src/text_reading/src/main/resources/org/clulab/aske_automates/grammars)). 
+The rule-writing framework is flexible. It allows the user to extract events with multiple arguments, use dependency graphs or surface patterns, add constrains to extractions using regular expressions, incorporate previously extracted events, and more. As a gentle introduction, here we provide two examples of the rules we use in our reading system (see all the rules [here](https://github.com/ml4ai/automates/tree/master/src/text_reading/src/main/resources/org/clulab/aske_automates/grammars)). 
 
 An example of a dependency-based rule:
 
