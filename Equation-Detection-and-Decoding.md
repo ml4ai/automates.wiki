@@ -16,8 +16,7 @@ tools as well as our plans for addressing these limitations.
 All code for the Equation Reading pipeine is implemented within the AutoMATES
 [equation_extraction](https://github.com/ml4ai/automates/tree/master/src/equation_extraction)
 repository directory. There is additionally a [section
-below](#instructions-for-running-components) devoted to explaining the steps
-needed to run each component of the architecture.
+below](#instructions-for-running-components) that has links to readmes.
 
 ### Data collection
 
