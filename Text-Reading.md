@@ -19,6 +19,12 @@
 
 # Text Reading and Alignment Pipeline <a name="pipeline"></a>
 
+<figure class="image">
+  <img src="images/tr/alignmentVersion1.png" alt="linkElementsFig"><br>
+  <figcaption>Figure 1: Linked elements overview</figcaption>
+</figure>
+
+
 To contextualize the models lifted from source code, we have implemented a machine reading and alignment system that extracts model information from two sources: (a) the scientific papers and technical documents (further `document PDF`s) that describe a model of interest, from which we extract the variables, the definitions for those variables, and the parameter settings for the variables; and (b) the comments from the Fortran source code, from which we can extract the variables, variable definitions, and potentially the units. The system then aligns the information obtained from these two sources with the source code variables as well as equation variables extracted from the scientific papers with the use of our equation reading system (#todo: link eq reading).
 
 With the alignment pipeline, we align the following elements:
@@ -32,10 +38,6 @@ With the alignment pipeline, we align the following elements:
 | `identifier` | source code | source code variable | program analysis |
 | `svo_grounding` | Scientific Variable Ontology | the Scientific Variable Ontology concept associated with the variable | SPARQL endpoint |
 
-<figure class="image">
-  <img src="images/tr/alignmentVersion1.png" alt="linkElementsFig"><br>
-  <figcaption>Figure 1: Linked elements overview</figcaption>
-</figure>
 
 Below, we provide an overview of the components of the pipeline along with usage instructions.
 
@@ -170,7 +172,7 @@ Grounding to SVO can also be done during running the alignment pipeline with `gr
 ## Step 4: Align information from all the sources <a name="pipeline_align"></a>
 
 ### Overview <a name="align_overview"></a>
-Currently, we produce the following alignments:
+Currently, we produce the following alignments (see [Figure 1](#linkElementsFig)):
 
 - Document equation (`equation_span`) -> document text span (`text_span`) (Link type 1):
 
