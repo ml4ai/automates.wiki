@@ -1,5 +1,3 @@
-## Equation Detection and Parsing
-
 Models are often represented concisely as equations, at a level of abstraction
 that can supplement both the natural language description as well as the source
 code implementation. Accordingly, here we describe the AutoMATES module
