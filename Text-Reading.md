@@ -37,12 +37,6 @@ With the alignment pipeline, we align the following elements:
   <figcaption>Figure 1: Linked elements overview</figcaption>
 </figure>
 
-
-#TODO: import the image correctly:
-
-<img src="docs/documentation/deliverable_reports/m11_milestone_report/figs/grounding.png" alt="Element Alignment" width="350"/>
-
-
 Below, we provide an overview of the components of the pipeline along with usage instructions.
 
 ## Step 1: Convert PDFs to text <a name="pipeline-pdf2text"></a>
