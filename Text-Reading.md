@@ -253,8 +253,9 @@ The alignment pipeline can be run via the `/align` endpoint. It accepts a `POST`
 
 * `pathToJson`: path to the input file
 
-The input file is a JSON and is structured as follows:
-
+The input file is a JSON and and has the following elements:
+* `toggles`: {`groundToSVO`: Boolean, `appendToGrFN`: Boolean}
+* `arguments`: {`maxSVOgroundingsPerVar`: Int}
 * `mentions`: the mentions extracted in Step 2 as a json object (required)
 * `equations`: latex representations of the document equations produced by the equation reading system as an array of strings (optional)
 * `source_code`: {`variables`: array of source code variable JSON objects produced by program analysis, `comments`: source comment JSON object produced by program analysis} (optional)
