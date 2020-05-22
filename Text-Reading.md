@@ -21,6 +21,7 @@
 
 <figure class="image">
   <img src="images/tr/alignmentVersion1.png" alt="linkElementsFig"><br>
+  <a name="linkElementsFig"></a>
   <figcaption>Figure 1: Linked elements overview</figcaption>
 </figure>
 
