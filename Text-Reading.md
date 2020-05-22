@@ -19,18 +19,23 @@
 
 # Text Reading and Alignment Pipeline <a name="pipeline"></a>
 
-To contextualize the models lifted from source code, we have implemented a machine reading and alignment system that extracts model information from two sources: (a) the scientific papers and technical documents (further `document PDF`s) that describe a model of interest, from which we extract the variables, the definitions for those variables, and the parameter settings for the variables; and (b) the comments from the Fortran source code, from which we can extract the variables, variable definitions, and potentially the units. The system then aligns the information obtained from these two sources with the source code variables as well as equation variables extracted from the scientific papers with the use of our equation reading system (#todo: link eq reading). 
+To contextualize the models lifted from source code, we have implemented a machine reading and alignment system that extracts model information from two sources: (a) the scientific papers and technical documents (further `document PDF`s) that describe a model of interest, from which we extract the variables, the definitions for those variables, and the parameter settings for the variables; and (b) the comments from the Fortran source code, from which we can extract the variables, variable definitions, and potentially the units. The system then aligns the information obtained from these two sources with the source code variables as well as equation variables extracted from the scientific papers with the use of our equation reading system (#todo: link eq reading).
 
 With the alignment pipeline, we align the following elements:
 
-| Link Element   | Source             | Description          | Processing  |
-|:------------:|:-------------:|:-------------:|:-----:|
+| Link Element   | Source             | Description          | Processing  | Link Type ([Figure 1](#linkElementsFig)) |
+|:------------:|:-------------:|:-------------:|:-----:| :-----:|
 | `text_var`     | document PDF | a variable extracted from free text| text reading, rule-based extraction |
 | `text_span`      | document PDF  | the description associated with the text variable | text reading, rule-based extraction |
 | `equation_span` | document PDF | the LaTeX representation of the variable extracted from a document PDF formala | equation reading |
 | `comment_span` | source code | the description associated with the source comment variable | text reading, rule-based extraction |
 | `identifier` | source code | source code variable | program analysis |
 | `svo_grounding` | Scientific Variable Ontology | the Scientific Variable Ontology concept associated with the variable | SPARQL endpoint |
+
+<figure class="image">
+  <img src="images/tr/alignmentVersion1.png" alt="linkElementsFig"><br>
+  <figcaption>Figure 1: Linked elements overview</figcaption>
+</figure>
 
 
 #TODO: import the image correctly:
@@ -44,15 +49,15 @@ Below, we provide an overview of the components of the pipeline along with usage
 
 
 ### Overview <a name="pdf2text_overview"></a>
-As our text reading system works on plain text while most scientific publications come in the form of PDF files, we have to go through the process of PDF-to-text conversion. We perform this step by using [Science Parse.](https://github.com/allenai/science-parse) 
+As our text reading system works on plain text while most scientific publications come in the form of PDF files, we have to go through the process of PDF-to-text conversion. We perform this step by using [Science Parse.](https://github.com/allenai/science-parse)
 
-Science Parse produces a document with full text of the publication along with some metadata, e.g., the year of publication, the list of authors, the document ID, etc. We extract events from three types of components Science Parse produces: the abstract, section headings, and section bodies. As the PDF-to-text conversion process is always noisy, before extracting events, excessively noisy text (e.g., poorly converted tables) is filtered out using common sense heuristics (e.g., sentence length). In the future, we hope to find a table reading tool---tables contain a lot of information presented in more concise and structured way compared to free text, which would make them useful input to the reading system we use. 
+Science Parse produces a document with full text of the publication along with some metadata, e.g., the year of publication, the list of authors, the document ID, etc. We extract events from three types of components Science Parse produces: the abstract, section headings, and section bodies. As the PDF-to-text conversion process is always noisy, before extracting events, excessively noisy text (e.g., poorly converted tables) is filtered out using common sense heuristics (e.g., sentence length). In the future, we hope to find a table reading tool---tables contain a lot of information presented in more concise and structured way compared to free text, which would make them useful input to the reading system we use.
 
 Source comments come as plain text, so our text reading system can be applied to them directly after minor pre-processing (e.g., trimming each comment line).
 
 ### Usage: <a name="pdf2text_usage"></a>
 
-To perform the step, you need to have Science Parse running. One option to do that is to clone the [Science Parse git repo](https://github.com/allenai/science-parse) and run the science-parse-server-assembly jar with the following command: 
+To perform the step, you need to have Science Parse running. One option to do that is to clone the [Science Parse git repo](https://github.com/allenai/science-parse) and run the science-parse-server-assembly jar with the following command:
 
 ```
 java -Xmx8g -jar science-parse-server-assembly-2.0.3.jar
@@ -79,7 +84,7 @@ We extract events from free text using the rule-based event extraction framework
     <th>Relation Label</th>
     <th>Arguments</th>
     <th>Example</th>
-    
+
   </tr>
   <tr>
     <td>Definition</td>
@@ -87,7 +92,7 @@ We extract events from free text using the rule-based event extraction framework
     <td><img src="images/tr/DefinitionExample.png" alt="Definition Image" width="350"/></td>
 
 
-    
+
   </tr>
   <tr>
     <td>Unit</td>
@@ -111,7 +116,7 @@ We extract events from free text using the rule-based event extraction framework
 <sup>+</sup> A trigger is a word or a phrase that is used in a rule-based system to identify an event.
 
 
-We apply this event extraction framework to reading the text of both scientific publications and source comments. Event extraction includes applying Odin grammar rules to free text and refining the produced Mentions using a set of heuristics (e.g., expanding variable descriptions to complete phrases and filtering out apparent false positives). As a result of reading text of documents, we obtain two types of alignment elements: `text_var`, which is the `variable` argument of extracted `Definition` mentions (e.g., _LAI_, _Tmax_) and `text_span`, which is the `definition` argument of extracted `Definition` mentions (e.g., _leaf area index_, _maximum temperature_). Further, we will expand the inventory of text-based link elements to include parameter settings (or constraints) and units, both of which we extract, but are not currently aligning. 
+We apply this event extraction framework to reading the text of both scientific publications and source comments. Event extraction includes applying Odin grammar rules to free text and refining the produced Mentions using a set of heuristics (e.g., expanding variable descriptions to complete phrases and filtering out apparent false positives). As a result of reading text of documents, we obtain two types of alignment elements: `text_var`, which is the `variable` argument of extracted `Definition` mentions (e.g., _LAI_, _Tmax_) and `text_span`, which is the `definition` argument of extracted `Definition` mentions (e.g., _leaf area index_, _maximum temperature_). Further, we will expand the inventory of text-based link elements to include parameter settings (or constraints) and units, both of which we extract, but are not currently aligning.
 
 Applying the event extraction framework to reading source comments, we extract comment definition mentions with two arguments: variable and definition, with the latter used as the `comment_span` element in the alignment pipeline. Source comments that we use follow a standard pattern of `<variable name> <variable definition> (<optional unit>)`, so simple rules with basic heuristics (e.g., a variable cannot be a number) are currently sufficient; additionally, if source code variables are available in the input to the alignment pipeline, we only keep comment definitions whose variables overlap with the source code variables.
 
@@ -119,14 +124,14 @@ Extracting mentions from scientific publications is a relatively time-consuming 
 
 ### Usage: <a name="mentions_usage"></a>
 
-To extract mentions from the json files we produced during Step 1, use the `/jsonDoc_to_mentions` endpoint. The endpoint takes as input a json file with the following structure: 
+To extract mentions from the json files we produced during Step 1, use the `/jsonDoc_to_mentions` endpoint. The endpoint takes as input a json file with the following structure:
 
-* `'json' : <path to the serialized Document json file>`. 
+* `'json' : <path to the serialized Document json file>`.
 
 To send requests via the endpoint, you need to have the webapp running (see more [here](#webapp)). You can extract mentions by using `CURL`:
 
 ```bash
-> curl \ 
+> curl \
   --header "Content-type: application/json" \
   --request POST \
   --data '<input JSON file>' \
@@ -137,7 +142,7 @@ To send requests via the endpoint, you need to have the webapp running (see more
  * `pdf`: the path to the PDF file to process
 
 ```bash
-> curl \ 
+> curl \
   --header "Content-type: application/json" \
   --request POST \
   --data '<input JSON file>' \
@@ -149,7 +154,7 @@ To send requests via the endpoint, you need to have the webapp running (see more
 ## Step 3 (optional): Ground extracted events to the Scientific Variable Ontology (SVO) <a name="pipeline-svo"></a>
 
 ### Overview <a name="svo_overview"></a>
-Mentions extracted during Step 2 can be grounded to the [Scientific Variables Ontology](http://www.geoscienceontology.org/). We ground text variables (`text_var`s) to SVO concepts through the associated descriptions (`text_span`s) using string matching. We use the terms in the description for grounding to SVO because they, unlike short variable names, are expressed in natural language, which makes them less ambiguous and more likely to be present in the ontology (e.g., _leaf are index_ is present in the SVO, while _LAI_ is not). 
+Mentions extracted during Step 2 can be grounded to the [Scientific Variables Ontology](http://www.geoscienceontology.org/). We ground text variables (`text_var`s) to SVO concepts through the associated descriptions (`text_span`s) using string matching. We use the terms in the description for grounding to SVO because they, unlike short variable names, are expressed in natural language, which makes them less ambiguous and more likely to be present in the ontology (e.g., _leaf are index_ is present in the SVO, while _LAI_ is not).
 
 
 ### Usage: <a name="svo_usage"></a>
@@ -159,14 +164,14 @@ Querying the ontology is a time-consuming step and can be done in advance via th
 * `"mentions"`: path to the serialized mention JSON file
 
 ```bash
-> curl \ 
+> curl \
   --header "Content-type: application/json" \
   --request POST \
   --data '<path_to_json>' \
   http://localhost:9000/groundMentionsToSVO
 ```
 
-Grounding to SVO can also be done during running the alignment pipeline with `groundToSVO` toggle set to `true`. 
+Grounding to SVO can also be done during running the alignment pipeline with `groundToSVO` toggle set to `true`.
 
 ## Step 4: Align information from all the sources <a name="pipeline_align"></a>
 
@@ -179,26 +184,26 @@ Currently, we produce the following alignments:
 
   `E_\text{PEN}` (latex chunk) -> `EPEN` (normalized chunk) -> `EPEN` (text_var) -> `results of the Penman model` (text_span)
 
-  The chunks that did not have an exact match are discarded. 
-  
+  The chunks that did not have an exact match are discarded.
+
 - Source code identifier (`identifier`) -> source code comment text span (`comment_span`) (Link type 2):
 
-  Since source code identifier and source code comments come from the same code base, they match exactly (case-insensitive). This mean we can align source code identifier to the source comment text span by finding a comment definition mention whose variable argument matches the identifier exactly. 
-  
+  Since source code identifier and source code comments come from the same code base, they match exactly (case-insensitive). This mean we can align source code identifier to the source comment text span by finding a comment definition mention whose variable argument matches the identifier exactly.
+
 - Source code comment text span (`comment_span`) -> document text span (`text_span`) (Link type 3):
 
   The alignment is based on comparing _word embeddings_ from the words in the extracted definitions from free text and source code comments. Formally, each of the vector embeddings for the words in the description of a source code variable (`identifier`) are compared (using [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity)) with each of the embeddings for the words in the definition of a text variable (`text_var`). The score for the alignment between the variables is the sum of the average vector similarity and the maximum vector similarity, for a score
-which ranges between [-2.0, 2.0] (from least similar to most similar) (#todo: not sure this is true---seen values over 2.0; check with Becky how to normalize). The intuition is that the alignment is based on the overall similarity as well as the single best semantic match. 
-  
-- Document in-text variable (`text_var`) -> document text span (`text_span`) (not pictured)
+which ranges between [-2.0, 2.0] (from least similar to most similar) (#todo: not sure this is true---seen values over 2.0; check with Becky how to normalize). The intuition is that the alignment is based on the overall similarity as well as the single best semantic match.
+
+- Document in-text variable (`text_var`) -> document text span (`text_span`) (Link type 4)
 
   We produce these two elements jointly as arguments from a definition mention, which means no additional alignment step is required.  
 
-- Document in-text variable (`text_var`) -> SVO concept (`svo_grounding`) (not pictured)
+- Document in-text variable (`text_var`) -> SVO concept (`svo_grounding`) (Link type 5)
 
   We query the SVO ontology for each text mention, so no additional alignment step is required.  
 
-With the exception of comment_span/text_span alignment, which includes both string edit distance and embedding-based similarity and is not currently normalized, elements are aligned using Levenshtein (string edit) distance and are normalized to range between 0 (no match) and 1 (perfect match). 
+With the exception of comment_span/text_span alignment, which includes both string edit distance and embedding-based similarity and is not currently normalized, elements are aligned using Levenshtein (string edit) distance and are normalized to range between 0 (no match) and 1 (perfect match).
 
 ### Usage: <a name="align_usage"></a>
 
@@ -213,7 +218,7 @@ The input file is a JSON and is structured as follows:
 * `source_code`: {`variables`: array of source code variable JSON objects produced by program analysis, `comments`: source comment JSON object produced by program analysis} (optional)
 * `SVOgroundings`: SVO groundings produced by `/groundMentionsToSVO` endpoint as an array of JSON objects (optional)
 
-Either all or some of the elements can be aligned. For any alignment to take place, either equations or source code have to be provided in the input json in addition to the required mentions. 
+Either all or some of the elements can be aligned. For any alignment to take place, either equations or source code have to be provided in the input json in addition to the required mentions.
 
 # Other Functionality: <a name="other_func"></a>
 
@@ -282,18 +287,3 @@ Further, if you have a set of predefined entities (e.g., a gazetteer), you can p
 ```
 
 Variables found in this way will have the label `VariableGazetteer`.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
