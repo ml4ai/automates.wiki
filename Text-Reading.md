@@ -6,6 +6,8 @@
    2. [Extracting Events from Text](#pipeline-mentions)
       1. [Overview](#mentions_overview)
       2. [Usage](#mentions_usage)
+         1. [Event Extraction](#mentionExtraction)
+         2. [Rule Writing](#ruleWriting)
    3. [Grounding to Scientific Variables Ontology](#pipeline-svo)
       1. [Overview](#svo_overview)
       2. [Usage](#svo_usage)
