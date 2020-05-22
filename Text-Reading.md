@@ -20,7 +20,7 @@
 # Text Reading and Alignment Pipeline <a name="pipeline"></a>
 
 <figure class="image">
-  <img src="images/tr/alignmentVersion1.png" alt="linkElementsFig"><br>
+  <img src="images/tr/alignmentVersion1.png" alt="Figure 1: Linked elements overview"><br>
   <a name="linkElementsFig"></a>
   <figcaption>Figure 1: Linked elements overview</figcaption>
 </figure>
