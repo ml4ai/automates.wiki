@@ -121,6 +121,8 @@ Extracting mentions from scientific publications is a relatively time-consuming 
 
 ### Usage: <a name="mentions_usage"></a>
 
+#### Mention Extraction: <a name="mentionExtraction"></a>
+
 To extract mentions from the json files we produced during Step 1, use the `/jsonDoc_to_mentions` endpoint. The endpoint takes as input a json file with the following structure:
 
 * `'json' : <path to the serialized Document json file>`.
@@ -147,6 +149,46 @@ To send requests via the endpoint, you need to have the webapp running (see more
 ```
 
 **Note**: an alternative way to extract mentions from PDFs is described [here. ](https://github.com/ml4ai/automates/blob/master/docs/documentation/TR-standalone-reading-instructions.md)
+
+#### Rule Writing: <a name="ruleWriting"></a>
+
+The rules are flexible and can be written to extract events with multiple arguments, can use dependency graphs or surface patterns, add constrains to extractions using regular expressions, incorporate previously extracted events, etc. Here we provide two examples of the rules we use in our reading system (see all the rules [here](https://github.com/ml4ai/automates/tree/master/src/text_reading/src/main/resources/org/clulab/aske_automates/grammars)). 
+
+An example of a dependency-based rule:
+
+```
+  - name: var_cop_definition                        #has to be unique
+    label: Definition                               #the event label
+    priority: Int                                   #shows the order in which rules (or rule batches) are going to be applied 
+    type: dependency                                 #rule based on a dependency graph
+    example: "LAI is the actual leaf area index"
+    action: ${action}                                #an action (or a heuristic) to apply after the event is extracted with a rule to filter out undesired output 
+    pattern: |
+      trigger = [lemma="be"]                         #a word/lemma/pos-tag that is indicative of the event 
+      variable:Concept = (<cop /${agents}/ | <cop <dep appos ) [!entity = /NUMBER|B-unit/ & !word = "=" & !word = ","] #<argument 1>:<the type of entity the argument can be>; the argument can be reached through the dependency relation paths 
+      definition: Concept = <cop (?! case) nmod_for? compound? [!entity = /NUMBER|B-unit/] #argument 2
+```
+The rule extracts a Definition event with two arguments: variable (here _LAI_) and definition (here _leaf area index_).
+
+An example of a token-based rule:
+
+```
+  - name: var_definition
+    label: Definition
+    priority: Int
+    type: token
+    example: "EEQ Equilibrium evaporation (mm/d)"
+    pattern: |
+       @variable:Variable (?<definition> [word = /.*/ & !tag="-LRB-"]+) 
+
+```
+
+This rules is used to extract events from source code comments. Here, we extract a definition event that includes two arguments: a previously extracted <sup>1</sup>  variable (here _EEQ_) and a previously unseen <sup>2</sup>  definition (here _Equilibrium evaporation_). 
+
+<sup>1</sup> see the @ sign before the variable and the type `Variable` after the variable argument in the pattern
+<sup>2</sup> the syntax to assign a label to a pattern: `(?<label> pattern)`
+
+
 
 ## Step 3 (optional): Ground extracted events to the Scientific Variable Ontology (SVO) <a name="pipeline-svo"></a>
 
