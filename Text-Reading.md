@@ -70,7 +70,7 @@ sbt 'runMain org.clulab.aske.automates.apps.ParsePdfsToJson <directory_containin
 
 ### Overview <a name="mentions_overview"></a>
 
-We extract events from free text using the rule-based event extraction framework Odin (for details, see https://github.com/clulab/processors/wiki/ODIN-(Open-Domain-INformer). Extracted events are stored as Mentions, Scala objects that contain all the essential information about the event, including the text of the mention, the trigger<sup>+</sup> (if present), the arguments, and more. The number of arguments in each mention depends on the type of event extracted. The relations and events currently extracted are summarized in the table below:
+We extract events from free text using the rule-based event extraction framework Odin (for details, see the associated [github Wiki](https://github.com/clulab/processors/wiki/ODIN-(Open-Domain-INformer)) and the [user manual](https://arxiv.org/abs/1509.07513) . Extracted events are stored as Mentions, Scala objects that contain all the essential information about the event, including the text of the mention, the trigger<sup>+</sup> (if present), the arguments, and more. The number of arguments in each mention depends on the type of event extracted. The relations and events currently extracted are summarized in the table below:
 
 <table>
 
