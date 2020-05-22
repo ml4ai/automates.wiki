@@ -193,7 +193,7 @@ This rules is used to extract events from source code comments. Here, we extract
 
 <sup>2</sup> the syntax to assign a label to a pattern: `(?<label> pattern)`
 
-After each rule is applied, the output is checked by a set of actions (heuristics) to filter out the events that do not conform to what we expect to extract, e.g., the variable argument can only be of a certain form (e.g., no longer than 6 characters long). The full set of actions is [here](src/text_reading/src/main/scala/org/clulab/aske/automates/OdinActions.scala)
+After each rule is applied, the output is checked by a set of actions (heuristics) to either modify (e.g., expand some arguments to complete phrases) or filter out the events that do not conform to the format we expect to extract, e.g., the variable argument can only be of a certain form (e.g., no longer than 6 characters long). The full set of actions is [here](src/text_reading/src/main/scala/org/clulab/aske/automates/OdinActions.scala)
 
 ## Step 3 (optional): Ground extracted events to the Scientific Variable Ontology (SVO) <a name="pipeline-svo"></a>
 
