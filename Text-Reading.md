@@ -160,9 +160,9 @@ Querying the ontology is a time-consuming step and can be done in advance via th
 
 ```bash
 > curl \ 
-  --header "Content-type: text/plain" \
+  --header "Content-type: application/json" \
   --request POST \
-  --data '<mentions_json_string>' \
+  --data '<path_to_json>' \
   http://localhost:9000/groundMentionsToSVO
 ```
 
