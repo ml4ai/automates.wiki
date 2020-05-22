@@ -149,6 +149,6 @@ language.
 
 We have separate README files for the individual components of the equation reading pipeline:
 
-- [Downloading and processing arXiv](readmes/README_arxiv)
-- [Detecting equations in a pdf](readmes/README_equation_detection)
-- [Decoding equation images into LaTeX](readmes/README_equation_decoding)
+- [Downloading and processing arXiv](https://github.com/ml4ai/automates/blob/master/docs/documentation/deliverable_reports/m05_final_phase1_report/readmes/README_arxiv.md)
+- [Detecting equations in a pdf](README_equation_detection)
+- [Decoding equation images into LaTeX](README_equation_decoding)
