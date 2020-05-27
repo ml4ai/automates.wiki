@@ -28,7 +28,7 @@
 </figure>
 
 
-To contextualize the models lifted from source code, we have implemented a machine reading and alignment system that extracts model information from two sources: (a) the scientific papers and technical documents (further `document PDF`s) that describe a model of interest, from which we extract the variables, the definitions for those variables, and the parameter settings for the variables; and (b) the comments from the Fortran source code, from which we can extract the variables, variable definitions, and potentially the units. The system then aligns the information obtained from these two sources with the source code variables as well as equation variables extracted from the scientific papers with the use of our equation reading system (#todo: link eq reading).
+To contextualize the models lifted from source code, we have implemented a machine reading and alignment system that extracts model information from two sources: (a) the scientific papers and technical documents (further `document PDF`s) that describe a model of interest, from which we extract the variables, the definitions for those variables, and the parameter settings for the variables; and (b) the comments from the Fortran source code, from which we can extract the variables, variable definitions, and potentially the units. The system then aligns the information obtained from these two sources with the source code variables as well as equation variables extracted from the scientific papers with the use of our [equation reading system](https://github.com/ml4ai/automates/wiki/Equation-Detection-and-Decoding).
 
 With the alignment pipeline, we align the following elements:
 
@@ -48,9 +48,9 @@ Below, we provide an overview of the components of the pipeline along with usage
 
 
 ### Overview <a name="pdf2text_overview"></a>
-As our text reading system works on plain text while most scientific publications come in the form of PDF files, we have to go through the process of PDF-to-text conversion. We perform this step by using [Science Parse.](https://github.com/allenai/science-parse)
+As our text reading system works on plain text while most scientific publications come in the form of PDF files, we first perform PDF-to-text conversion using [Science Parse.](https://github.com/allenai/science-parse)
 
-Science Parse produces a document with full text of the publication along with some metadata, e.g., the year of publication, the list of authors, the document ID, etc. Currently, we extract events from three types of components Science Parse produces: the abstract, section headings, and section bodies. In the future, we hope to find a table reading tool---tables contain a lot of information presented in more concise and structured way compared to free text, which would make them useful input to the reading system we use. In addition, we are hoping to make use of the references section produced by Science Parse and develop a more sophisticated system of using section headings (e.g., to focus on certain, more informative sections). 
+Science Parse produces a document with the full text of the publication along with some metadata, e.g., the year of publication, the list of authors, the document ID, etc. Currently, we extract events from three of these: the abstract, section headings, and section bodies. In the future, we hope to find a table reading tool---tables contain a lot of information presented in a concise and structured way, as compared to free text, which would make them useful input to the reading system we use. In addition, we hope to make use of the references section produced by Science Parse to connect in relevant information that isn't included in the current paper, and to  develop a more sophisticated system of using section headings (e.g., to focus on certain, more informative sections). 
 
 As the PDF-to-text conversion process is always noisy, before extracting events, excessively noisy text (e.g., poorly converted tables) is filtered out using common sense heuristics (e.g., sentence length). 
 
@@ -59,7 +59,7 @@ Source comments come as plain text, so our text reading system can be applied to
 ### Usage: <a name="pdf2text_usage"></a>
 
 To perform the step, you need to have Science Parse running. One option to do that is to clone the [Science Parse git repo](https://github.com/allenai/science-parse) and run the science-parse-server-assembly jar with the following command:
-
+(#todo Masha : why not suggest the docker-compose way?)
 ```
 java -Xmx8g -jar science-parse-server-assembly-2.0.3.jar
 ```
@@ -74,7 +74,7 @@ sbt 'runMain org.clulab.aske.automates.apps.ParsePdfsToJson <directory_containin
 
 ### Overview <a name="mentions_overview"></a>
 
-We extract events from free text using the rule-based event extraction framework Odin (for details, see the associated [github Wiki](https://github.com/clulab/processors/wiki/ODIN-(Open-Domain-INformer)) and the [user manual](https://arxiv.org/abs/1509.07513) . Extracted events are stored as Mentions, Scala objects that contain all the essential information about the event, including the text of the mention, the trigger<sup>+</sup> (if present), the arguments, and more. The number of arguments in each mention depends on the type of event extracted. The relations and events currently extracted are summarized in the table below:
+We extract events from free text using the rule-based event extraction framework Odin (for details, see the associated [github Wiki](https://github.com/clulab/processors/wiki/ODIN-(Open-Domain-INformer)) and the [user manual](https://arxiv.org/abs/1509.07513). Extracted events are represented as Mentions objects that contain all the essential information about the event, including the text of the mention, the trigger<sup>+</sup> (if present), the arguments, and more. The number of arguments in each mention depends on the type of event extracted. The relations and events currently extracted are summarized in the table below:
 
 <table>
 
@@ -114,12 +114,12 @@ We extract events from free text using the rule-based event extraction framework
   </tr>
 
 </table>
-<sup>+</sup> A trigger is a word or a phrase that is used in a rule-based system to identify an event.
+<sup>+</sup> A trigger is a word or a phrase that is used in a rule-based system to signal the presence of an event of interest.
 
 
-We apply this event extraction framework to reading the text of both scientific publications and source comments. Event extraction includes applying [Odin grammar rules](https://github.com/ml4ai/automates/tree/master/src/text_reading/src/main/resources/org/clulab/aske_automates/grammars) to free text and refining the produced Mentions using a set of [heuristics](src/text_reading/src/main/scala/org/clulab/aske/automates/OdinActions.scala) (e.g., expanding variable descriptions to complete phrases and filtering out apparent false positives). As a result of reading text of documents, we obtain two types of alignment elements: `text_var`, which is the `variable` argument of extracted `Definition` mentions (e.g., _LAI_, _Tmax_) and `text_span`, which is the `definition` argument of extracted `Definition` mentions (e.g., _leaf area index_, _maximum temperature_). Further, we will expand the inventory of text-based link elements to include parameter settings (or constraints) and units, both of which we extract, but are not currently aligning.
+We apply this event extraction framework to reading the text of both scientific publications and source comments. Event extraction includes applying [Odin grammar rules](https://github.com/ml4ai/automates/tree/master/src/text_reading/src/main/resources/org/clulab/aske_automates/grammars) to free text and refining the produced Mentions using a set of [heuristics](src/text_reading/src/main/scala/org/clulab/aske/automates/OdinActions.scala) (e.g., expanding variable descriptions to complete phrases and filtering out apparent false positives). This document text reading produces two types of alignment elements: `text_var`, which is the `variable` argument of extracted `Definition` mentions (e.g., _LAI_, _Tmax_) and `text_span`, which is the `definition` argument of extracted `Definition` mentions (e.g., _leaf area index_, _maximum temperature_). In the future, we will expand the inventory of text-based link elements to include parameter settings (or constraints) and units, both of which we extract, but are not currently aligning.
 
-Applying the event extraction framework to reading source comments, we extract comment definition mentions with two arguments: variable and definition, with the latter used as the `comment_span` element in the alignment pipeline. Source comments that we use follow a standard pattern of `<variable name> <variable definition> (<optional unit>)`, so simple rules with basic heuristics (e.g., a variable cannot be a number) are currently sufficient; additionally, if source code variables are available in the input to the alignment pipeline, we only keep comment definitions whose variables overlap with the source code variables.
+Applying the event extraction framework to source comments, we extract comment definition mentions with two arguments: variable and definition, with the latter used as the `comment_span` element in the alignment pipeline. Source comments that we handle follow a standard pattern of `<variable name> <variable definition> (<optional unit>)`, so simple rules with basic heuristics (e.g., a variable cannot be a number) are currently sufficient; additionally, if source code variables are available in the input to the alignment pipeline, we only keep comment definitions whose variables overlap with the source code variables.
 
 Extracting mentions from scientific publications is a relatively time-consuming step (#todo: time estimate), so it is done offline. Source comments tend to be sparse enough to allow for quick processing, which means that unlike text mentions, mentions from source comments can be extracted as part of running the full pipeline ([see the code here](https://github.com/ml4ai/automates/blob/b1f7061d5fe2e9b4e6259219c3e88b2469e99b41/src/text_reading/src/main/scala/org/clulab/utils/AlignmentUtils.scala#L65)).
 
@@ -187,16 +187,16 @@ An example of a token-based rule:
 
 ```
 
-This rules is used to extract events from source code comments. Here, we extract a definition event that includes two arguments: a previously extracted <sup>1</sup>  variable (here _EEQ_) and a previously unseen <sup>2</sup>  definition (here _Equilibrium evaporation_). 
+This rules is used to extract events from source code comments. Here, we extract a definition event that includes two arguments: a previously extracted <sup>1</sup>  Variable (here _EEQ_), which will be the `variable` argument, and a previously unseen <sup>2</sup>  definition (here _Equilibrium evaporation_). 
 
-<sup>1</sup> see the @ sign before the variable and the type `Variable` after the variable argument in the pattern
+<sup>1</sup> following the pattern: ```@<arg_name>:<Label_of_previously_found_Mention>```
 
 <sup>2</sup> the syntax to assign a label to a pattern: `(?<label> pattern)`
 
 ## Step 3 (optional): Ground extracted events to the Scientific Variable Ontology (SVO) <a name="pipeline-svo"></a>
 
 ### Overview <a name="svo_overview"></a>
-Mentions extracted during Step 2 can be grounded to the [Scientific Variables Ontology](http://www.geoscienceontology.org/). We ground text variables (`text_var`s) to SVO concepts through the associated descriptions (`text_span`s) using string matching. We use the terms in the description for grounding to SVO because they, unlike short variable names, are expressed in natural language, which makes them less ambiguous and more likely to be present in the ontology (e.g., _leaf are index_ is present in the SVO, while _LAI_ is not).
+Mentions extracted during Step 2 can be grounded to the [Scientific Variables Ontology](http://www.geoscienceontology.org/). We ground text variables (`text_var`s) to SVO concepts through the associated descriptions (`text_span`s) using string matching. We use the terms in the description for grounding to SVO because they, unlike short variable names, are expressed in natural language, which makes them less ambiguous and more likely to be present in the ontology (e.g., _leaf area index_ is present in the SVO, while _LAI_ is not).
 
 
 ### Usage: <a name="svo_usage"></a>
@@ -222,19 +222,19 @@ Currently, we produce the following alignments (see [Figure 1](#linkElementsFig)
 
 - Document equation (`equation_span`) -> document text span (`text_span`) (Link type 1):
 
-  We align document text spans to the variables in the latex representation of the document equation, produced using computer vision-based equation reading system (#todo: link eq reading wiki). We chunk the latex equation. Every chunk, which is a potential variable, is normalized by removing LaTeX control sequences and replacing spelt out Greek letters with unicode (e.g., `E_\text{PEN}` -> `EPEN`). We then string match the normalized chunk to the text span (`text_span` is the definition argument of the mention) via the variable argument of the mention, e.g.:
+  We align document text spans to the variables in the latex representation of the document equation, produced using computer vision-based [equation reading system](https://github.com/ml4ai/automates/wiki/Equation-Detection-and-Decoding). Once we have the predicted latex equation, we chunk it using heuristics to group tokens which are part of the same variable. Every chunk, which is a potential variable, is normalized by removing LaTeX control sequences (e.g., `E_\text{PEN}` -> `EPEN`) and replacing spelled-out Greek letters with unicode ('alpha' -> `α`). We then align the normalized chunk to extracted text variables through string matching distance.  Since we extracted the text variables in the context of their definitions, this essentially produces an alignment between the equation chunk and a text definition (i.e., `text_span`), e.g.:
 
   `E_\text{PEN}` (latex chunk) -> `EPEN` (normalized chunk) -> `EPEN` (text_var) -> `results of the Penman model` (text_span)
 
-  The chunks that did not have an exact match are discarded.
+  The chunks that did not have an exact match are discarded. (#todo Masha -- we don't use string-edit-dist?)
 
 - Source code identifier (`identifier`) -> source code comment text span (`comment_span`) (Link type 2):
 
-  Since source code identifier and source code comments come from the same code base, they match exactly (case-insensitive). This mean we can align source code identifier to the source comment text span by finding a comment definition mention whose variable argument matches the identifier exactly.
+  Since source code identifiers and source code comments come from the same code base, they match exactly (case-insensitive). This mean we can align source code identifiers to source comment text spans by finding a comment definition mention whose variable argument matches the identifier exactly.
 
 - Source code comment text span (`comment_span`) -> document text span (`text_span`) (Link type 3):
 
-  The alignment is based on comparing _word embeddings_ from the words in the extracted definitions from free text and source code comments. Formally, each of the vector embeddings for the words in the description of a source code variable (`identifier`) are compared (using [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity)) with each of the embeddings for the words in the definition of a text variable (`text_var`). The score for the alignment between the variables is the sum of the average vector similarity and the maximum vector similarity, for a score
+  The alignment is based on comparing _word embeddings_ from the words in the extracted definitions from free text and source code comments. Formally, each of the embeddings for the words in the description of a source code variable (`identifier`) are compared with each of the embeddings for the words in the definition of a text variable (`text_var`) using [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity). The alignment score between the variables is the sum of (a) the average and (b) the maximum vector similarities, for a score
 which ranges between [-2.0, 2.0] (from least similar to most similar) (#todo: not sure this is true---seen values over 2.0; check with Becky how to normalize). The intuition is that the alignment is based on the overall similarity as well as the single best semantic match.
 
 - Document in-text variable (`text_var`) -> document text span (`text_span`) (Link type 4)
