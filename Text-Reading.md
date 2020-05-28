@@ -58,12 +58,22 @@ Source comments come as plain text, so our text reading system can be applied to
 
 ### Usage: <a name="pdf2text_usage"></a>
 
-To perform the step, you need to have Science Parse running. One option to do that is to clone the [Science Parse git repo](https://github.com/allenai/science-parse) and run the science-parse-server-assembly jar with the following command:
-(#todo Masha : why not suggest the docker-compose way?)
+To perform the step, you need to have Science Parse running. Below are the two options of how to get Science Parse running.
+
+#### Docker-compose
+
+- `cd` to the directory `<automates_root>/text_reading/docker`
+- Run the command `docker-compose up scienceparse`
+
+#### Using Science Parse git repo
+
+One option to do that is to clone the [Science Parse git repo](https://github.com/allenai/science-parse) and run the science-parse-server-assembly jar with the following command:
+
 ```
 java -Xmx8g -jar science-parse-server-assembly-2.0.3.jar
 ```
-The conversion can then be done in bulk by running:
+
+With the Science Parse running, the conversion can then be done in bulk by running:
 
 ```
 sbt 'runMain org.clulab.aske.automates.apps.ParsePdfsToJson <directory_containing_pdfs> <output_directory>'
@@ -222,11 +232,9 @@ Currently, we produce the following alignments (see [Figure 1](#linkElementsFig)
 
 - Document equation (`equation_span`) -> document text span (`text_span`) (Link type 1):
 
-  We align document text spans to the variables in the latex representation of the document equation, produced using computer vision-based [equation reading system](https://github.com/ml4ai/automates/wiki/Equation-Detection-and-Decoding). Once we have the predicted latex equation, we chunk it using heuristics to group tokens which are part of the same variable. Every chunk, which is a potential variable, is normalized by removing LaTeX control sequences (e.g., `E_\text{PEN}` -> `EPEN`) and replacing spelled-out Greek letters with unicode ('alpha' -> `α`). We then align the normalized chunk to extracted text variables through string matching distance.  Since we extracted the text variables in the context of their definitions, this essentially produces an alignment between the equation chunk and a text definition (i.e., `text_span`), e.g.:
+  We align document text spans to the variables in the latex representation of the document equation, produced using computer vision-based [equation reading system](https://github.com/ml4ai/automates/wiki/Equation-Detection-and-Decoding). Once we have the predicted latex equation, we chunk it using heuristics to group tokens which are part of the same variable. Every chunk, which is a potential variable, is normalized by removing LaTeX control sequences (e.g., `E_\text{PEN}` -> `EPEN`) and replacing spelled-out Greek letters with unicode ('alpha' -> `α`). We then align the normalized chunk to extracted text variables through string edit distance.  Since we extracted the text variables in the context of their definitions, this essentially produces an alignment between the equation chunk and a text definition (i.e., `text_span`), e.g.:
 
   `E_\text{PEN}` (latex chunk) -> `EPEN` (normalized chunk) -> `EPEN` (text_var) -> `results of the Penman model` (text_span)
-
-  The chunks that did not have an exact match are discarded. (#todo Masha -- we don't use string-edit-dist?)
 
 - Source code identifier (`identifier`) -> source code comment text span (`comment_span`) (Link type 2):
 
@@ -235,7 +243,7 @@ Currently, we produce the following alignments (see [Figure 1](#linkElementsFig)
 - Source code comment text span (`comment_span`) -> document text span (`text_span`) (Link type 3):
 
   The alignment is based on comparing _word embeddings_ from the words in the extracted definitions from free text and source code comments. Formally, each of the embeddings for the words in the description of a source code variable (`identifier`) are compared with each of the embeddings for the words in the definition of a text variable (`text_var`) using [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity). The alignment score between the variables is the sum of (a) the average and (b) the maximum vector similarities, for a score
-which ranges between [-2.0, 2.0] (from least similar to most similar) (#todo: not sure this is true---seen values over 2.0; check with Becky how to normalize). The intuition is that the alignment is based on the overall similarity as well as the single best semantic match.
+which ranges between [-2.0, 2.0] (from least similar to most similar). The intuition is that the alignment is based on the overall similarity as well as the single best semantic match.
 
 - Document in-text variable (`text_var`) -> document text span (`text_span`) (Link type 4)
 
