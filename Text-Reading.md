@@ -137,9 +137,9 @@ Extracting mentions from scientific publications is a relatively time-consuming 
 
 #### Mention Extraction: <a name="mentionExtraction"></a>
 
-To extract mentions from the json files we produced during Step 1, use the `/jsonDoc_to_mentions` endpoint. The endpoint takes as input a json file with the following structure:
+To extract mentions from the json files we produced during Step 1, use the `/jsonDoc_to_mentions` endpoint. The endpoint takes as input a json object with the following structure:
 
-* `'json' : <path to the serialized Document json file>`.
+* `'json' : <path to the json file produced by Science Parse>`.
 
 To send requests via the endpoint, you need to have the webapp running (see more [here](#webapp)). You can extract mentions by using `CURL`:
 
@@ -147,9 +147,10 @@ To send requests via the endpoint, you need to have the webapp running (see more
 > curl \
   --header "Content-type: application/json" \
   --request POST \
-  --data '<input JSON file>' \
+  --data '<input JSON object>' \
   http://localhost:9000/jsonDoc_to_mentions
 ```
+Example of the data argument: `--data '{"json": "userDir/petpno_Penman.json"}'`
 
 **NOTE:** Steps 1 and 2 can be done jointly by using the `pdf_to_mentions` endpoint, which requires that Science Parse is running and takes as input a JSON with the following parameter:
  * `pdf`: the path to the PDF file to process
