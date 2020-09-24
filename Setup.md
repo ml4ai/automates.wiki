@@ -1,5 +1,7 @@
 # Text Reading
 
+**NOTE:** running with Java 11 may cause errors related to Stanford NLP utils. In that case, downgrade to Java 8 (see [here](https://github.com/stanfordnlp/CoreNLP/issues/367) for discussion).
+
 ## Dependencies:
 
 ### Regextools:
@@ -19,11 +21,30 @@
 
 ### Python dependencies
 
-1. [SPARQLWrapper](https://pypi.org/project/SPARQLWrapper/):
+1. Python 3.x.x
+
+2. [SPARQLWrapper](https://pypi.org/project/SPARQLWrapper/):
 
    ```pip install SPARQLWrapper```
 
+3. numpy 
+
+4. tqdm
+
+5. lxml
+
+6. webcolors
+
+7. pdf2image
+
+8. pillow
+
+9. pdfminer.six
+
+**NOTE:** dependencies 4-9 are required for proper functioning of pdfalign methods and are described in the [pdfalign setup page](https://github.com/ml4ai/automates/blob/master/automates/apps/pdfalign/setup.py) or the [pdfalign readme page](https://github.com/ml4ai/automates/tree/master/automates/apps/pdfalign). 
+
 #TODO: there may be more python dependencies that have to be installed 
+
 
 ## Editing the config file:
 
