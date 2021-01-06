@@ -282,6 +282,12 @@ It can be started up directly from the command line in one fell swoop
 > sbt webapp/run
 ```
 
+To override the default project directory, use the `-Dapps.projectDir` flag:
+
+```bash
+> sbt -Dapps.projectDir=/local/path/to/automates webapp/run
+```
+
 `sbt` may take several minutes to bring up the application, especially the first time, as various
 dependencies are downloaded and the reader itself is compiled.  Numerous logging messages should keep
 you posted on the progress.
