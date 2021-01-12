@@ -2,6 +2,15 @@
 
 **NOTE:** running with Java 11 may cause errors related to Stanford NLP utils. In that case, downgrade to Java 8 (see [here](https://github.com/stanfordnlp/CoreNLP/issues/367) for discussion).
 
+# To install java on a mac:
+
+Download: `https://adoptopenjdk.net/?variant=openjdk8&jvmVariant=hotspot`
+
+```bash
+> brew tap AdoptOpenJDK/openjdk
+> brew install --cask adoptopenjdk8
+```
+
 ## Dependencies:
 
 ### Regextools:
