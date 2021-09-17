@@ -194,4 +194,11 @@ These parquet files should then be ready for processing by Paul's script in Auto
 
 ## Known issues
 
-- [2021-09-16]: It appears that only one docker swarm can run at a time. If more that one COSMOS execution is initiated at the same time, the most recent will execute to completion and the other appears to fail. This has not been rigorously tested. TODO: Follow up with Ian Ross @ UWisc.
+- [2021-09-16 - on kraken]: It appears that only one docker swarm can run at a time. If more that one COSMOS execution is initiated at the same time, the most recent will execute to completion and the other appears to fail. This has not been rigorously tested. TODO: Follow up with Ian Ross @ UWisc.
+- [2021-09-16 - COSMOS pipeline not working on carp]: Paul and Ian did a lot of work attempting to get COSMOS running on carp, but does not work yet. Current recommendation is to try the following:
+  - first: try uninstalling (in the reverse order from installation
+    - docker-compose
+    - Nvidia-docker (sometimes called nvidia-docker2 or nvidia-container-toolkit)
+    - docker-ci runtime environment
+    - ... then, try reinstalling in original order, then attempt to proceed with setup as described above.
+  - second: if the above does not work, consider doing a complete os wipe of carp and rebuild from beginning.
