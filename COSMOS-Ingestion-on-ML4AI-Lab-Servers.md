@@ -19,8 +19,8 @@ The following is a list of required software (paired with setup guides) that wil
 
 ## Ingestion pipeline setup
 - Ensure your user account is in the `ai` and `docker` user groups
-- Clone the [Cosmos repository](https://github.com/UW-COSMOS/Cosmos) to a location in your home directory (for this document we will use `/home/my_username/Cosmos` to refer to that location)
-- Create a data directory structure.
+- Clone the [Cosmos repository](https://github.com/UW-COSMOS/Cosmos) to a location in your home directory (for this working example we will use `/home/my_username/Cosmos` to refer to that location)
+- Create a data directory structure to store COSMOS input, temp and output files.
   - The root of my data directory structure will be `/home/my_username/COSMOS-data/`.
   - Add the following sub-directories:
     - `/home/my_username/COSMOS-data/input_files/`
@@ -28,7 +28,46 @@ The following is a list of required software (paired with setup guides) that wil
     - `/home/my_username/COSMOS-data/tmp_files/`
   - Change the file permissions on the root dir and all child dirs to allow full access with the command:
     - `chmod -R 777 /home/my_username/COSMOS-data/`
-    - This is necessary for COSMOS to read/write data in these dirs (execution access is also needed for some reason)
+    - This is necessary for COSMOS to read/write data in these dirs (execution access (x) is also needed for some reason)
+- Create the file `.env` within `/home/my_username/Cosmos/deployment` with the content that follows. NOTE: you will need to replace the `<absolute_path_to_COSMOS_data>` for INPUT_DIR, TMP_DIR, and OUTPUT_DIR with the appropriate absolute path, which in our working example here is `/home/my_username/COSMOS-data`.
+```
+BASE_IMAGE=uwcosmos/cosmos-base-cu111:latest
+DETECT_IMAGE=uwcosmos/cosmos-ingestion-cu111:latest
+WORKER_IMAGE=uwcosmos/cosmos-ingestion-cu111:latest
+RETRIEVAL_IMAGE=uwcosmos/cosmos-retrieval:latest
+EXTRACTION_IMAGE=ankurgos/cosmos-extraction:latest
+VISUALIZER_IMAGE=uwcosmos/visualizer_kb:latest
+LINKING_IMAGE=uwcosmos/cosmos-linking:latest
+UPLOAD_IMAGE=uwcosmos/cosmos-api:latest
+API_IMAGE=uwcosmos/cosmos-api:latest
+
+SCHEDULER_ADDRESS=scheduler:8786
+ELASTIC_ADDRESS=es01:9200
+NUM_PROCESSES=$WORKER_PROCS
+
+WORKER_PROCS=4
+DETECT_PROCS=1
+
+# Default to GPU
+DEVICE=cuda
+RERANKING_DEVICE=cuda
+
+# Uncomment to use CPUs
+#DEVICE=cpu
+#RERANKING_DEVICE=cpu
+
+# Env vars for training
+TRAINING_DIR=/path/to/training_data
+VALIDATION_DIR=/path/to/validation_data/
+CONFIG_DIR=${PWD}/deployment/configs
+WEIGHTS_DIR=/path/for/training/output
+
+# Env vars for primary pipeline
+INPUT_DIR=<absolute_path_to_COSMOS_data>/input_files
+TMP_DIR=<absolute_path_to_COSMOS_data>/tmp_files
+OUTPUT_DIR=<absolute_path_to_COSMOS_data>/output_files
+ELASTIC_DATA_PATH=/path/for/elasticsearch/
+```
 
 ## Transferring data to/from ML4AI Lab servers
 
