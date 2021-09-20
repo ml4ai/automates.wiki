@@ -63,7 +63,9 @@ For [text reading and alignment pipeline](https://github.com/ml4ai/automates/wik
 
 `alignment.w2vPath` - path to the word embedding file (see details in #w2vec)). 
 
-You can update the other paths in the config file as needed, e.g., update the `apps.inputDirectory` and `apps.outputDirectory` if you wish to use any of the apps [here.](https://github.com/ml4ai/automates/tree/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/apps)
+`apps.inputType` - input file extension, e.g., json. 
+
+You can update the other paths in the config file as needed, e.g., update the `apps.inputDirectory` and `apps.outputDirectory` if you wish to use any of the apps [here.](https://github.com/ml4ai/automates/tree/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/apps)   
 
 ## Word vectors <a name="w2vec"></a>
 
