@@ -73,7 +73,7 @@ jobs:
 ## Other details
 - The reason we have two separate docker images (one for the TR pipeline and one for everything else) is due to space constraints on the GH Actions (free tier) runner. Currently, we have to pull one image, run its tests, delete it, pull the other image, and run its tests in order to complete the CI process.
 - As long as Actions remain enabled, no additional setup steps or configuration is needed in the AutoMATES GitHub repo settings page.
-- Branch protections currently 
+- Branch protections are currently enabled on master and will prevent non-admin users from pushing to master directly or merging a PR to master without passing tests and an official code review.
 
 ## Future enhancements
 - Utilize GH Actions docker cache to cache the layers of our docker images. Images can then be rebuilt when requirements change, and only those layers effected will be rebuilt. The rebuilt images can then be pushed to our lab DockerHub account automatically instead of needing to be rebuilt locally whenever a change occurs. This will also prevent pulls of the docker images from occurring during each testing session.
