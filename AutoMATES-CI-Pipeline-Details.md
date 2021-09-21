@@ -40,6 +40,9 @@ jobs:
 ```
 
 #### Environment variable definition
+**Note:** the Dockerfiles for the two docker images described below are located at:
+- `ml4ailab/automates:tr-pipeline`: located at `automates/tests/text_reading/Dockerfile`
+- `ml4ailab/automates:assembly-pipeline`: located at `automates/tests/model_assembly/Dockerfile`
 ```yaml
           CI_ENV=`bash <(curl -s https://codecov.io/env)`
           TR_IMAGE=ml4ailab/automates:tr-pipeline
@@ -71,6 +74,11 @@ jobs:
 ```
 
 ## Other details
+- Sometimes it is necessary to rebuild one of the docker images in order to add new dependencies to the image before running CI tests. This can be done using the following sequence of commands:
+  - Change dir to the correct directory (mentioned above)
+  - Make any necessary changes to the appropriate Dockerfile
+  - `docker build -t ml4ailab/automates:<tag-name> .`
+  - `docker push ml4ailab/automates:<tag-name>`
 - The reason we have two separate docker images (one for the TR pipeline and one for everything else) is due to space constraints on the GH Actions (free tier) runner. Currently, we have to pull one image, run its tests, delete it, pull the other image, and run its tests in order to complete the CI process.
 - As long as Actions remain enabled, no additional setup steps or configuration is needed in the AutoMATES GitHub repo settings page.
 - Branch protections are currently enabled on master and will prevent non-admin users from pushing to master directly or merging a PR to master without passing tests and an official code review.
