@@ -1,0 +1,42 @@
+# Creating Ubuntu VM
+
+note: I am not sure if VirtualBox works with the new MacOS cpu architecture.
+
+1. Download and install virtual box from https://www.virtualbox.org/wiki/Downloads. (Note: You may have to allow virtual box some permissions inside of system preferences during installation.)
+2. Download Ubuntu 20.04.3 LTS 64 bit desktop image (https://releases.ubuntu.com/20.04/).
+3. Launch Virtual Box
+4. Click the "New" button in the menu.
+5. Give it a name like "GhidraUbuntuVM"
+6. Make sure the type and version are Linux and Ubuntu 64-bit.
+7. Select the amount of memory to give it. You should select at least 4gb as that is what is required by Ghidra.
+8. Select "Create a virtual hard drive now" and then choose VDI.
+9. Select a dynamically allocated drive.
+10. Select the size of the initial disk. I chose 10GB as that is about how much space you need to install ubuntu, but remember this will grow dynamically if you need it.
+11. Your VM should now be created. Select it in the VirtualBox list and click start.
+12. It should now ask for a virtual optical disk file. Click the folder next to the selection box.
+13. You should now be in a window with a list of potential ISOs (this list is probably empty). Click the ADD button on the top menu bar.
+14. Using the folder window, navigate to and select the ubuntu .iso file we downloaded in step 2. Once added, select this from the iso file list and start your VM. At this point, the VM should start and initialize ubuntu.
+15. When your VM loads and is on the installation window, select install ubuntu.
+16. Select normal installation and unselect the "download ubuntu updates" option.
+17. Select erase disk and install ubuntu.
+18. This should take some time to install and then reboot. Then, you should have a VM with ubuntu on it!
+
+# Installing and running Ghidra
+
+## Prereqs
+
+1. Open the Ubuntu terminal
+2. Install curl via `sudo apt install curl`
+
+## Installing JDK via sdkman
+
+1. In the terminal, run `curl -s "https://get.sdkman.io" | bash`
+2. Then run `source "$HOME/.sdkman/bin/sdkman-init.sh"`
+3. Finally, install a Java 11 jdk via `sdk install java 11.0.11.j9-adpt`
+
+
+## Installing Ghidra
+1. Make a directory to install ghidra in (I just made it under ~/ghidra) and cd into it
+2. Download ghidra via `curl https://ghidra-sre.org/ghidra_9.1.2_PUBLIC_20200212.ziphttps://ghidra-sre.org/ghidra_9.1.2_PUBLIC_20200212.zip > ghidra_9.1.2_PUBLIC_20200212.zip` (or find a newer release of ghidra here https://ghidra-sre.org/releaseNotes_9.2.html)
+3. Inside of the same directory, run `unzip ghidra_9.1.2_PUBLIC_20200212.zip`
+4. cd into `ghidra_9.1.2_PUBLIC_20200212` and run `./ghidraRun` to start ghidra.
