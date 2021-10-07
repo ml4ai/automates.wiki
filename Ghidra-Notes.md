@@ -1,4 +1,4 @@
-# Creating Ubuntu VM
+# Creating Ubuntu VM for Ghidra
 
 note: I am not sure if VirtualBox works with the new MacOS cpu architecture.
 
