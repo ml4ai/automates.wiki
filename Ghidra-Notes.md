@@ -39,7 +39,11 @@ note: I am not sure if VirtualBox works with the new MacOS cpu (M\#) architectur
 
 ### Installing Ghidra
 1. Make a directory to install ghidra in (I just made it under ~/ghidra) and cd into it
-2. Download ghidra via `curl https://ghidra-sre.org/ghidra_9.1.2_PUBLIC_20200212.zip > ghidra_9.1.2_PUBLIC_20200212.zip` (or find a newer release of ghidra here https://ghidra-sre.org/releaseNotes_9.2.html)
+2. Download ghidra -- check for [latest release](https://github.com/NationalSecurityAgency/ghidra/releases). For example, to download 10.0.4 using `curl`:
+```
+curl -L -o ghidra_10.0.4_PUBLIC_20210928.zip https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_10.0.4_build/ghidra_10.0.4_PUBLIC_20210928.zip
+```
+<!-- `curl https://ghidra-sre.org/ghidra_9.1.2_PUBLIC_20200212.zip > ghidra_9.1.2_PUBLIC_20200212.zip` (or find a newer release of ghidra here https://ghidra-sre.org/releaseNotes_9.2.html) -->
 3. Inside of the same directory, run `unzip ghidra_9.1.2_PUBLIC_20200212.zip`
 4. cd into `ghidra_9.1.2_PUBLIC_20200212` and run `./ghidraRun` to start ghidra.
 
