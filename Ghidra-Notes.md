@@ -63,7 +63,7 @@ curl -L -o ghidra_10.0.4_PUBLIC_20210928.zip https://github.com/NationalSecurity
 4. cd into `ghidra_9.1.2_PUBLIC_20200212` and run `./ghidraRun` to start ghidra.
 
 
-## Additional Setup (gcc 10.1.0, python dev)
+## Additional VM Setup (gcc 10.1.0, python dev, shared folder)
 
 ### Installing gcc 10.1.0
 
@@ -102,6 +102,23 @@ Activate venv
 ```
 source ~/.python_venv/<my_env>/bin/activate
 ```
+
+### Setting up VirtualBox shared folder
+
+Following instructions here: https://gist.github.com/estorgio/1d679f962e8209f8a9232f7593683265
+
+NOTE: Encountered differences in steps (with VirtualBox 6.1):
+
+9. The Guest Additions CD image was already mounted as: /media/claytonm/VBox_GAs_6.1.26
+10. skipped due to 9
+11. build-essential already installed (when installing gcc-10.1)
+12. Continue with this step, but using different path: `sudo /media/claytonm/VBox_GAs_6.1.26/./VBoxLinuxAdditions.run`
+
+After this, followed from steps 13 onward
+
+15. In step 6 I had named by folder `VirtualBox_shared_folder`, so in this step, the command was: `sudo mount -t vboxsf VirtualBox_shared_folder ~/shared`
+
+Everything beyond 15., including making the mount folder persistent by editing fstab and modules worked!
 
 
 # Ghidra Plugin notes
