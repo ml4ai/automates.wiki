@@ -44,6 +44,7 @@ The above did not resolve the problem, however I suspect completing step 2 (inst
 1. Open the Ubuntu terminal
 2. Install curl via `sudo apt install curl`
 
+
 ### Installing JDK via sdkman
 
 1. In the terminal, run `curl -s "https://get.sdkman.io" | bash`
@@ -62,9 +63,45 @@ curl -L -o ghidra_10.0.4_PUBLIC_20210928.zip https://github.com/NationalSecurity
 4. cd into `ghidra_9.1.2_PUBLIC_20200212` and run `./ghidraRun` to start ghidra.
 
 
+## Additional Setup (gcc 10.1.0, python dev)
+
 ### Installing gcc 10.1.0
 
 - https://solarianprogrammer.com/2016/10/07/building-gcc-ubuntu-linux/
+
+### Misc dev
+
+```
+sudo apt install git
+```
+
+### Installing Python (3.9) and python virtual environment
+
+Install the latest Python 3.9
+```
+sudo apt update && sudo apt upgrade
+sudo apt install python3.9
+```
+
+Install Python venv
+```
+sudo apt install python3.9-venv
+```
+
+If you don't already have a place to store your virtual envs
+```
+mkdir ~/.python_venv
+```
+
+Create a Python3.9 virtual environment
+```
+python3.9 -m venv ~/.python_venv/<my_env>
+```
+
+Activate venv
+```
+source ~/.python_venv/<my_env>/bin/activate
+```
 
 
 # Ghidra Plugin notes
