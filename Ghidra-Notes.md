@@ -23,6 +23,15 @@ note: I am not sure if VirtualBox works with the new MacOS cpu (M\#) architectur
 17. Select erase disk and install ubuntu.
 18. This should take some time to install and then reboot. Then, you should have a VM with ubuntu on it!
 
+### If VM desktop does not resize when resizing the VM window
+
+(Clay on MacOS): Found that desktop does not dynamically resize to fit when resizing the window. I first tried:
+1. https://help.cyberstartamerica.org/help/virtualbox-vm-screen-size-is-very-small-even-in-full-screen-mode
+
+The above did not resolve the problem, however I suspect completing step 2 (installing the VirtualBox Extension Pack) *might* have helped in combination with the following:
+
+2. https://www.youtube.com/watch?v=Gk0NUAiK1IA
+
 ### Resizing VM Disk
 
 1. Follow the instructions here up to 6:42 -- see if your GParted disk representation looks the same; if not, then check out next video: https://www.youtube.com/watch?v=r_UyKufXR3c
