@@ -25,7 +25,7 @@ note: I am not sure if VirtualBox works with the new MacOS cpu (M\#) architectur
 
 ### Resizing VM Disk
 
-1. Follow the instructions here up to 6:42 -- see if your GParted disk representation looks the same; if not, then check out next video: https://www.youtube.com/watch?v=r_UyKufXR3c
+1. Follow the instructions here up to 6:42 -- see if your GParted disk representation looks the same; if not, (e.g., /dev/sda1 is fat32) then check out next video: https://www.youtube.com/watch?v=r_UyKufXR3c
 2. If by 6:42 in the video above you find your partition information doesn't look the same, then try this video (this worked for Clay): https://www.youtube.com/watch?v=rC68xA2u7Yw
 
 ## Installing and running Ghidra
