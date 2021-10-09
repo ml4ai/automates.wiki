@@ -2,7 +2,7 @@
 
 note: I am not sure if VirtualBox works with the new MacOS cpu (M\#) architecture.
 
-## Setting up VM
+## Setting up VM with Ghidra and gcc 10.1.0
 
 1. Download and install virtual box from https://www.virtualbox.org/wiki/Downloads. (Note: You may have to allow virtual box some permissions inside of system preferences during installation.)
 2. Download Ubuntu 20.04.3 LTS 64 bit desktop image (https://releases.ubuntu.com/20.04/).
@@ -60,6 +60,12 @@ curl -L -o ghidra_10.0.4_PUBLIC_20210928.zip https://github.com/NationalSecurity
 <!-- `curl https://ghidra-sre.org/ghidra_9.1.2_PUBLIC_20200212.zip > ghidra_9.1.2_PUBLIC_20200212.zip` (or find a newer release of ghidra here https://ghidra-sre.org/releaseNotes_9.2.html) -->
 3. Inside of the same directory, run `unzip ghidra_9.1.2_PUBLIC_20200212.zip`
 4. cd into `ghidra_9.1.2_PUBLIC_20200212` and run `./ghidraRun` to start ghidra.
+
+
+### Installing gcc 10.1.0
+
+- https://solarianprogrammer.com/2016/10/07/building-gcc-ubuntu-linux/
+
 
 # Ghidra Plugin notes
 
