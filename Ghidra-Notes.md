@@ -13,7 +13,7 @@ note: I am not sure if VirtualBox works with the new MacOS cpu (M\#) architectur
 7. Select the amount of memory to give it. You should select at least 4gb as that is what is required by Ghidra.
 8. Select "Create a virtual hard drive now" and then choose VDI.
 9. Select a dynamically allocated drive.
-10. Select the size of the initial disk. I chose 10GB as that is about how much space you need to install ubuntu, but remember this will grow dynamically if you need it.
+10. Select the size of the initial disk. May be able to get by with 10GB; however, (Clay) running VirtualBox on MacOS found this to run out of space quickly and dynamic allocation does did not _automatically_ resize -- see note on resizing, below.
 11. Your VM should now be created. Select it in the VirtualBox list and click start.
 12. It should now ask for a virtual optical disk file. Click the folder next to the selection box.
 13. You should now be in a window with a list of potential ISOs (this list is probably empty). Click the ADD button on the top menu bar.
@@ -22,6 +22,11 @@ note: I am not sure if VirtualBox works with the new MacOS cpu (M\#) architectur
 16. Select normal installation and unselect the "download ubuntu updates" option.
 17. Select erase disk and install ubuntu.
 18. This should take some time to install and then reboot. Then, you should have a VM with ubuntu on it!
+
+### Resizing VM Disk
+
+1. Follow the instructions here up to 6:42 -- see if your GParted disk representation looks the same; if not, then check out next video: https://www.youtube.com/watch?v=r_UyKufXR3c
+2. If by 6:42 in the video above you find your partition information doesn't look the same, then try this video (this worked for Clay): https://www.youtube.com/watch?v=rC68xA2u7Yw
 
 ## Installing and running Ghidra
 
