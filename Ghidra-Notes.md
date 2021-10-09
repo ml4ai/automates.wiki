@@ -13,7 +13,7 @@ note: I am not sure if VirtualBox works with the new MacOS cpu (M\#) architectur
 7. Select the amount of memory to give it. You should select at least 4gb as that is what is required by Ghidra.
 8. Select "Create a virtual hard drive now" and then choose VDI.
 9. Select a dynamically allocated drive.
-10. Select the size of the initial disk. May be able to get by with 10GB; however, (Clay) running VirtualBox on MacOS found this to run out of space quickly and dynamic allocation does did not _automatically_ resize -- see section on *Resizing VM Disk*, below.
+10. Select the size of the initial disk. May be able to get by with 10GB; however, (Clay) running VirtualBox on MacOS found this to run out of space quickly and dynamic allocation does did not _automatically_ resize -- see section on **Resizing VM Disk**, below.
 11. Your VM should now be created. Select it in the VirtualBox list and click start.
 12. It should now ask for a virtual optical disk file. Click the folder next to the selection box.
 13. You should now be in a window with a list of potential ISOs (this list is probably empty). Click the ADD button on the top menu bar.
