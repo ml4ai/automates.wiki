@@ -1,4 +1,21 @@
-# AutoMATES API deployment
+# Overview
+
+The automates API is a web service that provides access to functionality from different parts of the AutoMATES code base. It is a python Flask web app that is located in the repository at `automates/apps/automates` (a very creative and descriptive path name :) ). Documentation for the api is located [here](https://ml4ai.github.io/automates-v2/grfn_api_v1.0.0.html).
+
+# Example calls:
+
+
+# Developing locally
+
+To develop locally, do the following:
+
+1) Have your automates environment set up and activated.
+2) Set the FLASK_APP env variable to `automates.apps.automates.automates`. On a linux system, run `export FLASK_APP=automates.apps.automates.automates`
+3) Run `python3 -m flask run`
+
+The web app should now be running locally!
+
+# AutoMATES API deployment on carp
 
 To redeploy the AutoMATES API on carp:
 
