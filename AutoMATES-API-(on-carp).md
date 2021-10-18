@@ -74,10 +74,7 @@ Auth map file in sites-available called auth-keys.config:
 ```
 map $http_apikey $api_client_name {
 		default "";
-
-		"3mZoTAJlXrjtw7Il5pbfBwbX" "test";
-		"kZNp8uFllb3MWKFfXqMhFCa2" "GE";
-		"kojzLVi21XrcHVJ4f7M82L0g" "ASKE-E";
+		"SOME API KEY" "Name of users of key (i.e. 'test', 'UA', 'GE', etc.";
 }
 ```
 
