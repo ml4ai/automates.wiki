@@ -25,8 +25,8 @@ file <filename>
   - Inside a Hello World executable on OSX: https://adrummond.net/posts/macho
 
 - Ghidra
-  - https://ghidra.re/ghidra_docs/api/overview-tree.html
   - https://github.com/HackOvert/GhidraSnippets
+  - https://ghidra.re/ghidra_docs/api/overview-tree.html
   - https://www.shogunlab.com/blog/2019/04/12/here-be-dragons-ghidra-0.html
 
 - ELF
