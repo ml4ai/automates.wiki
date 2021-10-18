@@ -4,6 +4,26 @@ The automates API is a web service that provides access to functionality from di
 
 # Example calls:
 
+I recommend [postman](https://www.postman.com) for testing calls. A suite of test calls that can be imported to postman are located [here](https://drive.google.com/drive/u/0/folders/1RFqhEfnwtjLIWjtn5n6uH3pF9sQtOSL-) named `AutoMATES.postman_collection.json`.
+
+Generate a GrFN:
+
+`curl --location --request POST 'http://127.0.0.1:5000/api/v1/translate' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+	"source_code_files": [
+		{
+			"file_name": "PID.c",
+			"file_type": "c",
+			"base64_encoding": "I2luY2x1ZGUgPHN0ZGlvLmg+CgpzdHJ1Y3QgX3BpZAp7CglmbG9hdCBTZXRTcGVlZDsKCWZsb2F0IEFjdHVhbFNwZWVkOwoJZmxvYXQgZXJyOwoJZmxvYXQgZXJyX2xhc3Q7CglmbG9hdCBLcCwgS2ksIEtkOwoJZmxvYXQgdm9sdGFnZTsKCWZsb2F0IGludGVncmFsOwp9IHBpZDsKCi8vIGludCB0ZXN0ID0gMTA7Cgp2b2lkIFBJRF9pbml0KCkKewoJcHJpbnRmKCJQSURfaW5pdCBiZWdpbiBcbiIpOwoJcGlkLlNldFNwZWVkID0gMC4wOwoJcGlkLkFjdHVhbFNwZWVkID0gMC4wOwoJcGlkLmVyciA9IDAuMDsKCXBpZC5lcnJfbGFzdCA9IDAuMDsKCXBpZC52b2x0YWdlID0gMC4wOwoJcGlkLmludGVncmFsID0gMC4wOwoJcGlkLktwID0gMC4yOwoJcGlkLktpID0gMC4wMTU7CglwaWQuS2QgPSAwLjI7CglwcmludGYoIlBJRF9pbml0IGVuZCBcbiIpOwp9CgpmbG9hdCBQSURfcmVhbGl6ZShmbG9hdCBzcGVlZCkKewoJcGlkLlNldFNwZWVkID0gc3BlZWQ7CglwaWQuZXJyID0gcGlkLlNldFNwZWVkIC0gcGlkLkFjdHVhbFNwZWVkOwoJcGlkLmludGVncmFsICs9IHBpZC5lcnI7CglwaWQudm9sdGFnZSA9IHBpZC5LcCAqIHBpZC5lcnIgKyBwaWQuS2kgKiBwaWQuaW50ZWdyYWwgKyBwaWQuS2QgKiAocGlkLmVyciAtIHBpZC5lcnJfbGFzdCk7CglwaWQuZXJyX2xhc3QgPSBwaWQuZXJyOwoJcGlkLkFjdHVhbFNwZWVkID0gcGlkLnZvbHRhZ2UgKiAxLjA7CglyZXR1cm4gcGlkLkFjdHVhbFNwZWVkOwp9CgppbnQgbWFpbigpCnsKCXByaW50ZigiU3lzdGVtIGJlZ2luIFxuIik7CglQSURfaW5pdCgpOwoJaW50IGNvdW50ID0gMDsKCXdoaWxlIChjb3VudCA8IDEwMCkKCXsKCQlmbG9hdCBzcGVlZCA9IFBJRF9yZWFsaXplKDIwLjApOwoJCXByaW50ZigiJWZcbiIsIHNwZWVkKTsKCQljb3VudCsrOwoJfQoJLy8gcHJpbnRmKCJjb3VudDogJWRcbiIsIGNvdW50KTsKCS8vIHByaW50ZigiU2V0U3BlZWQ6ICVmXG4iLCBwaWQuU2V0U3BlZWQpOwoJLy8gcHJpbnRmKCJBY3R1YWxTcGVlZDogJWZcbiIsIHBpZC5BY3R1YWxTcGVlZCk7CgkvLyBwcmludGYoImVycjogJWZcbiIsIHBpZC5lcnIpOwoJLy8gcHJpbnRmKCJlcnJfbGFzdDogJWZcbiIsIHBpZC5lcnJfbGFzdCk7CgkvLyBwcmludGYoInZvbHRhZ2U6ICVmXG4iLCBwaWQudm9sdGFnZSk7CgkvLyBwcmludGYoImludGVncmFsOiAlZlxuIiwgcGlkLmludGVncmFsKTsKCS8vIHByaW50ZigiS3A6ICVmXG4iLCBwaWQuS3ApOwoJLy8gcHJpbnRmKCJLaTogJWZcbiIsIHBpZC5LaSk7CgkvLyBwcmludGYoIktkOiAlZlxuIiwgcGlkLktkKTsKCXJldHVybiAwOwp9Cg=="
+		}	
+	],
+	"documentation_files": [],
+	"source_language": "c",
+	"output_model": "GRFN"
+}'
+`
+
 
 # Developing locally
 
