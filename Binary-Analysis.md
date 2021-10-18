@@ -23,3 +23,6 @@ file <filename>
 - OSX / Mach-O
   - OS X ABI Mach-O File Format Reference: https://github.com/aidansteele/osx-abi-macho-file-format-reference
   - Inside a Hello World executable on OSX: https://adrummond.net/posts/macho
+
+- Ghidra
+  - https://ghidra.re/ghidra_docs/api/overview-tree.html
