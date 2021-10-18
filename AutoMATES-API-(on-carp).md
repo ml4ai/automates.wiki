@@ -8,7 +8,8 @@ I recommend [postman](https://www.postman.com) for testing calls. A suite of tes
 
 Generate a GrFN:
 
-`curl --location --request POST 'http://127.0.0.1:5000/api/v1/translate' \
+```
+curl --location --request POST 'http://127.0.0.1:5000/api/v1/translate' \
 --header 'Content-Type: application/json' \
 --data-raw '{
 	"source_code_files": [
@@ -22,7 +23,7 @@ Generate a GrFN:
 	"source_language": "c",
 	"output_model": "GRFN"
 }'
-`
+```
 
 
 # Developing locally
