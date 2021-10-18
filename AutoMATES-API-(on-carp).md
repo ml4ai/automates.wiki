@@ -52,6 +52,8 @@ To redeploy the AutoMATES API on carp:
 
 The AutoMATES API is run on our machine carp. This does not have access to external networks outside of UofA. To get external traffic to the carp machine, we have a proxy set up on the machine hopper (I think that's the correct machine?) that essentially forwards external traffic to the API on carp inside of the UofA network. Below details how the traffic forwarding and token authentication works on hopper using nginx.
 
+** Note this is already done, these are just notes in case it ever needs to be re done**
+
 ## Installation/running
 
 Install nginx
@@ -70,7 +72,7 @@ Create the Nginx Reverse Proxy
 sudo vi etc/nginx/sites-available/reverse-proxy.conf
 ```
 
-basic conf file:
+Basic conf file that passes every request to whatever IP is placed in <IP HERE>. In the config file on hopper, the IP is configured as carps IP.
 
 ```jsx
 server {
@@ -114,7 +116,7 @@ server {
         proxy_pass http://10.128.255.11;
     }
 
-    # Handle outgoing API key validation call. Could remove this and set up a different service to handle.
+    # Handle outgoing API key validation call. This makes it such that nginx is handling the authentication of tokens. Could remove this and set up a different service to handle.
     location = /_validate_apikey {
         internal;
 
@@ -130,7 +132,7 @@ server {
 }
 ```
 
-Restart the service
+Restart the service for authorization to take effect.
 ```
 service nginx restart
 ```
