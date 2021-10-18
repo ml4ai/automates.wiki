@@ -54,19 +54,23 @@ The AutoMATES API is run on our machine carp. This does not have access to exter
 
 ## Installation/running
 
+Install nginx
+```
 sudo apt-get update
-
 sudo apt-get install nginx
+```
 
 Disable the Default Virtual Host:
-
+```
 sudo unlink /etc/nginx/sites-enabled/default
+```
 
 Create the Nginx Reverse Proxy
-
+```
 sudo vi etc/nginx/sites-available/reverse-proxy.conf
+```
 
-bbasic conf file:
+basic conf file:
 
 ```jsx
 server {
@@ -81,15 +85,13 @@ Enable the virtual host
 
 ```
 sudo ln -s /etc/nginx/sites-available/reverse-proxy.conf /etc/nginx/sites-enabled/reverse-proxy.conf
-```
-
 service nginx configtest
-
 service nginx restart
+```
 
 ## Auth
 
-from: [https://www.nginx.com/blog/deploying-nginx-plus-as-an-api-gateway-part-1/](https://www.nginx.com/blog/deploying-nginx-plus-as-an-api-gateway-part-1/)
+from [here](https://www.nginx.com/blog/deploying-nginx-plus-as-an-api-gateway-part-1/)
 
 Auth map file in sites-available called auth-keys.config: 
 
@@ -129,5 +131,6 @@ server {
 ```
 
 Restart the service
-
-**make sure world modelers app doesnt start**
+```
+service nginx restart
+```
