@@ -113,7 +113,7 @@ server {
     listen 80;
     location / {
         auth_request /_validate_apikey; # Calls out to a validate api key endpoint
-        proxy_pass http://10.128.255.11;
+        proxy_pass http://<IP HERE>;
     }
 
     # Handle outgoing API key validation call. This makes it such that nginx is handling the authentication of tokens. Could remove this and set up a different service to handle.
