@@ -6,11 +6,12 @@ The automates API is a web service that provides access to functionality from di
 
 I recommend [postman](https://www.postman.com) for testing calls. A suite of test calls that can be imported to postman are located [here](https://drive.google.com/drive/u/0/folders/1RFqhEfnwtjLIWjtn5n6uH3pF9sQtOSL-) named `AutoMATES.postman_collection.json`.
 
-Generate a GrFN:
+Note the header value "api key" in the examples. To use these examples for local development, simply remove this header. In order to use these examples with the API deployed on carp, you need to replace the <API_KEY> value with a valid api key.
 
 ```
 curl --location --request POST 'http://127.0.0.1:5000/api/v1/translate' \
 --header 'Content-Type: application/json' \
+--header 'apikey: <API_KEY>' \
 --data-raw '{
 	"source_code_files": [
 		{
