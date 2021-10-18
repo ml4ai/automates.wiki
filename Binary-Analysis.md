@@ -26,3 +26,10 @@ file <filename>
 
 - Ghidra
   - https://ghidra.re/ghidra_docs/api/overview-tree.html
+  - https://github.com/HackOvert/GhidraSnippets
+  - https://www.shogunlab.com/blog/2019/04/12/here-be-dragons-ghidra-0.html
+
+- ELF
+  - https://stevens.netmeister.org/631/elf.html
+  - https://linuxhint.com/understanding_elf_file_format/
+  - https://stackoverflow.com/questions/29935915/finding-strings-in-the-text-section/29938864
