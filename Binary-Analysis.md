@@ -33,3 +33,7 @@ file <filename>
   - https://stevens.netmeister.org/631/elf.html
   - https://linuxhint.com/understanding_elf_file_format/
   - https://stackoverflow.com/questions/29935915/finding-strings-in-the-text-section/29938864
+
+- GCC (more from the compiler direction than binary analysis, but capturing notes here...)
+  - Dump Gimple
+    - `gcc -fdump-tree-gimple <some_file>`
