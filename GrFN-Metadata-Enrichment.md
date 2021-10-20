@@ -12,8 +12,9 @@ There are a few files that are required to do the metadata enrichment:
 3) Documentation PDF related to code (example file: [ideal_sir_model_without_vital_dynamics.pdf - Google Drive](https://drive.google.com/file/d/1lexWCycLLTZq6FtQZ4AtBw30Bjeo5hRD/view?usp=sharing))
 4) Equations file (example file: [ideal_sir_model_without_vital_dynamics-equations.txt - Google Drive](https://drive.google.com/file/d/1wmGm2-Y_14CyZASZD3z71Ltl1SVLjd7t/view?usp=sharing))
 
-These four files are passed to the TR web app and produces and alignment file.  An alignment file is a JSON file holding links between entities from the four original files passed in. These links look like the follow:
+These four files are passed to the TR web app and produces and alignment file.  An alignment file is a JSON file holding links between entities from the four original files passed in. These links look like the following:
 
+![](https://i.imgur.com/ewURZjx.jpg)
 
 
 ## Running an example
