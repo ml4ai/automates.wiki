@@ -41,4 +41,10 @@ The code in this file "orchestrates" the metadata enrichment. It takes the four 
 
 ## Relevant Scripts
 
-## Running an example
+These scripts can help with the development of metadata enrichment:
+
+* `scripts/gromet/gromet_metadata_enrichment.py`
+* `scripts/model_assembly/grfn_tr_alignment_merge.py`
+* `scripts/model_assembly/grfn_links_to_csv.py`
+* `scripts/model_assembly/variable_name_alignment.py`
+
