@@ -5,7 +5,7 @@ The core code for metadata enrichment of a GrFN is located in a few files:
 * `automates/model_assembly/linking.py`
 * `automates/model_assembly/interfaces.py`
 * `automates/model_assembly/text_reading_linker.py`
-* `automates/model_assembly/metadata.py `
+* `automates/model_assembly/metadata.py`
 
 ## How it works
 There are a few input files that are required to do the metadata enrichment:
@@ -19,9 +19,26 @@ These four files are passed to the TR web app and produces and alignment file.  
 
 ![](https://i.imgur.com/ewURZjx.jpg)
 
-The code works 
+Then, the library processes it in different ways. Below we will discuss how the different library files work.
 
+`interfaces.py`
 
-## Running an example
+This file holds the interface to the TR web app. The code in here passes the four original files passed in to the TR app and gets the alignment file as a result. 
+
+There are two interfaces in this file, one that actually calls to the TR app, and one for easier development that just serves files located on your machine. Note that you need to the files to exist to use the later interface.
+
+`linking.py`
+
+This file operates on the alignment file to build a NetworkX graph of the defined structure above. It parses all of the information from the alignment file into that structure, giving each edge a weight equal to the score that the alignment results gave the link. After the graph is built, there is code that processes it to find the strongest link between every Code Var and their related metadata nodes (i.e. Unit Data, Parameter setting, etc.). This is then turned into a dictionary where the keys are the Code Var (GrFN vars) that maps to their metadata.
+
+`automates/model_assembly/metadata.py`
+
+This file defines metadata structures that should exist in GrFN. The structure of this data is slightly different than the structure in the alignment file and it gives us actual objects to work with.
+
+`text_reading_linker.py`
+
+The code in this file "orchestrates" the metadata enrichment. It takes the four input files, calls an interface to get an alignment files, calls `linking.py` code, and takes the resulting dictionary from `linking.py` and processes it further. It takes the metadata inside of the dictionary result from linking that is structured how it was originally found in the alignment file and turns it into the expected metadata structures defined in `metadata.py`. Then, it associates these metadata objects into the GrFN variable objects.
 
 ## Relevant Scripts
+
+## Running an example
