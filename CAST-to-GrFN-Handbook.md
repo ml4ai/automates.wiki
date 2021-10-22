@@ -10,11 +10,11 @@
 
 ### CAST
 
-![](https://i.imgur.com/EJmtY10.png)
+![](https://i.imgur.com/EJmtY10.png | width=100)
 
 ### GrFN
 
-![](https://i.imgur.com/ApiRL4L.jpg)
+![](https://i.imgur.com/ApiRL4L.jpg | width=100)
 
 
 ### GrFN Execution
@@ -24,11 +24,11 @@
 
 ### CAST
 
-![](https://i.imgur.com/Uv917Ce.png)
+![](https://i.imgur.com/Uv917Ce.png | width=100)
 
 ### GrFN
 
-![](https://i.imgur.com/y2LhkkL.jpg)
+![](https://i.imgur.com/y2LhkkL.jpg | width=100)
 
 ### GrFN Execution
 
