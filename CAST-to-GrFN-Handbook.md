@@ -40,9 +40,13 @@ Above is the GrFN loop generated from the shown CAST. There are a few relevant p
 
 ![](https://i.imgur.com/Uv917Ce.png)
 
+CAST conditionals are structured as seen above. They have three fields, the expression controlling the if statement, the body of the statement, and an or else field. If there exists an elif clause, the or else field will have another if expression in it. If there is an else expression, the or else field will be the else block body.
+
 ### GrFN
 
 ![](https://i.imgur.com/y2LhkkL.jpg)
+
+Above is the related GrFN for the earlier conditional CAST.
 
 ### GrFN Execution
 
