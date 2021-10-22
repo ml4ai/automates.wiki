@@ -10,8 +10,7 @@
 
 ### CAST
 
-![](https://i.imgur.com/EJmtY10.png | width=100)
-<img src="https://i.imgur.com/EJmtY10.png" width="200" />
+<img src="https://i.imgur.com/EJmtY10.png" height="200" />
 
 ### GrFN
 
