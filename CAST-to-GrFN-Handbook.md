@@ -1,6 +1,11 @@
 # CAST to GrFN Code
 
-## Locations
+## File Locations
+
+* `cast.py` - Contains the main CAST class that holds the cast node structure and helper methods.
+* `cast/model/*.py` - CAST node data model. Outlined here: TODO
+* `networks.py` - Contains the GrFN (GroundedFunctionNetwork) structure. It also contains other GrFN classes such as Node types (Lambda, Literal, Variable), structure types (GrFNSubgraphs, GrFNLoopSubgraphs), and the code to execute GrFN (exists as `__call__` functions in the aforementioned classes).
+
 
 ## How it works
 
@@ -13,10 +18,18 @@ There are two steps in the CAST to GrFN process. First, the CAST is passed throu
 ### CAST
 ![](https://i.imgur.com/EJmtY10.png)
 
-### GrFN
+CAST Loops are structured as above. They have two fields, the expression that controls execution and the list of nodes within the body of the loop.
 
+### GrFN
 ![](https://i.imgur.com/ApiRL4L.jpg)
 
+Above is the GrFN loop generated from the shown CAST. There are a few relevant pieces of structure in this GrFN.
+
+1. Input Interface - 
+2. Output Interface - 
+3. Input Decision - 
+4. Conditional Computation - 
+5. Output Decision - 
 
 ### GrFN Execution
 
