@@ -9,12 +9,11 @@
 ## Loops
 
 ### CAST
-
-<img src="https://i.imgur.com/EJmtY10.png" height="200" />
+![](https://i.imgur.com/EJmtY10.png)
 
 ### GrFN
 
-![](https://i.imgur.com/ApiRL4L.jpg | width=100)
+![](https://i.imgur.com/ApiRL4L.jpg)
 
 
 ### GrFN Execution
@@ -24,11 +23,11 @@
 
 ### CAST
 
-![](https://i.imgur.com/Uv917Ce.png | width=100)
+![](https://i.imgur.com/Uv917Ce.png)
 
 ### GrFN
 
-![](https://i.imgur.com/y2LhkkL.jpg | width=100)
+![](https://i.imgur.com/y2LhkkL.jpg)
 
 ### GrFN Execution
 
