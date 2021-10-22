@@ -18,7 +18,30 @@
 
 ## How CAST2GrFN works
 
-There are two steps in the CAST to GrFN process. First, the CAST is passed through a cast visitor that generates AIR. AIR stands for "Automates Intermediate Representation" and acts as a data structure between CAST and GrFN that makes the transition easier.
+There are two steps in the CAST to GrFN process. First, the CAST is passed through a cast visitor that generates AIR. AIR stands for "Automates Intermediate Representation" and acts as a data structure between CAST and GrFN that makes the transition from abstract syntax tree to data flow graph easier. Then, the AIR is used to generate GrFN.
+
+The transition from cast to AIR happens in `cast_to_air_visitor.py`. The class inside of that file implements a CAST visitor. The visitor pattern helps when dealing with a tree as it allows us to have a single "visit" method than can take any type of CAST node and knows how to operate depending on the node type. So, if you look in that file, there will be many definitions of the visit method and each one takes a different type of CAST node and operates appropriately on it.
+
+This visitor produces AIR. The model definition for this structure cant be found in `cast_to_air_model.py`. In general, the classes in that file are named `C2A*` where the * represents the particular item they are modeling. There are three main class interface types, `C2AVariable`, `C2ALambda` and `C2AContainerDef`, which have more specific sub type implementations. There is also the `C2AState` class which the `cast_to_air_visitor.py` file uses during its visit pass to track useful information.
+
+A `C2AVariable` represents a particular instance of a variable from the CAST. So, if you have a variable `x` in your code/CAST that is assigned say three times, there would be three unique `C2AVariable` definitions for each version of the variable.
+ 
+A class that implements `C2ALambda` represents a unit of work from the CAST that can be considered an independent unit of functionality. For instance, an expression `x * 2` would be represented as a `C2AExpressionLambda` or a function call lime `func(x)` would be represented as a `C2AContainerCallLambda`. Every `C2ALambda` has an identifier, input_variables, output_variables, and updated_variables.
+* `identifier` is a unique way to identify the particular container
+* `arguments` are a list of `C2AVariable` that need to be passed into this container
+* `output_variables` are the list of `C2AVariable` that are output from the container
+* `updated_variables` are the list of `C2AVariable` that are passed into the container, have mutable state, and are changed inside of the container.
+
+For `C2AExpressionLambda`, they have an extra field `lambda_expr` which is a string holding the python code lambda that represents what's happening in the expression.
+
+A class that implements a `C2AContainerDef` represents a block or unit of code from CAST. For instance, a function definition from code/CAST would be represented as a `C2AFunctionDefContainer` or a loop from code/CAST would be a `C2ALoopContainer`. Every `C2AContainerDef` has an identifier, arguments, output_variables, updated_variables, and a body.
+* `identifier` is a unique way to identify the particular container
+* `arguments` are a list of `C2AVariable` that need to be passed into this container
+* `output_variables` are the list of `C2AVariable` that are output from the container
+* `updated_variables` are the list of `C2AVariable` that are passed into the container, have mutable state, and are changed inside of the container.
+* `body` is the list of `C2ALambda` that make up the container.
+
+Once this AIR model has been created, it is passed to the `GroundFunctionNetwork.from_AIR()` method found in `networks.py`. This method transforms the AIR structure into a NetworkX graph that mimics the AIR structure. A few extra node types are added such as interface nodes at the start/end of containers and decision nodes for making control flow decisions.
 
 ## Execution
 
