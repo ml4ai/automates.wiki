@@ -81,6 +81,7 @@ Install the latest Python 3.9
 ```
 sudo apt update && sudo apt upgrade
 sudo apt install python3.9
+sudo apt install python3.9-dev  # needed to get Python.h in the right place, for, e.g., pygraphviz
 ```
 
 Install Python venv
