@@ -89,6 +89,11 @@ Install Python venv
 sudo apt install python3.9-venv
 ```
 
+NOTE: on kraken, I also had to additionally install the following so that pygraphviz could install:
+```
+sudo apt install libgraphviz-dev
+```
+
 If you don't already have a place to store your virtual envs
 ```
 mkdir ~/.python_venv
