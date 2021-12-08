@@ -45,6 +45,30 @@ sbt 'runMain org.clulab.aske.automates.apps.ParsePdfsToJson <directory_containin
 
 # API calls 
 
+# Text Reading and Alignment Pipeline <a name="pipeline"></a>
+
+<figure class="image">
+  <img src="images/tr/alignmentVersion1.png" alt="Figure 1: Linked elements overview"><br>
+  <a name="linkElementsFig"></a>
+  <figcaption>Figure 1: Linked elements overview</figcaption>
+</figure>
+
+
+To contextualize the models lifted from source code, we have implemented a machine reading and alignment system that extracts model information from two sources: (a) the scientific papers and technical documents (further `document PDF`s) that describe a model of interest, from which we extract the variables, the definitions for those variables, and the parameter settings for the variables; and (b) the comments from the Fortran source code, from which we can extract the variables, variable definitions, and potentially the units. The system then aligns the information obtained from these two sources with the source code variables as well as equation variables extracted from the scientific papers with the use of our [equation reading system](https://github.com/ml4ai/automates/wiki/Equation-Detection-and-Decoding).
+
+With the alignment pipeline, we align the following elements:
+
+| Link Element   | Source             | Description          | Processing  | 
+|:------------:|:-------------:|:-------------:|:-----:| 
+| `text_var`     | document PDF | a variable extracted from free text| text reading, rule-based extraction | 
+| `text_span`      | document PDF  | the description associated with the text variable | text reading, rule-based extraction |
+| `equation_span` | document PDF | the LaTeX representation of the variable extracted from a document PDF formala | equation reading |
+| `comment_span` | source code | the description associated with the source comment variable | text reading, rule-based extraction |
+| `identifier` | source code | source code variable | program analysis |
+| `svo_grounding` | Scientific Variable Ontology | the Scientific Variable Ontology concept associated with the variable | SPARQL endpoint |
+
+
+
 ## Step 4: Align information from all the sources <a name="pipeline_align"></a>
 
 ### Overview <a name="align_overview"></a>
