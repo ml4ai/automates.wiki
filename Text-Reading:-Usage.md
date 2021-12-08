@@ -1,0 +1,166 @@
+# Input Types
+
+Currently, we support reading from the following input types: json (Science Parse and COSMOS), markdown, and plain text. There is a file loader for each type as the input files are read slightly differently depending on input type. Loaders are located HERE. 
+
+## COSMOS
+
+## Science Parse
+
+## Step 1: Convert PDFs to text <a name="pipeline-pdf2text"></a>
+
+
+### Overview <a name="pdf2text_overview"></a>
+As our text reading system works on plain text while most scientific publications come in the form of PDF files, we first perform PDF-to-text conversion using [Science Parse.](https://github.com/allenai/science-parse)
+
+Science Parse produces a document with the full text of the publication along with some metadata, e.g., the year of publication, the list of authors, the document ID, etc. Currently, we extract events from three of these: the abstract, section headings, and section bodies. In the future, we hope to find a table reading tool---tables contain a lot of information presented in a concise and structured way, as compared to free text, which would make them useful input to the reading system we use. In addition, we hope to make use of the references section produced by Science Parse to connect in relevant information that isn't included in the current paper, and to  develop a more sophisticated system of using section headings (e.g., to focus on certain, more informative sections). 
+
+As the PDF-to-text conversion process is always noisy, before extracting events, excessively noisy text (e.g., poorly converted tables) is filtered out using common sense heuristics (e.g., sentence length). 
+
+Source comments come as plain text, so our text reading system can be applied to them directly after minor pre-processing (e.g., trimming each comment line). The system is readily available for the DSSAT-style comment blocks (#todo Paul or Clay, is that right?), but will need to be modified to read other types of comments. 
+
+### Usage: <a name="pdf2text_usage"></a>
+
+To perform the step, you need to have Science Parse running. Below are the two options of how to get Science Parse running.
+
+#### Docker-compose
+
+- `cd` to the directory `<automates_root>/text_reading/docker`
+- Run the command `docker-compose up scienceparse`
+
+#### Using Science Parse git repo
+
+One option to do that is to clone the [Science Parse git repo](https://github.com/allenai/science-parse) and run the science-parse-server-assembly jar with the following command:
+
+```
+java -Xmx8g -jar science-parse-server-assembly-2.0.3.jar
+```
+
+With the Science Parse running, the conversion can then be done in bulk by running:
+
+```
+sbt 'runMain org.clulab.aske.automates.apps.ParsePdfsToJson <directory_containing_pdfs> <output_directory>'
+```
+
+# Scala Apps
+
+# API calls 
+
+## Step 4: Align information from all the sources <a name="pipeline_align"></a>
+
+### Overview <a name="align_overview"></a>
+Currently, we produce the following alignments (see [Figure 1](#linkElementsFig)):
+
+- Document equation (`equation_span`) -> document text span (`text_span`) (Link type 1):
+
+  We align document text spans to the variables in the latex representation of the document equation, produced using computer vision-based [equation reading system](https://github.com/ml4ai/automates/wiki/Equation-Detection-and-Decoding). Once we have the predicted latex equation, we chunk it using heuristics to group tokens which are part of the same variable. Every chunk, which is a potential variable, is normalized by removing LaTeX control sequences (e.g., `E_\text{PEN}` -> `EPEN`) and replacing spelled-out Greek letters with unicode ('alpha' -> `α`). We then align the normalized chunk to extracted text variables through string edit distance.  Since we extracted the text variables in the context of their definitions, this essentially produces an alignment between the equation chunk and a text definition (i.e., `text_span`), e.g.:
+
+  `E_\text{PEN}` (latex chunk) -> `EPEN` (normalized chunk) -> `EPEN` (text_var) -> `results of the Penman model` (text_span)
+
+- Source code identifier (`identifier`) -> source code comment text span (`comment_span`) (Link type 2):
+
+  Since source code identifiers and source code comments come from the same code base, they match exactly (case-insensitive). This mean we can align source code identifiers to source comment text spans by finding a comment definition mention whose variable argument matches the identifier exactly.
+
+- Source code comment text span (`comment_span`) -> document text span (`text_span`) (Link type 3):
+
+  The alignment is based on comparing _word embeddings_ from the words in the extracted definitions from free text and source code comments. Formally, each of the embeddings for the words in the description of a source code variable (`identifier`) are compared with each of the embeddings for the words in the definition of a text variable (`text_var`) using [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity). The alignment score between the variables is the sum of (a) the average and (b) the maximum vector similarities, for a score
+which ranges between [-2.0, 2.0] (from least similar to most similar). The intuition is that the alignment is based on the overall similarity as well as the single best semantic match.
+
+- Document in-text variable (`text_var`) -> document text span (`text_span`) (Link type 4)
+
+  We produce these two elements jointly as arguments from a definition mention, which means no additional alignment step is required.  
+
+- Document in-text variable (`text_var`) -> SVO concept (`svo_grounding`) (Link type 5)
+
+  We query the SVO ontology for each text mention, so no additional alignment step is required.  
+
+With the exception of comment_span/text_span alignment, which includes both string edit distance and embedding-based similarity and is not currently normalized, elements are aligned using Levenshtein (string edit) distance and are normalized to range between 0 (no match) and 1 (perfect match).
+
+### Usage: <a name="align_usage"></a>
+
+The alignment pipeline can be run via the `/align` endpoint. It accepts a `POST` request and takes as input a JSON object which points to the input file:
+
+* `pathToJson`: path to the input file
+
+The input file is a JSON and and has the following elements:
+* `toggles`: {`groundToSVO`: Boolean, `appendToGrFN`: Boolean}
+* `arguments`: {`maxSVOgroundingsPerVar`: Int}
+* `mentions`: the mentions extracted in Step 2 as a json object (required)
+* `equations`: latex representations of the document equations produced by the equation reading system as an array of strings (optional)
+* `source_code`: {`variables`: array of source code variable JSON objects produced by program analysis, `comments`: source comment JSON object produced by program analysis} (optional)
+* `SVOgroundings`: SVO groundings produced by `/groundMentionsToSVO` endpoint as an array of JSON objects (optional)
+
+Either all or some of the elements can be aligned. For any alignment to take place, either equations or source code have to be provided in the input json in addition to the required mentions.
+
+# Other Functionality: <a name="other_func"></a>
+
+## Webapp <a name="webapp"></a>
+
+The webapp provides the most colorful, graphical, and perhaps easiest to understand output.
+It can be started up directly from the command line in one fell swoop
+```bash
+> sbt webapp/run
+```
+
+To override the default project directory, use the `-Dapps.projectDir` flag:
+
+```bash
+> sbt -Dapps.projectDir=/local/path/to/automates webapp/run
+```
+
+`sbt` may take several minutes to bring up the application, especially the first time, as various
+dependencies are downloaded and the reader itself is compiled.  Numerous logging messages should keep
+you posted on the progress.
+
+After starting the webapp, use a web browser to navigate to `localhost:9000`.  There you should
+see something like this:
+
+<img src="https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/aske_tr_webapp.png" alt="webapp image" />
+
+You can now submit texts for the AutoMATES reader to process.  Please note that the very first submission will
+require extra time as lazily loaded parts of the system are initialized, but subsequent texts
+will be processed much more quickly.
+
+To eventually escape from `sbt`, you can stop the web server with Control-D and then quit the
+program with `exit`.
+
+## Web Service <a name="webservice"></a>
+When the webapp is run, it exposes a web service at port `9000` via the `/process_text` endpoint. It accepts a `POST` request and requires JSON with the following parameter:
+
+* `text`: the text you wish to submit for parsing by Eidos.
+
+For example, we can use the Python `requests` library to interact with the web service with the following:
+
+```python
+import requests
+
+text = """where LAI is the simulated leaf area index"""
+
+webservice = 'http://localhost:9000'
+res = requests.post('%s/process_text' %webservice, headers={'Content-type': 'application/json'}, json={'text': text})
+
+json_dict = res.json()
+```
+
+Using `CURL` we can do the same with:
+
+```bash
+> curl \
+  --header "Content-type: application/json" \
+  --request POST \
+  --data '{"text": "where LAI is the simulated leaf area index"}' \
+  http://localhost:9000/process_text
+```
+
+#### Reading with predefined entities <a name="predefined_entities"></a>
+
+Further, if you have a set of predefined entities (e.g., a gazetteer), you can pass them to the webservice as a list of strings and the reader will incorporate them.  
+
+```bash
+> curl \
+  --header "Content-Type: application/json"  \
+  --request POST \
+  --data '{"text":"where rain is the average rainfall in the valley", "entities":["rain"]}' \
+  http://localhost:9000/process_text
+```
+
+Variables found in this way will have the label `VariableGazetteer`.
