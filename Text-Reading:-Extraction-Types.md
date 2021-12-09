@@ -76,7 +76,7 @@ ex2) **Rn** (output) depends on **RS**, but also on **T** and **RH** (inputs). T
 <br />
 <br />
 
-Example 2 shows a case where additional input (_extraterrestrial radiation_ here) is given in a separate sentence. In cases like this, function fragments are combined with the function mention (i.e. mention from the first sentence in the example 2) found within the closest vicinity to form a complete function mention.
+Example 2 shows a case where additional input (_extraterrestrial radiation_ here) is given in a separate sentence. In cases like this, function fragments are combined with the function mention found within the closest vicinity (i.e. mention from the first sentence in the example 2) to form a complete function mention.
 
 #### expansion handler type: "function"
 
