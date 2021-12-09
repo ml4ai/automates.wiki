@@ -24,6 +24,10 @@ To learn more about the overall workflow of Text Reading pipeline, see the assoc
 ## Events
 ### Function Mentions
 
+As denoted by its name, function mentions capture the functional relations (including causations or correlations) between the inputs and outputs. Function mentions are extracted by dependency rules that are written based on the syntactic patterns commonly found among functional relations and trigger words. See below for the extraction example.
+
+  ex1) **E0** (output) is calculated as the **product** (trigger) of **Kcd** and **ETpm** (inputs).
+
 <table>
 
   <tr>
@@ -38,17 +42,13 @@ To learn more about the overall workflow of Text Reading pipeline, see the assoc
   <tr>
     <td>Function</td>
     <td>input<br>output</td>
-    <td><img src="images/tr/FunctionExample.png" alt="Definition Image" width="350"/></td>
+    <td><img src="images/tr/FunctionExample.png" alt="Definition Image" width="750"/></td>
   </tr>
-
-
   </tr>
 
 </table>
 
-As denoted by its name, function mentions capture the functional relations (including causations or correlations) between the inputs and outputs. Function mentions are extracted by dependency rules that are written based on the syntactic patterns commonly found among functional relations and trigger words. See below for the example.
-
-  ex1) **E0** (output) is calculated as the **product** (trigger) of **Kcd** and **ETpm** (inputs).
+<td><img src = "images/tr/FunctionExtraction.png" alt="Definition Extraction" width="750"/></td>
 
 ```
 - rule example (simplified for the demonstration purpose):
