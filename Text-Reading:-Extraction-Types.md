@@ -81,7 +81,7 @@ Example 2 shows a case where additional input (_extraterrestrial radiation_ here
 
 #### expansion handler type: "function"
 
-## Model Descriptions
+### Model Descriptions
 
 Model description mentions (labelled as "ModelDescr") are extracted to capture the descriptions of the models (i.e., purpose, capability, characteristic, and etc.). They are extracted by dependency or token rules with trigger words associated with model descriptions. When the mentions are describing the limitations of the model, they are separately labelled as "ModelLimitation" to show their distinct nature. Show below for the example. 
 
