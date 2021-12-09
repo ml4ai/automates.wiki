@@ -74,6 +74,7 @@ ex2) **Rn** (output) depends on **RS**, but also on **T** and **RH** (inputs). T
 * Combined function mention structure
 <img src="images/tr/CombineFunctionExample.png" alt="Combined Function Extraction" width="1000"/>
 <br />
+<br />
 
 Example 2 shows a case where additional input (_extraterrestrial radiation_ here) is given in a separate sentence. In cases like this, function fragments are combined with the function mention (i.e. mention from the first sentence in the example 2) found within the closest vicinity to form a complete function mention.
 
