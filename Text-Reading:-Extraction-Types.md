@@ -28,7 +28,6 @@ As denoted by its name, function mentions capture the functional relations (incl
 
   ex1) **E0** (output) is calculated as the **product** (trigger) of **Kcd** and **ETpm** (inputs).
 
-<br />
 <table>
 
   <tr>
@@ -50,6 +49,7 @@ As denoted by its name, function mentions capture the functional relations (incl
 * Function mention structure
 <img src="images/tr/FunctionExtraction.png" alt="Definition Extraction" width="600"/>
 
+<br />
 - rule example (simplified for the demonstration purpose):
 ```
   name: product_of       # rule name
