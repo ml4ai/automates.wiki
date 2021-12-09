@@ -82,4 +82,22 @@ Example 2 shows a case where additional input (_extraterrestrial radiation_ here
 
 ## Model Descriptions
 
+<table>
+
+  <tr>
+    <th>Relation Label</th>
+    <th>Arguments</th>
+    <th>Example</th>
+
+  </tr>
+  <tr>
+    <td>Model Description</td>
+    <td>modelName<br>modelDescr</td>
+    <td><img src="images/tr/ModelDescrExample.png" alt="ModelDescr Image" width="600"/></td>
+  </tr>
+  </tr>
+
+</table>
+<br />
+
 ## Context Mentions
