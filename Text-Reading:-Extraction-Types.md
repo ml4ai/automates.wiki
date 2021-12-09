@@ -82,6 +82,8 @@ Example 2 shows a case where additional input (_extraterrestrial radiation_ here
 
 ## Model Descriptions
 
+Model description mentions (labelled as "ModelDescr") are extracted to capture the descriptions of the models (i.e., purpose, capability, characteristic, and etc.). They are extracted by dependency or token rules with trigger words associated with model descriptions. When the mentions are describing the limitations of the model, they are separately labelled as "ModelLimitation" to show their distinct nature. Show below for the example. 
+
 <table>
 
   <tr>
@@ -94,6 +96,11 @@ Example 2 shows a case where additional input (_extraterrestrial radiation_ here
     <td>Model Description</td>
     <td>modelName<br>modelDescr</td>
     <td><img src="images/tr/ModelDescrExample.png" alt="ModelDescr Image" width="850"/></td>
+  </tr>
+  <tr>
+    <td>Model Limitation</td>
+    <td>modelName<br>modelDescr</td>
+    <td><img src="images/tr/ModelLimitationExample.png" alt="ModelLimit Image" width="850"/></td>
   </tr>
   </tr>
 
