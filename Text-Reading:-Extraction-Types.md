@@ -84,6 +84,10 @@ Example 2 shows a case where additional input (_extraterrestrial radiation_ here
 
 Model description mentions (labelled as "ModelDescr") are extracted to capture the descriptions of the models (i.e., purpose, capability, characteristic, and etc.). They are extracted by dependency or token rules with trigger words associated with model descriptions. When the mentions are describing the limitations of the model, they are separately labelled as "ModelLimitation" to show their distinct nature. Show below for the example. 
 
+ex1) **The Soil and Water Assessment Tool (SWAT) model** (modelName) **is** (trigger) a **robust watershed modeling tool** (modelDescr).
+
+ex2) The major **limitation** (trigger) of **MWSWAT** (modelName) was its **reduced capability in larger water-sheds** (modelDescr).
+
 <table>
 
   <tr>
