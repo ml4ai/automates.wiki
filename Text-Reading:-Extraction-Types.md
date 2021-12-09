@@ -111,4 +111,10 @@ ex2) The major **limitation** (trigger) of **MWSWAT** (modelName) was its **redu
 </table>
 <br />
 
+* Model Description mention structure
+<tr><img src="images/tr/ModelDescrStructure.png" alt="ModelDescr Structure" width="600"/></tr>
+
+<br />
+<br />
+
 ## Context Mentions
