@@ -49,7 +49,7 @@ As denoted by its name, function mentions capture the functional relations (incl
 </table>
 
 * Function mention structure
-<td><img src="images/tr/FunctionExtraction.png" alt="Definition Extraction" width="500"/></td>
+<img src="images/tr/FunctionExtraction.png" alt="Definition Extraction" width="600"/>
 
 ```
 - rule example (simplified for the demonstration purpose):
