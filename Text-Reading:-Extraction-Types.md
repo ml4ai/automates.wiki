@@ -116,12 +116,14 @@ ex2) The major **limitation** (trigger) of **MWSWAT** (modelName) was its **redu
 <tr><img src="images/tr/ModelDescrStructure.png" alt="ModelDescr Structure" width="800"/></tr>
 
 <br />
-<br />
 
 #### Resolving model name coreference
 
 There are cases where models are referred by anaphoric phrases (i.e., it, they, the model, and etc.) instead of their names. In cases like these, anaphoric phrases are resolved to the preceding model names by a post-processing action. See below for the example.
 
 ex3) **The Soil and Water Assessment Tool (SWAT) model** (modelName) is a robust watershed modeling tool. **This** (anaphor to be resolved) **allows for** (trigger) **more realistic simulation of the soil water profile** (modelDescr) and **application of excess irrigation for leaching salts** (modelDescr).
+
+* Structure of Model Description mention with Coreference Resolution
+<tr><img src="images/tr/ModelDescrWithCoreferenceResolution.png" alt="ModelDescr Coreference Resolution" width="800"/></tr>
 
 ## Context Mentions
