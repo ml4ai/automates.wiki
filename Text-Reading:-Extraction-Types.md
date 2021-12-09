@@ -51,6 +51,7 @@ As denoted by its name, function mentions capture the functional relations (incl
 
 <br />
 * rule example (simplified for the demonstration purpose): <br />
+
 ```
   name: product_of       # rule name
   label: Function        # label of the mention
