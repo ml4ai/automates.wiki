@@ -48,8 +48,8 @@ As denoted by its name, function mentions capture the functional relations (incl
 * Function mention structure
 <img src="images/tr/FunctionExtraction.png" alt="Definition Extraction" width="600"/>
 
-```
 - rule example (simplified for the demonstration purpose):
+```
   name: product_of       # rule name
   label: Function        # label of the mention
   priority: ${priority}  # priority for this rule (can be set in "master.yml" file)
