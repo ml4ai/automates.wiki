@@ -69,10 +69,11 @@ As denoted by its name, function mentions capture the functional relations (incl
 
 In the example 1, all the function arguments (output and inputs) are given within the same sentence. However, there are cases where function arguments (input or output) are given in separate sentences. In these cases, they are extracted as function fragments in each sentence, and then combined into a single mention by a post-processing action. (see example 2)
 
-ex2) **Rn** depends on **RS**, but also on **T** and **RH**. The only additional parameter appearing in the suggested formula is the **extraterrestrial radiation**, RA.
+ex2) **Rn** (output) depends on **RS**, but also on **T** and **RH** (inputs). The only additional parameter appearing in the suggested formula is the **extraterrestrial radiation** (another input), RA.
 
 * Combined function mention structure
 <img src="images/tr/CombineFunctionExample.png" alt="Combined Function Extraction" width="1000"/>
+<br />
 
 Example 2 shows a case where additional input (_extraterrestrial radiation_ here) is given in a separate sentence. In cases like this, function fragments are combined with the function mention (i.e. mention from the first sentence in the example 2) found within the closest vicinity to form a complete function mention.
 
