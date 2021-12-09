@@ -50,6 +50,8 @@ As denoted by its name, function mentions capture the functional relations (incl
 
 <img src="images/tr/FunctionExtraction.png" alt="Definition Extraction" width="750"/>
 
+![FunctionExtraction](images/tr/FunctionExtraction.png)
+
 ```
 - rule example (simplified for the demonstration purpose):
   name: product_of       # rule name
