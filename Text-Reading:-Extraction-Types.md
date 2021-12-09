@@ -72,7 +72,7 @@ ex2) **Rn** depends on **RS**, but also on **T** and **RH**. The only additional
 * Combined function mention structure
 <img src="images/tr/CombineFunctionExample.png" alt="Combined Function Extraction" width="1000"/>
 
-Example 2 shows a case where additional input (function fragment) is given in a separate sentence. In cases like this, function fragments are combined with the function mention (i.e. first mention in the figure below) found within the closest vicinity to form a complete function mention (i.e. second mention in the figure below).
+Example 2 shows a case where additional input (_extraterrestrial radiation_ here) is given in a separate sentence. In cases like this, function fragments are combined with the function mention (i.e. mention from the first sentence in the example 2) found within the closest vicinity to form a complete function mention.
 
 #### expansion handler type: "function"
 
