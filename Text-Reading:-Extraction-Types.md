@@ -50,7 +50,7 @@ As denoted by its name, function mentions capture the functional relations (incl
 <img src="images/tr/FunctionExtraction.png" alt="Definition Extraction" width="600"/>
 
 <br />
-- rule example (simplified for the demonstration purpose):
+* rule example (simplified for the demonstration purpose): <br />
 ```
   name: product_of       # rule name
   label: Function        # label of the mention
@@ -63,7 +63,7 @@ As denoted by its name, function mentions capture the functional relations (incl
     input:Phrase+ = nmod_of                # input argument is one or more phrase(s) that can be reached by "nmod_of" dependency relational path
     output:Phrase = <nmod_as nsubjpass
 ```
-
+<br />
 In the example 1, all the function arguments (output and inputs) are given within the same sentence. However, there are cases where function arguments (input, output) are given in separate sentences. In these cases, they are extracted as function fragments in each sentence, and then combined into a single mention by a post-processing action. (see example 2)
 
 ex2) **Rn** depends on **RS**, but also on **T** and **RH**. The only additional parameter appearing in the suggested formula is the **extraterrestrial radiation**, RA.
