@@ -51,7 +51,8 @@ As denoted by its name, function mentions capture the functional relations (incl
 
 <br />
 <br />
-* rule example (simplified for the demonstration purpose): <br />
+
+* rule example (simplified for the demonstration purpose): # needed?? <br />
 
 ```
   name: product_of       # rule name
@@ -63,7 +64,7 @@ As denoted by its name, function mentions capture the functional relations (incl
   pattern: |
     trigger = [word = "product"] (?= "of") # trigger for this rule is the word "product" that is followed by "of"
     input:Phrase+ = nmod_of                # input argument is one or more phrase(s) that can be reached by "nmod_of" dependency relational path
-    output:Phrase = <nmod_as nsubjpass
+    output:Phrase = <nmod_as nsubjpass     # output argument is a phrase that can be reached by incoming "nmod_as" and outgoing nsubjpass dependency relational path
 ```
 #### Combining function fragments
 
@@ -116,5 +117,7 @@ ex2) The major **limitation** (trigger) of **MWSWAT** (modelName) was its **redu
 
 <br />
 <br />
+
+#### Resolving model name coreference
 
 ## Context Mentions
