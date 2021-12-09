@@ -48,9 +48,7 @@ As denoted by its name, function mentions capture the functional relations (incl
 
 </table>
 
-<img src="images/tr/FunctionExtraction.png" alt="Definition Extraction" width="750"/>
-
-![FunctionExtraction](images/tr/FunctionExtraction.png)
+<td><img src="images/tr/FunctionExtraction.png" alt="Definition Extraction" width="750"/></td>
 
 ```
 - rule example (simplified for the demonstration purpose):
