@@ -50,6 +50,7 @@ As denoted by its name, function mentions capture the functional relations (incl
 <tr><img src="images/tr/FunctionExtraction.png" alt="Definition Extraction" width="600"/></tr>
 
 <br />
+
 * rule example (simplified for the demonstration purpose): <br />
 
 ```
