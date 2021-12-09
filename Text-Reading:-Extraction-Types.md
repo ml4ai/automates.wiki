@@ -68,7 +68,7 @@ As denoted by its name, function mentions capture the functional relations (incl
 ```
 #### Combining function fragments
 
-In the example 1, all the function arguments (output and inputs) are given within the same sentence. However, there are cases where function arguments (input or output) are given in separate sentences. In these cases, they are extracted as function fragments in each sentence, and then combined into a single mention by a post-processing action. (see example 2)
+In the example 1, all the function arguments (output and inputs) are given within the same sentence. However, there are cases where function arguments (input or output) are given in separate sentences. In these cases, they are extracted as function fragments in each sentence, and then combined into a single mention by a post-processing action. See below for the example.
 
 ex2) **Rn** (output) depends on **RS**, but also on **T** and **RH** (inputs). The only additional parameter appearing in the suggested formula is the **extraterrestrial radiation** (another input), RA.
 
@@ -119,5 +119,9 @@ ex2) The major **limitation** (trigger) of **MWSWAT** (modelName) was its **redu
 <br />
 
 #### Resolving model name coreference
+
+There are cases where models are referred by anaphoric phrases (i.e., it, they, the model, and etc.) instead of their names. In cases like these, anaphoric phrases are resolved to the preceding model names by a post-processing action. See below for the example.
+
+
 
 ## Context Mentions
