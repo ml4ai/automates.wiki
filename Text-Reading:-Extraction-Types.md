@@ -31,9 +31,6 @@ As denoted by its name, function mentions capture the functional relations (incl
 <table>
 
   <tr>
-    <th colspan=4>Mentions</th>
-  </tr>
-  <tr>
     <th>Relation Label</th>
     <th>Arguments</th>
     <th>Example</th>
