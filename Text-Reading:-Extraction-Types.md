@@ -93,7 +93,7 @@ Example 2 shows a case where additional input (_extraterrestrial radiation_ here
   <tr>
     <td>Model Description</td>
     <td>modelName<br>modelDescr</td>
-    <td><img src="images/tr/ModelDescrExample.png" alt="ModelDescr Image" width="800"/></td>
+    <td><img src="images/tr/ModelDescrExample.png" alt="ModelDescr Image" width="850"/></td>
   </tr>
   </tr>
 
