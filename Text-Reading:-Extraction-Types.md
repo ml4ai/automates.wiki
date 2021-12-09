@@ -38,7 +38,7 @@ To learn more about the overall workflow of Text Reading pipeline, see the assoc
   <tr>
     <td>Function</td>
     <td>input<br>output</td>
-    <td><img src="images/tr/FunctionExample.png" alt="Definition Image" width="350"/></td>
+    <td><img src="images/tr/FunctionExample.png" alt="Definition Image" width="500"/></td>
   </tr>
 
 
