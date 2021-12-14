@@ -52,6 +52,11 @@ We extract various types of entities that are used as building blocks in event m
     <td>1 December 2013, 29 February 2016</td>
     <td><img src="images/tr/Date.png" alt="Date Image" width="750"/></td>
   </tr>
+  <tr>
+    <td>Model</td>
+    <td>The Soil and Water Assessment Tool (SWAT) model</td>
+    <td><img src="images/tr/Model.png" alt="Model Image" width="750"/></td>
+  </tr>
   </tr>
 
 </table>
