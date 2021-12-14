@@ -155,3 +155,11 @@ ex1) **After the latent period ends** (context), the individual enters the class
 
 <br />
 
+#### Contextualizing event mentions
+
+Some event mentions (i.e., function mentions, parameter setting mentions) can be contextualized with the context mentions. Context mentions are associated with other event mentions either through rules (in "contextualizedEvents.yml") or through token interval overlap. They are turned into attachments by post-processing actions and attached to the event mentions that they are associated with. See below for the examples.
+
+ex2) **If E and T data are unavailable** (context), **values of SKc from 0.5 to 0.7** (parameter setting) are recommended.
+
+* Structure of contextualized event mention
+<tr><img src="images/tr/ContextualizedEvent.png" alt="Contextualized Event" width="800"/></tr>
