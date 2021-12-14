@@ -4,9 +4,17 @@ Currently, we extract the following types of mentions:
 
 Entities:
 - Identifiers
-- Values
-- Units
-- Models (model names, components, parameters)
+- Location
+- Date
+- Model
+- ModelComponent
+- ModelParameter
+- Measurements (Value, Unit)
+- Filename
+- Language
+- Repository
+- String
+- Command
 
 Events:
 - Description
@@ -19,7 +27,27 @@ In the following sections, we will explain each mention type and the related ext
 To learn more about the overall workflow of Text Reading pipeline, see the associated [github Wiki](https://github.com/ml4ai/automates/wiki/Text-Reading-Overview#overview--1) and the [user manual](https://arxiv.org/abs/1509.07513).
 
 ## Entities
-### Identifiers
+We extract various types of entities that are used as building blocks in event mention extractions. See below table for the examples.
+
+<table>
+
+  <tr>
+    <th>Entity Label</th>
+    <th>Example</th>
+
+  </tr>
+  <tr>
+    <td>Function</td>
+    <td><img src="images/tr/FunctionExample.png" alt="Definition Image" width="750"/></td>
+  </tr>
+  <tr>
+    <td>Function</td>
+    <td><img src="images/tr/FunctionExample.png" alt="Definition Image" width="750"/></td>
+  </tr>
+  </tr>
+
+</table>
+<br />
 
 
 ## Events
