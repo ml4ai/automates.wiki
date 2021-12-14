@@ -40,7 +40,7 @@ We extract various types of entities that are used as building blocks in event m
   <tr>
     <td>Identifier</td>
     <td>E0, Kcd, ETpm</td>
-    <td><img src="images/tr/Identifier.png" alt="Identifier Image" width="600"/></td>
+    <td><img src="images/tr/Identifier.png" alt="Identifier Image" width="550"/></td>
   </tr>
   <tr>
     <td>Location</td>
@@ -50,7 +50,7 @@ We extract various types of entities that are used as building blocks in event m
   <tr>
     <td>Date</td>
     <td>1 December 2013, 29 February 2016</td>
-    <td><img src="images/tr/Date.png" alt="Date Image" width="700"/></td>
+    <td><img src="images/tr/Date.png" alt="Date Image" width="750"/></td>
   </tr>
   </tr>
 
