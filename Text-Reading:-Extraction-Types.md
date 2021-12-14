@@ -45,7 +45,7 @@ We extract various types of entities that are used as building blocks in event m
   <tr>
     <td>Location</td>
     <td>Burundi, Central African Republic, CAR</td>
-    <td><img src="images/tr/Location.png" alt="Location Image" width="800"/></td>
+    <td><img src="images/tr/Location.png" alt="Location Image" width="1000"/></td>
   </tr>
   <tr>
     <td>Date</td>
