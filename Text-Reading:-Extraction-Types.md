@@ -3,7 +3,7 @@
 Currently, we extract the following types of mentions:
 
 Entities:
-- Identifiers
+- Identifier
 - Location
 - Date
 - Model
@@ -34,15 +34,23 @@ We extract various types of entities that are used as building blocks in event m
   <tr>
     <th>Entity Label</th>
     <th>Example</th>
+    <th>Extraction Example</th>
 
   </tr>
   <tr>
-    <td>Function</td>
-    <td><img src="images/tr/FunctionExample.png" alt="Definition Image" width="750"/></td>
+    <td>Identifier</td>
+    <td>E0, Kcd, ETpm</td>
+    <td><img src="images/tr/Identifier.png" alt="Identifier Image" width="750"/></td>
   </tr>
   <tr>
-    <td>Function</td>
-    <td><img src="images/tr/FunctionExample.png" alt="Definition Image" width="750"/></td>
+    <td>Location</td>
+    <td>Burundi, Central African Republic, CAR</td>
+    <td><img src="images/tr/Location.png" alt="Location Image" width="750"/></td>
+  </tr>
+  <tr>
+    <td>Location</td>
+    <td>Burundi, Central African Republic, CAR</td>
+    <td><img src="images/tr/Location.png" alt="Location Image" width="750"/></td>
   </tr>
   </tr>
 
