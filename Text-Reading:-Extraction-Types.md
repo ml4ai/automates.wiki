@@ -40,7 +40,7 @@ We extract various types of entities that are used as building blocks in event m
   <tr>
     <td>Identifier</td>
     <td>E0, Kcd, ETpm</td>
-    <td><img src="images/tr/Identifier.png" alt="Identifier Image" width="450"/></td>
+    <td><img src="images/tr/Identifier.png" alt="Identifier Image" width="500"/></td>
   </tr>
   <tr>
     <td>Location</td>
@@ -50,12 +50,12 @@ We extract various types of entities that are used as building blocks in event m
   <tr>
     <td>Date</td>
     <td>1 December 2013, 29 February 2016</td>
-    <td><img src="images/tr/Date.png" alt="Date Image" width="750"/></td>
+    <td><img src="images/tr/Date.png" alt="Date Image" width="700"/></td>
   </tr>
   <tr>
     <td>Model</td>
     <td>The Soil and Water Assessment Tool (SWAT) model</td>
-    <td><img src="images/tr/Model.png" alt="Model Image" width="750"/></td>
+    <td><img src="images/tr/Model.png" alt="Model Image" width="700"/></td>
   </tr>
   </tr>
 
@@ -120,8 +120,6 @@ ex2) **Rn** (output) depends on **RS**, but also on **T** and **RH** (inputs). T
 <br />
 
 Example 2 shows a case where additional input (_extraterrestrial radiation_ here) is given in a separate sentence. In cases like this, function fragments are combined with the function mention found within the closest vicinity (i.e. mention from the first sentence in the example 2) to form a complete function mention.
-
-#### expansion handler type: "function"
 
 ### Model Descriptions
 
