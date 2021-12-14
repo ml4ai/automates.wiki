@@ -128,3 +128,30 @@ ex3) **The Soil and Water Assessment Tool (SWAT) model** (modelName) is a robust
 <tr><img src="images/tr/ModelDescrWithCoreferenceResolution.png" alt="ModelDescr Coreference Resolution" width="800"/></tr>
 
 ## Context Mentions
+Context mentions capture various contextual information. They are usually adverbial clauses or relative clauses containing temporal information, locational information, or conditional information. See below for the example.
+
+ex1) **After the latent period ends** (context), the individual enters the class I.
+
+<table>
+
+  <tr>
+    <th>Relation Label</th>
+    <th>Arguments</th>
+    <th>Example</th>
+
+  </tr>
+  <tr>
+    <td>Context</td>
+    <td>context</td>
+    <td><img src="images/tr/ContextExample.png" alt="Context Image" width="850"/></td>
+  </tr>
+  </tr>
+
+</table>
+<br />
+
+* Context mention structure
+<tr><img src="images/tr/ContextStructure.png" alt="Context Structure" width="800"/></tr>
+
+<br />
+
