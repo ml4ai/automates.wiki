@@ -143,7 +143,7 @@ ex1) **After the latent period ends** (context), the individual enters the class
   <tr>
     <td>Context</td>
     <td>context</td>
-    <td><img src="images/tr/ContextExample.png" alt="Context Image" width="700"/></td>
+    <td><img src="images/tr/ContextExample.png" alt="Context Image" width="600"/></td>
   </tr>
   </tr>
 
@@ -151,7 +151,7 @@ ex1) **After the latent period ends** (context), the individual enters the class
 <br />
 
 * Context mention structure
-<tr><img src="images/tr/ContextStructure.png" alt="Context Structure" width="650"/></tr>
+<tr><img src="images/tr/ContextStructure.png" alt="Context Structure" width="500"/></tr>
 
 <br />
 
