@@ -57,6 +57,16 @@ We extract various types of entities that are used as building blocks in event m
     <td>The Soil and Water Assessment Tool (SWAT) model</td>
     <td><img src="images/tr/Model.png" alt="Model Image" width="700"/></td>
   </tr>
+  <tr>
+    <td>ModelComponent</td>
+    <td>test_sensitivity</td>
+    <td><img src="images/tr/ModelComponent.png" alt="Model Component" width="700"/></td>
+  </tr>
+  <tr>
+    <td>ModelComponent</td>
+    <td>test_sensitivity</td>
+    <td><img src="images/tr/ModelComponent.png" alt="Model Component" width="700"/></td>
+  </tr>
   </tr>
 
 </table>
