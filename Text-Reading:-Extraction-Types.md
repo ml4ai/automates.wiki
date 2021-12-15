@@ -91,6 +91,14 @@ We extract various types of entities that are used as building blocks in event m
 
 Description mentions capture the descriptions on the variables used in models. They are extracted by dependency or token rules using trigger words or patterns. See below for the examples.
 
+ex1)
+
+#### Resolving descriptions with a conjunction
+
+ex2)
+
+
+
 ### Parameter Setting Mentions
 
 ### Function Mentions
