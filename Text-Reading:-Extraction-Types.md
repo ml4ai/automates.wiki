@@ -59,17 +59,17 @@ We extract various types of entities that are used as building blocks in event m
   <tr>
     <td>ModelComponent</td>
     <td>test_sensitivity</td>
-    <td><img src="images/tr/ModelComponent.png" alt="Model Component Image" width="700"/></td>
+    <td><img src="images/tr/ModelComponent.png" alt="Model Component Image" width="800"/></td>
   </tr>
   <tr>
     <td>Parameter</td>
     <td>movechance</td>
-    <td><img src="images/tr/Parameter.png" alt="Parameter Image" width="800"/></td>
+    <td><img src="images/tr/Parameter.png" alt="Parameter Image" width="600"/></td>
   </tr>
   <tr>
     <td>Measurements (Value, Unit)</td>
     <td>7-10, days</td>
-    <td><img src="images/tr/Measurements.png" alt="Measurement Image" width="200"/></td>
+    <td><img src="images/tr/Measurements.png" alt="Measurement Image" width="150"/></td>
   </tr>
   <tr>
     <td>Filename</td>
