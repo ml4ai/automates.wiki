@@ -87,9 +87,15 @@ We extract various types of entities that are used as building blocks in event m
 
 
 ## Events
+### Description Mentions
+
+Description mentions capture the descriptions on the variables used in models. They are extracted by dependency or token rules using trigger words or patterns. See below for the examples.
+
+### Parameter Setting Mentions
+
 ### Function Mentions
 
-As denoted by its name, function mentions capture the functional relations (including causations or correlations) between inputs and outputs. Function mentions are extracted by dependency rules that are written based on the syntactic patterns commonly found among functional relations and trigger words. See below for the example.
+Function mentions capture the functional relations (including causations or correlations) between inputs and outputs. They are extracted by dependency rules that are written based on the syntactic patterns commonly found among functional relations and trigger words. See below for the example.
 
   ex1) **E0** (output) is calculated as the **product** (trigger) of **Kcd** and **ETpm** (inputs).
 
@@ -225,3 +231,6 @@ ex2) **If E and T data are unavailable** (context), **values of SKc from 0.5 to 
 
 * Structure of contextualized event mention
 <tr><img src="images/tr/ContextualizedEvent.png" alt="Contextualized Event" width="800"/></tr>
+
+### Command / CommandLineArg
+...
