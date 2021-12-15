@@ -76,7 +76,7 @@ We extract various types of entities that are used as building blocks in event m
 ## Events
 ### Function Mentions
 
-As denoted by its name, function mentions capture the functional relations (including causations or correlations) between the inputs and outputs. Function mentions are extracted by dependency rules that are written based on the syntactic patterns commonly found among functional relations and trigger words. See below for the example.
+As denoted by its name, function mentions capture the functional relations (including causations or correlations) between inputs and outputs. Function mentions are extracted by dependency rules that are written based on the syntactic patterns commonly found among functional relations and trigger words. See below for the example.
 
   ex1) **E0** (output) is calculated as the **product** (trigger) of **Kcd** and **ETpm** (inputs).
 
