@@ -64,12 +64,12 @@ We extract various types of entities that are used as building blocks in event m
   <tr>
     <td>Parameter</td>
     <td>movechance</td>
-    <td><img src="images/tr/Parameter.png" alt="Parameter Image" width="600"/></td>
+    <td><img src="images/tr/Parameter.png" alt="Parameter Image" width="400"/></td>
   </tr>
   <tr>
     <td>Measurements (Value, Unit)</td>
     <td>7-10, days</td>
-    <td><img src="images/tr/Measurements.png" alt="Measurement Image" width="150"/></td>
+    <td><img src="images/tr/Measurements.png" alt="Measurement Image" width="100"/></td>
   </tr>
   <tr>
     <td>Filename</td>
