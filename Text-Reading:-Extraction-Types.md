@@ -64,17 +64,17 @@ We extract various types of entities that are used as building blocks in event m
   <tr>
     <td>Parameter</td>
     <td>movechance</td>
-    <td><img src="images/tr/Parameter.png" alt="Parameter Image" width="700"/></td>
+    <td><img src="images/tr/Parameter.png" alt="Parameter Image" width="800"/></td>
   </tr>
   <tr>
     <td>Measurements (Value, Unit)</td>
     <td>7-10, days</td>
-    <td><img src="images/tr/Measurements.png" alt="Measurement Image" width="700"/></td>
+    <td><img src="images/tr/Measurements.png" alt="Measurement Image" width="200"/></td>
   </tr>
   <tr>
     <td>Filename</td>
     <td>run_TWIST.py</td>
-    <td><img src="images/tr/Filename.png" alt="Filename Image" width="700"/></td>
+    <td><img src="images/tr/Filename.png" alt="Filename Image" width="800"/></td>
   </tr>
   </tr>
 
