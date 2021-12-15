@@ -8,7 +8,7 @@ Entities:
 - Date
 - Model
 - ModelComponent
-- ModelParameter
+- Parameter
 - Measurements (Value, Unit)
 - Filename
 - Language
@@ -23,8 +23,7 @@ Events:
 - Model Description
 - Context / Contextualized Events
 
-In the following sections, we will explain each mention type and the related extraction processes (rules, actions, expansion handler).
-To learn more about the overall workflow of Text Reading pipeline, see the associated [github Wiki](https://github.com/ml4ai/automates/wiki/Text-Reading-Overview#overview--1) and the [user manual](https://arxiv.org/abs/1509.07513).
+In the following sections, we will explain each mention type with example sentences. To learn more about the overall workflow of Text Reading pipeline, see the associated [github Wiki](https://github.com/ml4ai/automates/wiki/Text-Reading-Overview#overview--1) and the [user manual](https://arxiv.org/abs/1509.07513).
 
 ## Entities
 We extract various types of entities that are used as building blocks in event mention extractions. See below table for the examples.
@@ -60,12 +59,22 @@ We extract various types of entities that are used as building blocks in event m
   <tr>
     <td>ModelComponent</td>
     <td>test_sensitivity</td>
-    <td><img src="images/tr/ModelComponent.png" alt="Model Component" width="700"/></td>
+    <td><img src="images/tr/ModelComponent.png" alt="Model Component Image" width="700"/></td>
   </tr>
   <tr>
-    <td>ModelComponent</td>
-    <td>test_sensitivity</td>
-    <td><img src="images/tr/ModelComponent.png" alt="Model Component" width="700"/></td>
+    <td>Parameter</td>
+    <td>movechance</td>
+    <td><img src="images/tr/Parameter.png" alt="Parameter Image" width="700"/></td>
+  </tr>
+  <tr>
+    <td>Measurements (Value, Unit)</td>
+    <td>7-10, days</td>
+    <td><img src="images/tr/Measurements.png" alt="Measurement Image" width="700"/></td>
+  </tr>
+  <tr>
+    <td>Filename</td>
+    <td>run_TWIST.py</td>
+    <td><img src="images/tr/Filename.png" alt="Filename Image" width="700"/></td>
   </tr>
   </tr>
 
