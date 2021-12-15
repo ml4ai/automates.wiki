@@ -69,7 +69,7 @@ We extract various types of entities that are used as building blocks in event m
   <tr>
     <td>Measurements (Value, Unit)</td>
     <td>7-10, days</td>
-    <td><img src="images/tr/Measurements.png" alt="Measurement Image" width="100"/></td>
+    <td><img src="images/tr/Measurements.png" alt="Measurement Image" width="200"/></td>
   </tr>
   <tr>
     <td>Filename</td>
