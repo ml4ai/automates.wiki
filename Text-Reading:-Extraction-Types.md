@@ -78,7 +78,7 @@ We extract various types of entities that are used as building blocks in event m
   <tr>
     <td>Repository</td>
     <td>https://gitlab.pik-potsdam.de/twist/twist-global-model.git</td>
-    <td><img src="images/tr/Repository.png" alt="Repository Image" width="500"/></td>
+    <td><img src="images/tr/Repository.png" alt="Repository Image" width="400"/></td>
   </tr>
   </tr>
 
