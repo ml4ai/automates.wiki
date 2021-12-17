@@ -59,6 +59,10 @@ Download: `https://adoptopenjdk.net/?variant=openjdk8&jvmVariant=hotspot`
 
 For [text reading and alignment pipeline](https://github.com/ml4ai/automates/wiki/Text-Reading) to successfully run, you need to specify several paths in the configuration file ([application.conf](https://github.com/ml4ai/automates/blob/master/src/text_reading/src/main/resources/application.conf)). Update these fields with the paths on your machine:
 
+`ReaderType` - choose the type of engine to use (TODO: link page on different engines)
+
+`<ReaderType>.preprocessorType` - choose how much cleaning to do on the input text (the argument is present in every reader available, e.g., TextEngine, so make sure to change it for the reader being used) 
+
 `grounding.sparqlDir` - path to the directory containing the code required to ground Mentions to the Scientific Variable Ontology using [SPARQLWrapper](https://pypi.org/project/SPARQLWrapper/).
 
 `alignment.w2vPath` - path to the word embedding file (see details in #w2vec)). 
