@@ -173,12 +173,19 @@ Parameter setting mentions extract a variable and its parameter value set by the
   <tr>
     <td>ParameterSetting</td>
     <td>variable<br>value</td>
-    <td><img src="images/tr/ParameterSettingExample.png" alt="ParameterSetting Image" width="500"/></td>
+    <td><img src="images/tr/ParameterSettingExample.png" alt="ParameterSetting Image" width="650"/></td>
   </tr>
   </tr>
 
 </table>
 <br />
+
+* ParameterSetting mention structure
+<tr><img src="images/tr/ParameterSettingExtraction.png" alt="ParameterSetting Extraction" width="500"/></tr>
+
+<br />
+<br />
+
 
 ### Function Mentions
 
