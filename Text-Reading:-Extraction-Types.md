@@ -18,11 +18,13 @@ Entities:
 Events:
 - Description
 - Parameter Setting
+- UnitRelations
+- ParamAndUnit
 - Function
 - Model Description
 - Context / Contextualized Events
-- Description
 - CommandSequence
+- MD_Context
 
 In the following sections, we will explain each mention type with example sentences. To learn more about the overall workflow of Text Reading pipeline, see the associated [github Wiki](https://github.com/ml4ai/automates/wiki/Text-Reading-Overview#overview--1) and the [user manual](https://arxiv.org/abs/1509.07513).
 
@@ -123,7 +125,7 @@ ex1) **β** (variable) can be **interpreted** (trigger) as the **effective conta
 
 There are cases where variables and/or descriptions are given with a conjunction ("and"). In these cases, a post-process action is applied to entangle the conjunction and map the variable with the correct description. See below for the example.
 
-ex2)s1 and s2 are parameters of a logistic curve
+ex2)**s1 and s2** (variables with a conjunction) are **parameters of a logistic curve** (description)
 
 <table>
 
@@ -152,6 +154,10 @@ ex2)s1 and s2 are parameters of a logistic curve
 <br />
 
 ### Parameter Setting Mentions
+
+Parameter setting mentions extract a variable and its parameter value set by the model. It is extracted by either dependency or token rules with trigger words or patterns denoting parameter setting. See below for the example.
+
+
 
 ### Function Mentions
 
