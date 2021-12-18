@@ -186,10 +186,33 @@ Parameter setting mentions extract a variable and its parameter value set by the
 <br />
 <br />
 
-#### Parameter setting with value intervals (labeled as "IntervalParameterSetting")
+#### Parameter setting with value intervals
 
-Parameter value can be an interval rather than a single number. There are separate rules for parameter setting with value intervals. When the value is an interval, the interval might include or exclude the thresholds.
+Parameter value can be an interval rather than a single number. There are separate rules for parameter setting with value intervals. When a parameter value is an interval, the interval might include or exclude the thresholds. This information is post-processed through an action and stored as an attachment to each mention. See below for the example.
 
+<table>
+
+  <tr>
+    <th>Relation Label</th>
+    <th>Arguments</th>
+    <th>Example</th>
+
+  </tr>
+  <tr>
+    <td>IntervalParameterSetting</td>
+    <td>variable<br>valueLeast<br>valueMost</td>
+    <td><img src="images/tr/IntervalParameterSettingExtraction.png" alt="IntervalParameterSetting Extraction" width="650"/></td>
+  </tr>
+  </tr>
+
+</table>
+<br />
+
+* ParameterSetting mention structure
+<tr><img src="images/tr/IntervalParameterSettingStructure.png" alt="IntervalParameterSetting Structure" width="650"/></tr>
+
+<br />
+<br />
 
 ### Function Mentions
 
