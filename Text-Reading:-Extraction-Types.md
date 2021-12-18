@@ -12,18 +12,21 @@ Entities:
 - Measurements (Value, Unit)
 - Filename
 - Repository
-- String
-- Command
+- String (#todo: not listed below. Need to add? @Masha & Sarah)
+- Command (#todo: not listed below. Need to add? @Masha & Sarah)
 
 Events:
 - Description
 - Parameter Setting
 - UnitRelations
 - ParamAndUnit
+- DateEvent
+(#todo: do we have any extraction with labels "Conj" and Causal"?)
 - Function
 - Model Description
 - Context / Contextualized Events
 - CommandSequence
+- CommandLineParamValuePair
 - MD_Context
 
 In the following sections, we will explain each mention type with example sentences. To learn more about the overall workflow of Text Reading pipeline, see the associated [github Wiki](https://github.com/ml4ai/automates/wiki/Text-Reading-Overview#overview--1) and the [user manual](https://arxiv.org/abs/1509.07513).
@@ -157,13 +160,31 @@ ex2)**s1 and s2** (variables with a conjunction) are **parameters of a logistic 
 
 Parameter setting mentions extract a variable and its parameter value set by the model. It is extracted by either dependency or token rules with trigger words or patterns denoting parameter setting. See below for the example.
 
+ ex1) EORATIO for maize simulations was hard-coded to 1.0 within DSSAT-CSM.
 
+<table>
+
+  <tr>
+    <th>Relation Label</th>
+    <th>Arguments</th>
+    <th>Example</th>
+
+  </tr>
+  <tr>
+    <td>ParameterSetting</td>
+    <td>variable<br>value</td>
+    <td><img src="images/tr/ParameterSettingExample.png" alt="ParameterSetting Image" width="500"/></td>
+  </tr>
+  </tr>
+
+</table>
+<br />
 
 ### Function Mentions
 
 Function mentions capture the functional relations (including causations or correlations) between inputs and outputs. They are extracted by dependency rules that are written based on the syntactic patterns commonly found among functional relations and trigger words. See below for the example.
 
-  ex1) **E0** (output) is calculated as the **product** (trigger) of **Kcd** and **ETpm** (inputs).
+ ex1) **E0** (output) is calculated as the **product** (trigger) of **Kcd** and **ETpm** (inputs).
 
 <table>
 
