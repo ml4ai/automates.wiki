@@ -201,7 +201,7 @@ Parameter value can be an interval rather than a single number. There are separa
   <tr>
     <td>IntervalParameterSetting</td>
     <td>variable<br>valueLeast<br>valueMost</td>
-    <td><img src="images/tr/IntervalParameterSettingExtraction.png" alt="IntervalParameterSetting Extraction" width="650"/></td>
+    <td><img src="images/tr/IntervalParameterSettingExtraction.png" alt="IntervalParameterSetting Extraction" width="700"/></td>
   </tr>
   </tr>
 
@@ -209,7 +209,7 @@ Parameter value can be an interval rather than a single number. There are separa
 <br />
 
 * ParameterSetting mention structure
-<tr><img src="images/tr/IntervalParameterSettingStructure.png" alt="IntervalParameterSetting Structure" width="650"/></tr>
+<tr><img src="images/tr/IntervalParameterSettingStructure.png" alt="IntervalParameterSetting Structure" width="800"/></tr>
 
 <br />
 <br />
