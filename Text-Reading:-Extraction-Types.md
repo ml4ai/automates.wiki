@@ -91,7 +91,25 @@ We extract various types of entities that are used as building blocks in event m
 
 Description mentions capture the descriptions on the variables used in models. They are extracted by dependency or token rules using trigger words or patterns. See below for the examples.
 
-ex1)
+ex1) **β** (variable) can be **interpreted** (trigger) as the **effective contact rate** (description).
+
+<table>
+
+  <tr>
+    <th>Relation Label</th>
+    <th>Arguments</th>
+    <th>Example</th>
+
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td>variable<br>description</td>
+    <td><img src="images/tr/DescriptionExample.png" alt="Description Image" width="750"/></td>
+  </tr>
+  </tr>
+
+</table>
+<br />
 
 #### Resolving descriptions with a conjunction
 
