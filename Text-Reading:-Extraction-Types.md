@@ -14,20 +14,19 @@ Entities:
 - Repository
 - String (#todo: not listed below. Need to add? @Masha & Sarah)
 - Command (#todo: not listed below. Need to add? @Masha & Sarah)
+- CommLineParameter (#todo: not listed below. Need to add? @Masha & Sarah)
 
 Events:
 - Description
 - Parameter Setting
 - UnitRelations
-- ParamAndUnit
-- DateEvent
-(#todo: do we have any extraction with labels "Conj" and Causal"?)
 - Function
 - Model Description
 - Context / Contextualized Events
-- CommandSequence
-- CommandLineParamValuePair
-- MD_Context
+- DateEvent (# not included below, needs to add? @Masha)
+- CommandSequence (# not included below, needs to add? @Masha & @Sarah)
+- CommandLineParamValuePair (# not included below, needs to add? @Masha & @Sarah)
+- MD_Context (# not included below, needs to add? @Masha & @Sarah)
 
 In the following sections, we will explain each mention type with example sentences. To learn more about the overall workflow of Text Reading pipeline, see the associated [github Wiki](https://github.com/ml4ai/automates/wiki/Text-Reading-Overview#overview--1) and the [user manual](https://arxiv.org/abs/1509.07513).
 
@@ -213,6 +212,10 @@ Parameter value can be an interval rather than a single number. There are separa
 
 <br />
 <br />
+
+### UnitRelations Mentions
+
+UnitRelations Mentions are for 
 
 ### Function Mentions
 
