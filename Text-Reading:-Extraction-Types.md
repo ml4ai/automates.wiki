@@ -181,10 +181,14 @@ Parameter setting mentions extract a variable and its parameter value set by the
 <br />
 
 * ParameterSetting mention structure
-<tr><img src="images/tr/ParameterSettingExtraction.png" alt="ParameterSetting Extraction" width="500"/></tr>
+<tr><img src="images/tr/ParameterSettingExtraction.png" alt="ParameterSetting Extraction" width="650"/></tr>
 
 <br />
 <br />
+
+#### Parameter setting with value intervals (labeled as "IntervalParameterSetting")
+
+Parameter value can be an interval rather than a single number. There are separate rules for parameter setting with value intervals. When the value is an interval, the interval might include or exclude the thresholds.
 
 
 ### Function Mentions
