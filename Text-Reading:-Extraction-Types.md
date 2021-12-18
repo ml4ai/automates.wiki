@@ -104,11 +104,17 @@ ex1) **β** (variable) can be **interpreted** (trigger) as the **effective conta
   <tr>
     <td>Description</td>
     <td>variable<br>description</td>
-    <td><img src="images/tr/DescriptionExample.png" alt="Description Image" width="750"/></td>
+    <td><img src="images/tr/DescriptionExample.png" alt="Description Image" width="600"/></td>
   </tr>
   </tr>
 
 </table>
+<br />
+
+* Description mention structure
+<tr><img src="images/tr/DescriptionExtraction.png" alt="Description Extraction" width="600"/></tr>
+
+<br />
 <br />
 
 #### Resolving descriptions with a conjunction
