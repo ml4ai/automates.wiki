@@ -21,6 +21,8 @@ Events:
 - Function
 - Model Description
 - Context / Contextualized Events
+- Description
+- CommandSequence
 
 In the following sections, we will explain each mention type with example sentences. To learn more about the overall workflow of Text Reading pipeline, see the associated [github Wiki](https://github.com/ml4ai/automates/wiki/Text-Reading-Overview#overview--1) and the [user manual](https://arxiv.org/abs/1509.07513).
 
@@ -117,10 +119,35 @@ ex1) **β** (variable) can be **interpreted** (trigger) as the **effective conta
 <br />
 <br />
 
-#### Resolving descriptions with a conjunction
+#### Untangling description mentions with a conjunction
 
-ex2)
+There are cases where variables and/or descriptions are given with a conjunction ("and"). In these cases, a post-process action is applied to entangle the conjunction and map the variable with the correct description. See below for the example.
 
+ex2)s1 and s2 are parameters of a logistic curve
+
+<table>
+
+  <tr>
+    <th>Relation Label</th>
+    <th>Arguments</th>
+    <th>Example</th>
+
+  </tr>
+  <tr>
+    <td>ConjDescription</td>
+    <td>variable<br>description</td>
+    <td><img src="images/tr/ConjDescriptionExample.png" alt="ConjDescription Image" width="600"/></td>
+  </tr>
+  </tr>
+
+</table>
+<br />
+
+* ConjDescription mention structure
+<img src="images/tr/ConjDescriptionExtraction1.png" alt="ConjDescription Extraction1" width="1000"/>
+<img src="images/tr/ConjDescriptionExtraction2.png" alt="ConjDescription Extraction2" width="1000"/>
+<br />
+<br />
 
 
 ### Parameter Setting Mentions
