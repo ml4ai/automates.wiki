@@ -106,7 +106,7 @@ ex1) **β** (variable) can be **interpreted** (trigger) as the **effective conta
   <tr>
     <td>Description</td>
     <td>variable<br>description</td>
-    <td><img src="images/tr/DescriptionExample.png" alt="Description Image" width="600"/></td>
+    <td><img src="images/tr/DescriptionExample.png" alt="Description Image" width="500"/></td>
   </tr>
   </tr>
 
@@ -114,7 +114,7 @@ ex1) **β** (variable) can be **interpreted** (trigger) as the **effective conta
 <br />
 
 * Description mention structure
-<tr><img src="images/tr/DescriptionExtraction.png" alt="Description Extraction" width="600"/></tr>
+<tr><img src="images/tr/DescriptionExtraction.png" alt="Description Extraction" width="500"/></tr>
 
 <br />
 <br />
@@ -136,7 +136,7 @@ ex2)s1 and s2 are parameters of a logistic curve
   <tr>
     <td>ConjDescription</td>
     <td>variable<br>description</td>
-    <td><img src="images/tr/ConjDescriptionExample.png" alt="ConjDescription Image" width="600"/></td>
+    <td><img src="images/tr/ConjDescriptionExample.png" alt="ConjDescription Image" width="500"/></td>
   </tr>
   </tr>
 
@@ -144,8 +144,8 @@ ex2)s1 and s2 are parameters of a logistic curve
 <br />
 
 * ConjDescription mention structure
-<img src="images/tr/ConjDescriptionExtraction1.png" alt="ConjDescription Extraction1" width="1000"/>
-<img src="images/tr/ConjDescriptionExtraction2.png" alt="ConjDescription Extraction2" width="1000"/>
+<img src="images/tr/ConjDescriptionExtraction1.png" alt="ConjDescription Extraction1" width="500"/>
+<img src="images/tr/ConjDescriptionExtraction2.png" alt="ConjDescription Extraction2" width="500"/>
 <br />
 <br />
 
