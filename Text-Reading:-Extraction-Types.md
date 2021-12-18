@@ -144,9 +144,10 @@ ex2)s1 and s2 are parameters of a logistic curve
 <br />
 
 * ConjDescription mention structure
-<img src="images/tr/ConjDescriptionExtraction1.png" alt="ConjDescription Extraction1" width="500"/>
+<img src="images/tr/ConjDescriptionExtraction1.png" alt="ConjDescription Extraction1" width="600"/>
 <br />
-<img src="images/tr/ConjDescriptionExtraction2.png" alt="ConjDescription Extraction2" width="500"/>
+<br />
+<img src="images/tr/ConjDescriptionExtraction2.png" alt="ConjDescription Extraction2" width="600"/>
 <br />
 <br />
 
