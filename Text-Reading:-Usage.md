@@ -101,7 +101,9 @@ There is also a [script](https://github.com/ml4ai/automates/blob/master/automate
 
 # API calls 
 
-# Alignment Pipeline <a name="pipeline"></a>
+We have a number of endpoints defined in [`HomeController`](https://github.com/ml4ai/automates/blob/master/automates/text_reading/webapp/app/controllers/HomeController.scala). Those can be used to convert PDFs to jsons, extract mentions given pdfs and different json formats, ground mentions to WikiData, and more. The endpoints can be 
+
+## Alignment Pipeline <a name="pipeline"></a>
 
 <figure class="image">
   <img src="images/tr/alignmentVersion1.png" alt="Figure 1: Linked elements overview"><br>
