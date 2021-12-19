@@ -1,4 +1,4 @@
-# Extraction Types (work in progress)
+# Extraction Types (as of December, 2021)
 
 Currently, we extract the following types of mentions:
 
@@ -215,7 +215,12 @@ Parameter value can be an interval rather than a single number. There are separa
 
 ### UnitRelations Mentions
 
-UnitRelations Mentions are for 
+UnitRelations Mentions are for connecting variables with their units. See below for the example.
+
+#### Connecting parameter setting mentions with units
+
+
+
 
 ### Function Mentions
 
