@@ -28,7 +28,7 @@ Events:
 - CommandLineParamValuePair (# not included below, needs to add? @Masha & @Sarah)
 - MD_Context (# not included below, needs to add? @Masha & @Sarah)
 
-In the following sections, we will explain each mention type with example sentences. To learn more about the overall workflow of Text Reading pipeline, see the associated [github Wiki](https://github.com/ml4ai/automates/wiki/Text-Reading-Overview#overview--1) and the [user manual](https://arxiv.org/abs/1509.07513).
+In the following sections, we will explain each mention type with example sentences. To learn more about the overall workflow of Text Reading pipeline, see the associated [github Wiki](https://github.com/ml4ai/automates/wiki/Text-Reading-Overview#overview--1) and the [user manual](https://arxiv.org/abs/1509.07513). To see the rules used to extract these mention types, follow the link [here](https://github.com/ml4ai/automates/tree/master/automates/text_reading/src/main/resources/org/clulab/aske_automates/grammars)
 
 ## Entities
 We extract various types of entities that are used as building blocks in event mention extractions. See below table for the examples.
