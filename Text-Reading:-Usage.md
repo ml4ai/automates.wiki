@@ -54,7 +54,7 @@ sbt 'runMain org.clulab.aske.automates.apps.ParsePdfsToJson <directory_containin
 
 ## API calls 
 
-## Text Reading and Alignment Pipeline <a name="pipeline"></a>
+## Alignment Pipeline <a name="pipeline"></a>
 
 <figure class="image">
   <img src="images/tr/alignmentVersion1.png" alt="Figure 1: Linked elements overview"><br>
