@@ -1,6 +1,6 @@
 # Input Types
 
-Currently, we support reading from the following input types: json (Science Parse and COSMOS), markdown, and plain text. There is a file loader for each type as the input files are read slightly differently depending on input type. Loaders are located HERE. 
+Currently, we support reading from the following input types: json (Science Parse and COSMOS), markdown, and plain text. There is a file loader for each type as the input files are read slightly differently depending on input type. Loaders are located [here](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/data/DataLoader.scala). For some of the applications and scripts to run properly (e.g., [ExtractAndExport](), the input type will need to be defined in `application.conf` [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/text_reading/src/main/resources/application.conf#L100). The type of reader may also need to be adjusted depending on the type of input (e.g., for markdown files, switch the `ReaderType` [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/text_reading/src/main/resources/application.conf#L1) to `MarkdownEngine`.
 
 ## Cosmos
 
@@ -50,11 +50,15 @@ With the Science Parse running, the conversion can then be done in bulk by runni
 sbt 'runMain org.clulab.aske.automates.apps.ParsePdfsToJson <directory_containing_pdfs> <output_directory>'
 ```
 
-## Scala Apps
+## Markdown 
 
-## API calls 
+Markdown do not require any additional preprocessing and can be run as is. 
 
-## Alignment Pipeline <a name="pipeline"></a>
+# Scala Apps
+
+# API calls 
+
+# Alignment Pipeline <a name="pipeline"></a>
 
 <figure class="image">
   <img src="images/tr/alignmentVersion1.png" alt="Figure 1: Linked elements overview"><br>
