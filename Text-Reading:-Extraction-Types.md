@@ -3,15 +3,15 @@
 Currently, we extract the following types of mentions:
 
 Entities:
-- Identifier
-- Location
-- Date
-- Model
-- ModelComponent
-- Parameter
-- Measurements (Value, Unit)
-- Filename
-- Repository
+- [Identifier](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
+- [Location](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
+- [Date](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
+- [Model](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
+- [ModelComponent](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
+- [Parameter](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
+- [Measurements (Value, Unit)](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
+- [Filename](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
+- [Repository](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
 - String (#todo: not listed below. Need to add? @Masha & Sarah)
 - Command (#todo: not listed below. Need to add? @Masha & Sarah)
 - CommLineParameter (#todo: not listed below. Need to add? @Masha & Sarah)
