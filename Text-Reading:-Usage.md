@@ -22,17 +22,10 @@ We then address some of the encoding issues using [this script](https://github.c
 
 ## Science Parse
 
-## Step 1: Convert PDFs to text <a name="pipeline-pdf2text"></a>
-
-
-### Overview <a name="pdf2text_overview"></a>
-As our text reading system works on plain text while most scientific publications come in the form of PDF files, we first perform PDF-to-text conversion using [Science Parse.](https://github.com/allenai/science-parse)
-
 Science Parse produces a document with the full text of the publication along with some metadata, e.g., the year of publication, the list of authors, the document ID, etc. Currently, we extract events from three of these: the abstract, section headings, and section bodies. In the future, we hope to find a table reading tool---tables contain a lot of information presented in a concise and structured way, as compared to free text, which would make them useful input to the reading system we use. In addition, we hope to make use of the references section produced by Science Parse to connect in relevant information that isn't included in the current paper, and to  develop a more sophisticated system of using section headings (e.g., to focus on certain, more informative sections). 
 
 As the PDF-to-text conversion process is always noisy, before extracting events, excessively noisy text (e.g., poorly converted tables) is filtered out using common sense heuristics (e.g., sentence length). 
 
-Source comments come as plain text, so our text reading system can be applied to them directly after minor pre-processing (e.g., trimming each comment line). The system is readily available for the DSSAT-style comment blocks (#todo Paul or Clay, is that right?), but will need to be modified to read other types of comments. 
 
 ### Usage: <a name="pdf2text_usage"></a>
 
@@ -57,11 +50,11 @@ With the Science Parse running, the conversion can then be done in bulk by runni
 sbt 'runMain org.clulab.aske.automates.apps.ParsePdfsToJson <directory_containing_pdfs> <output_directory>'
 ```
 
-# Scala Apps
+## Scala Apps
 
-# API calls 
+## API calls 
 
-# Text Reading and Alignment Pipeline <a name="pipeline"></a>
+## Text Reading and Alignment Pipeline <a name="pipeline"></a>
 
 <figure class="image">
   <img src="images/tr/alignmentVersion1.png" alt="Figure 1: Linked elements overview"><br>
@@ -83,11 +76,19 @@ With the alignment pipeline, we align the following elements:
 | `identifier` | source code | source code variable | program analysis |
 | `svo_grounding` | Scientific Variable Ontology | the Scientific Variable Ontology concept associated with the variable | SPARQL endpoint |
 
+TODO: describe input, order in the same order as they are passed to align experiment file
 
+Input files (TODO incl examples?):
 
-## Step 4: Align information from all the sources <a name="pipeline_align"></a>
+- grfn
+- comments file: Source comments come as plain text, so our text reading system can be applied to them directly after minor pre-processing (e.g., trimming each comment line). The system is readily available for the DSSAT-style comment blocks (#todo Paul or Clay, is that right?), but will need to be modified to read other types of comments. 
+- scientific publications in the json format (see the section on PDF to text conversion above TODO: link)
+- latex equations
+- wikidata grounding file 
 
-### Overview <a name="align_overview"></a>
+### Align information from all the sources <a name="pipeline_align"></a>
+
+#### Overview <a name="align_overview"></a>
 Currently, we produce the following alignments (see [Figure 1](#linkElementsFig)):
 
 - Document equation (`equation_span`) -> document text span (`text_span`) (Link type 1):
@@ -115,7 +116,7 @@ which ranges between [-2.0, 2.0] (from least similar to most similar). The intui
 
 With the exception of comment_span/text_span alignment, which includes both string edit distance and embedding-based similarity and is not currently normalized, elements are aligned using Levenshtein (string edit) distance and are normalized to range between 0 (no match) and 1 (perfect match).
 
-### Usage: <a name="align_usage"></a>
+#### Usage: <a name="align_usage"></a>
 
 The alignment pipeline can be run via the `/align` endpoint. It accepts a `POST` request and takes as input a JSON object which points to the input file:
 
@@ -130,6 +131,9 @@ The input file is a JSON and and has the following elements:
 * `SVOgroundings`: SVO groundings produced by `/groundMentionsToSVO` endpoint as an array of JSON objects (optional)
 
 Either all or some of the elements can be aligned. For any alignment to take place, either equations or source code have to be provided in the input json in addition to the required mentions.
+
+There is a [script](https://github.com/ml4ai/automates/blob/master/scripts/model_assembly/alignment_experiment.py) that will create a properly-formatted post request files, run it, and will produce output given. Run the script as a regular python file with the inputs listed above as arguments (in the order they are listed in the Inputs section (todo: link). The defaults for the toggles are set and can be modified [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/model_assembly/interfaces.py#L102). 
+
 
 # Other Functionality: <a name="other_func"></a>
 
