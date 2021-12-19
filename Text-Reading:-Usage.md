@@ -99,11 +99,94 @@ There is also a [script](https://github.com/ml4ai/automates/blob/master/automate
 
 
 
-# API calls 
+# Webapp <a name="webapp"></a>
 
-We have a number of endpoints defined in [`HomeController`](https://github.com/ml4ai/automates/blob/master/automates/text_reading/webapp/app/controllers/HomeController.scala). Those can be used to convert PDFs to jsons, extract mentions given pdfs and different json formats, ground mentions to WikiData, and more. The endpoints can be 
+The webapp provides the most colorful, graphical, and perhaps easiest to understand output.
+It can be started up directly from the command line in one fell swoop
+```bash
+> sbt webapp/run
+```
+
+To override the default project directory, use the `-Dapps.projectDir` flag:
+
+```bash
+> sbt -Dapps.projectDir=/local/path/to/automates webapp/run
+```
+
+`sbt` may take several minutes to bring up the application, especially the first time, as various
+dependencies are downloaded and the reader itself is compiled.  Numerous logging messages should keep
+you posted on the progress.
+
+After starting the webapp, use a web browser to navigate to `localhost:9000`.  There you should
+see something like this:
+
+<img src="https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/aske_tr_webapp.png" alt="webapp image" />
+
+You can now submit texts for the AutoMATES reader to process.  Please note that the very first submission will
+require extra time as lazily loaded parts of the system are initialized, but subsequent texts
+will be processed much more quickly.
+
+To eventually escape from `sbt`, you can stop the web server with Control-D and then quit the
+program with `exit`.
+
+# Web Service <a name="webservice"></a>
+
+We have a number of endpoints defined in [`HomeController`](https://github.com/ml4ai/automates/blob/master/automates/text_reading/webapp/app/controllers/HomeController.scala). Those can be used to convert PDFs to jsons, extract mentions given pdfs and different json formats, ground mentions to WikiData, and more. 
+When the webapp is run, it exposes a web service at port `9000` via these endpoints. Every endpoint accepts a `POST` request and takes a JSON. 
+
+For example, the `/process_text` endpoint take a JSON with the following parameter:
+
+* `text`: the text you wish to submit for parsing by Eidos.
+
+## Querying endpoints
+
+We can use the Python `requests` library to interact with the web service with the following (using the `\process_text` as an example):
+
+```python
+import requests
+
+text = """where LAI is the simulated leaf area index"""
+
+webservice = 'http://localhost:9000'
+res = requests.post('%s/process_text' %webservice, headers={'Content-type': 'application/json'}, json={'text': text})
+
+json_dict = res.json()
+```
+
+We have a `python` [script](https://github.com/ml4ai/automates/blob/master/scripts/text_reading/extract_align_ground.py) for querying endpoints. Unlike scala apps, which take directories with files as input, this script takes a file and outputs a file. Before running the script, modify [this line](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/scripts/text_reading/extract_align_ground.py#L95) to contain the method that you want to run out of those defined within the script. You can run the script this way:
+
+```python
+python extract_align_ground.py <input_file_path> <output_file_path>
+```
+
+We can do the same with `CURL` (using `\process_text` as an example):
+
+```bash
+> curl \
+  --header "Content-type: application/json" \
+  --request POST \
+  --data '{"text": "where LAI is the simulated leaf area index"}' \
+  http://localhost:9000/process_text
+```
+
+## Reading with predefined entities <a name="predefined_entities"></a>
+
+Further, if you have a set of predefined entities (e.g., a gazetteer), you can pass them to the webservice as a list of strings and the reader will incorporate them.  
+
+```bash
+> curl \
+  --header "Content-Type: application/json"  \
+  --request POST \
+  --data '{"text":"where rain is the average rainfall in the valley", "entities":["rain"]}' \
+  http://localhost:9000/process_text
+```
+
+Variables found in this way will have the label `VariableGazetteer`.
+
 
 ## Alignment Pipeline <a name="pipeline"></a>
+
+A major component that can be run using the web service is the aligner of various files associated with a model. 
 
 <figure class="image">
   <img src="images/tr/alignmentVersion1.png" alt="Figure 1: Linked elements overview"><br>
@@ -125,7 +208,6 @@ With the alignment pipeline, we align the following elements:
 | `identifier` | source code | source code variable | program analysis |
 | `svo_grounding` | Scientific Variable Ontology | the Scientific Variable Ontology concept associated with the variable | SPARQL endpoint |
 
-TODO: describe input, order in the same order as they are passed to align experiment file
 
 Input files (TODO incl examples?):
 
@@ -184,76 +266,4 @@ Either all or some of the elements can be aligned. For any alignment to take pla
 There is a [script](https://github.com/ml4ai/automates/blob/master/scripts/model_assembly/alignment_experiment.py) that will create a properly-formatted post request files, run it, and will produce output given. Run the script as a regular python file with the inputs listed above as arguments (in the order they are listed in the Inputs section (todo: link). The defaults for the toggles are set and can be modified [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/model_assembly/interfaces.py#L102). 
 
 
-# Other Functionality: <a name="other_func"></a>
 
-## Webapp <a name="webapp"></a>
-
-The webapp provides the most colorful, graphical, and perhaps easiest to understand output.
-It can be started up directly from the command line in one fell swoop
-```bash
-> sbt webapp/run
-```
-
-To override the default project directory, use the `-Dapps.projectDir` flag:
-
-```bash
-> sbt -Dapps.projectDir=/local/path/to/automates webapp/run
-```
-
-`sbt` may take several minutes to bring up the application, especially the first time, as various
-dependencies are downloaded and the reader itself is compiled.  Numerous logging messages should keep
-you posted on the progress.
-
-After starting the webapp, use a web browser to navigate to `localhost:9000`.  There you should
-see something like this:
-
-<img src="https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/aske_tr_webapp.png" alt="webapp image" />
-
-You can now submit texts for the AutoMATES reader to process.  Please note that the very first submission will
-require extra time as lazily loaded parts of the system are initialized, but subsequent texts
-will be processed much more quickly.
-
-To eventually escape from `sbt`, you can stop the web server with Control-D and then quit the
-program with `exit`.
-
-## Web Service <a name="webservice"></a>
-When the webapp is run, it exposes a web service at port `9000` via the `/process_text` endpoint. It accepts a `POST` request and requires JSON with the following parameter:
-
-* `text`: the text you wish to submit for parsing by Eidos.
-
-For example, we can use the Python `requests` library to interact with the web service with the following:
-
-```python
-import requests
-
-text = """where LAI is the simulated leaf area index"""
-
-webservice = 'http://localhost:9000'
-res = requests.post('%s/process_text' %webservice, headers={'Content-type': 'application/json'}, json={'text': text})
-
-json_dict = res.json()
-```
-
-Using `CURL` we can do the same with:
-
-```bash
-> curl \
-  --header "Content-type: application/json" \
-  --request POST \
-  --data '{"text": "where LAI is the simulated leaf area index"}' \
-  http://localhost:9000/process_text
-```
-
-#### Reading with predefined entities <a name="predefined_entities"></a>
-
-Further, if you have a set of predefined entities (e.g., a gazetteer), you can pass them to the webservice as a list of strings and the reader will incorporate them.  
-
-```bash
-> curl \
-  --header "Content-Type: application/json"  \
-  --request POST \
-  --data '{"text":"where rain is the average rainfall in the valley", "entities":["rain"]}' \
-  http://localhost:9000/process_text
-```
-
-Variables found in this way will have the label `VariableGazetteer`.
