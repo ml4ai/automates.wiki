@@ -1,6 +1,8 @@
 # Input Types
 
-Currently, we support reading from the following input types: json (Science Parse and COSMOS), markdown, and plain text. There is a file loader for each type as the input files are read slightly differently depending on input type. Loaders are located [here](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/data/DataLoader.scala). For some of the applications and scripts to run properly (e.g., [ExtractAndExport](), the input type will need to be defined in `application.conf` [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/text_reading/src/main/resources/application.conf#L100). The type of reader may also need to be adjusted depending on the type of input (e.g., for markdown files, switch the `ReaderType` [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/text_reading/src/main/resources/application.conf#L1) to `MarkdownEngine`.
+Currently, we support reading from the following input types: json (Science Parse and COSMOS), markdown, and plain text. There is a file loader for each type as the input files are read slightly differently depending on input type. Loaders are located [here](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/data/DataLoader.scala). For some of the applications and scripts to run properly (e.g., [ExtractAndExport](), the input type (`json`, `md`, or `txt`) will need to be defined in `application.conf` [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/text_reading/src/main/resources/application.conf#L100). 
+
+The type of reader may also need to be adjusted depending on the type of input (e.g., for markdown files, switch the `ReaderType` [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/text_reading/src/main/resources/application.conf#L1) to `MarkdownEngine`.
 
 ## Cosmos
 
@@ -52,9 +54,23 @@ sbt 'runMain org.clulab.aske.automates.apps.ParsePdfsToJson <directory_containin
 
 ## Markdown 
 
-Markdown do not require any additional preprocessing and can be run as is. 
+Markdown do not require any additional preprocessing and can be run as is. \
+
+## Plain text
+
+Plain text does not require any additional preprocessing. 
 
 # Scala Apps
+
+To run the apps, run `sbt run` from the `automates/automates/text_reading` directory and, when prompted, choose the number associated with the app you want to run. 
+
+There are two maintained scala scripts that you can use for mention extraction: The [`ExtractAndExport`](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/apps/ExtractAndExport.scala) and [`ExtractAndAssembleMentionEvents`](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/apps/ExtractAndAssembleMentionEvents.scala). Both scripts take as input the directory with the files to process (to be defined in the [`application.conf`](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/text_reading/src/main/resources/application.conf#L97)) and store outputs in the output directory (to be defined in the [`application.conf`](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/text_reading/src/main/resources/application.conf#L98)). The [`ExtractAndExport`](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/apps/ExtractAndExport.scala) script will, given a directory of input files, extract mentions and output them in several formats to the output directory. The output formats (`exportAs` [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/text_reading/src/main/resources/application.conf#L119) are `tsv` (most human-readable), `json` (with mentions exported as json objects that can be loaded back using the [`AutomatesJSONSerializer`](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/serializer/AutomatesSerializer.scala)), and `serialized` (we do not do anything with these, but that is the functionality provided by [`processors`](https://github.com/clulab/processors), which the pipeline is using. 
+
+The second maintained script---[`ExtractAndAssembleMentionEvents`](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/apps/ExtractAndAssembleMentionEvents.scala)---is used to extract mentions from multiple files associated with one model. The files can be scientific publications (`json`s) and markdown files that document model code (`md`s). The script outputs a json file with mention extractions grouped by mention type (todo: link extraction types page). To produce a json file with fields suitable for annotation, set [`includeAnnotationField`](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/text_reading/src/main/resources/application.conf#L99) to `true`. 
+
+There is also a [script](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/apps/ExtractAndAlign.scala) for alignment of source code and scientific publications, but it is not currently maintained and a better way to achieve the same result is to run the `align_experiment.py` script described below TODO: link). The other apps in the same directory are either legacy code or are described in other sections of the wiki. 
+
+
 
 # API calls 
 
