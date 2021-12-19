@@ -2,7 +2,23 @@
 
 Currently, we support reading from the following input types: json (Science Parse and COSMOS), markdown, and plain text. There is a file loader for each type as the input files are read slightly differently depending on input type. Loaders are located HERE. 
 
-## COSMOS
+## Cosmos
+
+PDF files can be converted to text using the [Cosmos Engine](https://uw-cosmos.github.io/Cosmos/). The lab has an instance of the Cosmos pipeline setup, which is described [here](https://github.com/ml4ai/automates/wiki/COSMOS-Ingestion-on-ML4AI-Lab-Servers). 
+
+The pipeline produces [parquet files](https://databricks.com/glossary/what-is-parquet), which need to be further processed before they can be used as input for the text reading pipeline. 
+
+We first convert `.parqet` files to a `.json` file by running [this script](https://github.com/ml4ai/automates/blob/master/scripts/model_assembly/cosmos_integration.py) with the directory containing the `.parqet` files as an argument:
+
+```
+python cosmos_integration.py <input_dir>
+```
+
+The output file will end in `--COSMOS-data.json`. It is important to keep this part of the file name because some of the components of the text reading pipeline will process files differently based on whether or not this part of the file name is present. 
+
+
+We then address some of the encoding issues using [this script](https://github.com/ml4ai/automates/blob/master/scripts/text_reading/beautify_cosmos_with_ftfy.py) based on the [ftfy package](https://ftfy.readthedocs.io/en/latest/). This does not fix all the known encoding issues---some more will be fixed while the file is loaded during running of the text reading pipeline. This is not a required step, but it can improve the quality of extractions. 
+
 
 ## Science Parse
 
