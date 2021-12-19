@@ -17,12 +17,12 @@ Entities:
 - CommLineParameter (#todo: not listed below. Need to add? @Masha & Sarah)
 
 Events:
-- Description
-- Parameter Setting
-- UnitRelations
-- Function
-- Model Description
-- Context / Contextualized Events
+- [Description](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#description-mentions)
+- [Parameter Setting](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#parameter-setting-mentions)
+- [UnitRelations](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#unitrelations-mentions)
+- [Function](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#function-mentions)
+- [Model Description](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#model-descriptions)
+- [Context](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#context-mentions)
 - DateEvent (# not included below, needs to add? @Masha)
 - CommandSequence (# not included below, needs to add? @Masha & @Sarah)
 - CommandLineParamValuePair (# not included below, needs to add? @Masha & @Sarah)
@@ -252,20 +252,6 @@ Function mentions capture the functional relations (including causations or corr
 <br />
 <br />
 
-* rule example (simplified for the demonstration purpose): # needed?? <br />
-
-```
-  name: product_of       # rule name
-  label: Function        # label of the mention
-  priority: ${priority}  # priority for this rule (can be set in "master.yml" file)
-  type: dependency       # rule type (dependency or token)
-  action: ${action}      # action applying to this rule (can be set in "master.yml" file, see below for the detailed explanations on actions)
-  example: "Similar to equation 2, E0 is calculated as the product of Kcd and ETpm."# example sentence
-  pattern: |
-    trigger = [word = "product"] (?= "of") # trigger for this rule is the word "product" that is followed by "of"
-    input:Phrase+ = nmod_of                # input argument is one or more phrase(s) that can be reached by "nmod_of" dependency relational path
-    output:Phrase = <nmod_as nsubjpass     # output argument is a phrase that can be reached by incoming "nmod_as" and outgoing nsubjpass dependency relational path
-```
 #### Combining function fragments
 
 In the example 1, all the function arguments (output and inputs) are given within the same sentence. However, there are cases where function arguments (input or output) are given in separate sentences. In these cases, they are extracted as function fragments in each sentence, and then combined into a single mention by a post-processing action. See below for the example.
@@ -361,5 +347,5 @@ ex2) **If E and T data are unavailable** (context), **values of SKc from 0.5 to 
 * Structure of contextualized event mention
 <tr><img src="images/tr/ContextualizedEvent.png" alt="Contextualized Event" width="800"/></tr>
 
-### Command / CommandLineArg
+### DateEvent
 ...
