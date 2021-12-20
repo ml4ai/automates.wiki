@@ -33,9 +33,6 @@ Science Parse produces a document with the full text of the publication along wi
 
 As the PDF-to-text conversion process is always noisy, before extracting events, excessively noisy text (e.g., poorly converted tables) is filtered out using common sense heuristics (e.g., sentence length). 
 
-
-### Usage: <a name="pdf2text_usage"></a>
-
 To perform the step, you need to have Science Parse running. Below are the two options of how to get Science Parse running.
 
 #### Docker-compose
