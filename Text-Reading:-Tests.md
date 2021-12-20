@@ -17,4 +17,14 @@ A test consists of the text value to extract mentions from, the statement of wha
 ```
 The full battery of tests currently implemented can be found [here.](https://github.com/ml4ai/automates/tree/master/text_reading/src/test/scala/org/clulab/aske/automates/text)
 
+To run individual test files, run the following:
 
+```
+sbt 'testOnly <package_name>.<test_class_name>'
+```
+
+For example, to run Description tests, run:
+
+```
+ sbt 'testOnly org.clulab.aske.automates.text.TestDescriptions'
+```
