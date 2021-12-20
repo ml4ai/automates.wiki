@@ -1,4 +1,4 @@
-# Extract Framework <a name="pipeline-mentions"></a>
+# Extraction Framework
 
 We extract entities and events from free text using the rule-based event extraction framework Odin (for details, see the associated [github Wiki](https://github.com/clulab/processors/wiki/ODIN-(Open-Domain-INformer)) and the [user manual](https://arxiv.org/abs/1509.07513). Extracted entities and events are represented as Mentions objects that contain all the essential information about the entity and the event, including the text of the mention, the trigger<sup>+</sup> (if present), the arguments, and more. The number of arguments in each mention depends on the type of event extracted. The explanations on the entities and events currently extracted can be found on this [page](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#extraction-types-as-of-december-2021). We apply this extraction framework to reading the text of scientific publications, source comments, and model documents (i.e., READMEs). 
 
@@ -16,7 +16,7 @@ In the following sections, each of these components would be explained in detail
 
 <sup>+</sup> A trigger is a word or a phrase that is used in a rule-based system to signal the presence of an event of interest.
 
-### Mention Extraction: <a name="mentionExtraction"></a>
+## Mention Extraction: <a name="mentionExtraction"></a> (#note: does this belong here? @masha)
 
 To extract mentions from the json files we produced during Step 1, use the `/jsonDoc_to_mentions` endpoint. The endpoint takes as input a json object with the following structure:
 
@@ -46,7 +46,7 @@ Example of the data argument: `--data '{"json": "userDir/petpno_Penman.json"}'`
 
 **Note**: an alternative way to extract mentions from PDFs is described [here. ](https://github.com/ml4ai/automates/blob/master/docs/documentation/TR-standalone-reading-instructions.md)
 
-## Odin grammar rules: <a name="Odin grammar rules"></a>
+## Odin grammar rules
 
 The rule-writing framework is flexible. It allows the user to extract events with multiple arguments, use dependency graphs or surface patterns, add constrains to extractions using regular expressions, incorporate previously extracted events, and more. As a gentle introduction, here we provide two examples of the rules we use in our reading system (see all the rules [here](https://github.com/ml4ai/automates/tree/master/src/text_reading/src/main/resources/org/clulab/aske_automates/grammars)). 
 
@@ -84,3 +84,27 @@ This rules is used to extract events from source code comments. Here, we extract
 <sup>1</sup> following the pattern: ```@<arg_name>:<Label_of_previously_found_Mention>```
 
 <sup>2</sup> the syntax to assign a label to a pattern: `(?<label> pattern)`
+
+### Rule priority
+
+Rules are not applied simultaneously, but are applied in a fixed order. This order (or priority) can be set either directly in each rule or in the master file, considering the interactions among the rules. Below shows the places where rule priority can be set.
+
+- Priority setting within each rule
+
+```
+ - name: duration
+   label: Unit
+   **priority: ${priority}** # Here, the priority can be set directly as a number or as a template string (${priority}) and get the value from master file (example shown below) 
+   type: token
+   example: "It's been 7-10 days."
+   pattern: |
+     (?<= [tag = "CD"]) [entity="DURATION" & !chunk = "O"]
+```
+
+- Priority setting in master file
+
+```
+  - import: "org/clulab/aske_automates/grammars/units.yml"
+    vars:
+      **priority: 7** # this means that the rules in the units.yml file are applied in the 7th order. 
+```
