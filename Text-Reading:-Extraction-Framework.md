@@ -1,20 +1,22 @@
-# Extract events from text <a name="pipeline-mentions"></a>
+# Extract Framework <a name="pipeline-mentions"></a>
 
-### Overview <a name="mentions_overview"></a>
+We extract entities and events from free text using the rule-based event extraction framework Odin (for details, see the associated [github Wiki](https://github.com/clulab/processors/wiki/ODIN-(Open-Domain-INformer)) and the [user manual](https://arxiv.org/abs/1509.07513). Extracted entities and events are represented as Mentions objects that contain all the essential information about the entity and the event, including the text of the mention, the trigger<sup>+</sup> (if present), the arguments, and more. The number of arguments in each mention depends on the type of event extracted. The explanations on the entities and events currently extracted can be found on this [page](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#extraction-types-as-of-december-2021). We apply this extraction framework to reading the text of scientific publications, source comments, and model documents (i.e., READMEs). 
 
-We extract entities and events from free text using the rule-based event extraction framework Odin (for details, see the associated [github Wiki](https://github.com/clulab/processors/wiki/ODIN-(Open-Domain-INformer)) and the [user manual](https://arxiv.org/abs/1509.07513). Extracted events are represented as Mentions objects that contain all the essential information about the event, including the text of the mention, the trigger<sup>+</sup> (if present), the arguments, and more. The number of arguments in each mention depends on the type of event extracted. The explanations on the entities and events currently extracted can be found on this [page](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#extraction-types-as-of-december-2021). 
+Extraction framework includes the following components:
 
-We apply this extraction framework to reading the text of scientific publications, source comments, and model documents (i.e., READMEs). Event extraction includes applying [Odin grammar rules](https://github.com/ml4ai/automates/tree/master/src/text_reading/src/main/resources/org/clulab/aske_automates/grammars) to free text and refining the produced Mentions using a set of [heuristics](src/text_reading/src/main/scala/org/clulab/aske/automates/OdinActions.scala) (e.g., expanding variable descriptions to complete phrases and filtering out apparent false positives). This document text reading produces two types of alignment elements: `text_var`, which is the `variable` argument of extracted `Definition` mentions (e.g., _LAI_, _Tmax_) and `text_span`, which is the `definition` argument of extracted `Definition` mentions (e.g., _leaf area index_, _maximum temperature_). In the future, we will expand the inventory of text-based link elements to include parameter settings (or constraints) and units, both of which we extract, but are not currently aligning.
+- Engines
+- Odin grammar rules
+- Odin Actions
+- Expansion handler
+- Attachments
+- Serialization
+- Filters
 
-Applying the event extraction framework to source comments, we extract comment definition mentions with two arguments: variable and definition, with the latter used as the `comment_span` element in the alignment pipeline. Source comments that we handle follow a standard pattern of `<variable name> <variable definition> (<optional unit>)`, so simple rules with basic heuristics (e.g., a variable cannot be a number) are currently sufficient; additionally, if source code variables are available in the input to the alignment pipeline, we only keep comment definitions whose variables overlap with the source code variables.
-
-Extracting mentions from scientific publications is a relatively time-consuming step (#todo: time estimate), so it is done offline. Source comments tend to be sparse enough to allow for quick processing, which means that unlike text mentions, mentions from source comments can be extracted as part of running the full pipeline ([see the code here](https://github.com/ml4ai/automates/blob/b1f7061d5fe2e9b4e6259219c3e88b2469e99b41/src/text_reading/src/main/scala/org/clulab/utils/AlignmentUtils.scala#L65)).
+In the following sections, each of these components would be explained in detail.
 
 <sup>+</sup> A trigger is a word or a phrase that is used in a rule-based system to signal the presence of an event of interest.
 
-### Usage: <a name="mentions_usage"></a>
-
-#### Mention Extraction: <a name="mentionExtraction"></a>
+### Mention Extraction: <a name="mentionExtraction"></a>
 
 To extract mentions from the json files we produced during Step 1, use the `/jsonDoc_to_mentions` endpoint. The endpoint takes as input a json object with the following structure:
 
@@ -44,7 +46,7 @@ Example of the data argument: `--data '{"json": "userDir/petpno_Penman.json"}'`
 
 **Note**: an alternative way to extract mentions from PDFs is described [here. ](https://github.com/ml4ai/automates/blob/master/docs/documentation/TR-standalone-reading-instructions.md)
 
-#### Rule Writing: <a name="ruleWriting"></a>
+## Odin grammar rules: <a name="Odin grammar rules"></a>
 
 The rule-writing framework is flexible. It allows the user to extract events with multiple arguments, use dependency graphs or surface patterns, add constrains to extractions using regular expressions, incorporate previously extracted events, and more. As a gentle introduction, here we provide two examples of the rules we use in our reading system (see all the rules [here](https://github.com/ml4ai/automates/tree/master/src/text_reading/src/main/resources/org/clulab/aske_automates/grammars)). 
 
