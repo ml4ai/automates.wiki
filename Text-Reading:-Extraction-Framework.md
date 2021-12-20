@@ -108,3 +108,21 @@ Rules are not applied simultaneously, but are applied in a fixed order. This ord
     vars:
       priority: 7 # this means that the rules in the units.yml file are applied in the 7th order. 
 ```
+
+## Odin Actions
+
+Odin Actions are Scala methods used to refine the mentions extracted by the Odin grammar rules. These actions can modify the mention structures, filter out erroneous or redundant mentions, add attachments to mentions, or create new mentions. Below shows an example of a simple action.
+
+- Odin Action example
+
+```
+  def filterTooLongParam(mentions: Seq[Mention], state: State = new State()): Seq[Mention] = {
+    # This action filters out any mention that are too long
+    # The name of the action, its parameters (mentions, state), and its return type is specified as the above.
+    val filtered_output = mentions.filter(m => m.text.length < 40) # The length of the parameter should be less than 40.
+    filtered_output # returned output
+  }
+```
+
+To see the full actions currently used, follow the link [here](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/OdinActions.scala). To learn more about the Odin Actions, refer to the section 6 ("Advanced: Customizing Rule Output with Actions") in the [user manual](https://arxiv.org/abs/1509.07513).
+
