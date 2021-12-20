@@ -143,4 +143,6 @@ Expansion handler is used to supplement the incomplete mention arguments. It all
 <br />
 <br />
 
+In the example above, the `output` argument "severity" is expanded to "severity of the pandemic", as the tokens "severity" and "pandemic" are linked through a valid dependency relation (`nmod_of`).
+
 The valid set of dependency relations differ among the mention types. This difference is marked as `expansionType`. Currently, there are three `expansionTypes`: `standard`, `function`, and `modelDescr`. Function mentions and ParameterSetting mentions fall under the `function` type, and ModelDescription mentions fall under the `modelDescr` type. All the other mentions are the `standard` type. To see the full features of Expansion handler, follow the link [here](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/actions/ExpansionHandler.scala).
