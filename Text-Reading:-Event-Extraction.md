@@ -1,8 +1,8 @@
-Extract events from text <a name="pipeline-mentions"></a>
+# Extract events from text <a name="pipeline-mentions"></a>
 
 ### Overview <a name="mentions_overview"></a>
 
-We extract events from free text using the rule-based event extraction framework Odin (for details, see the associated [github Wiki](https://github.com/clulab/processors/wiki/ODIN-(Open-Domain-INformer)) and the [user manual](https://arxiv.org/abs/1509.07513). Extracted events are represented as Mentions objects that contain all the essential information about the event, including the text of the mention, the trigger<sup>+</sup> (if present), the arguments, and more. The number of arguments in each mention depends on the type of event extracted. The relations and events currently extracted are summarized in the table below:
+We extract entities and events from free text using the rule-based event extraction framework Odin (for details, see the associated [github Wiki](https://github.com/clulab/processors/wiki/ODIN-(Open-Domain-INformer)) and the [user manual](https://arxiv.org/abs/1509.07513). Extracted events are represented as Mentions objects that contain all the essential information about the event, including the text of the mention, the trigger<sup>+</sup> (if present), the arguments, and more. The number of arguments in each mention depends on the type of event extracted. The explanations on the entities and events currently extracted can be found on this [page](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#extraction-types-as-of-december-2021).
 
 <table>
 
