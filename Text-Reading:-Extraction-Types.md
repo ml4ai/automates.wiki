@@ -228,7 +228,7 @@ UnitRelations Mentions are for connecting variables with their units. See below 
   <tr>
     <td>UnitRelation</td>
     <td>variable<br>unit</td>
-    <td><img src="images/tr/UnitRelationExample.png" alt="UnitRelation Image" width="500"/></td>
+    <td><img src="images/tr/UnitRelationExample.png" alt="UnitRelation Image" width="400"/></td>
   </tr>
   </tr>
 
@@ -264,7 +264,7 @@ Other mention types, such as ParameterSetting mentions or Description mentions, 
 <br />
 
 * ParamAndUnit mention structure
-<tr><img src="images/tr/ParamAndUnitExtraction.png" alt="ParamAndUnit Extraction" width="650"/></tr>
+<tr><img src="images/tr/ParamAndUnitExtraction.png" alt="ParamAndUnit Extraction" width="500"/></tr>
 
 <br />
 <br />
