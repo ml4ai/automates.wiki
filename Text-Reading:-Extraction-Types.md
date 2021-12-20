@@ -217,10 +217,58 @@ Parameter value can be an interval rather than a single number. There are separa
 
 UnitRelations Mentions are for connecting variables with their units. See below for the example.
 
-#### Connecting parameter setting mentions with units
+<table>
 
+  <tr>
+    <th>Relation Label</th>
+    <th>Arguments</th>
+    <th>Example</th>
 
+  </tr>
+  <tr>
+    <td>UnitRelation</td>
+    <td>variable<br>unit</td>
+    <td><img src="images/tr/UnitRelationExample.png" alt="UnitRelation Image" width="650"/></td>
+  </tr>
+  </tr>
 
+</table>
+<br />
+
+* UnitRelation mention structure
+<tr><img src="images/tr/UnitRelationExtraction.png" alt="UnitRelation Extraction" width="650"/></tr>
+
+<br />
+<br />
+
+#### Connecting other mention types (i.e., Parameter setting, Description) with units
+
+Other mention types, such as ParameterSetting mentions or Description mentions, can be connected with Units given in the same sentence. If there is a mention type where a unit can be connected to, a post-processing action is applied to connect those two mentions through creating a new mention type ("ParamAndUnit" type). See below for the example.
+
+<table>
+
+  <tr>
+    <th>Relation Label</th>
+    <th>Arguments</th>
+    <th>Example</th>
+
+  </tr>
+  <tr>
+    <td>ParamAndUnit</td>
+    <td>variable<br>unit<br>description<sup>+</sup></td>
+    <td><img src="images/tr/ParamAndUnitExample.png" alt="ParamAndUnit Image" width="650"/></td>
+  </tr>
+  </tr>
+
+</table>
+<br />
+
+* ParamAndUnit mention structure
+<tr><img src="images/tr/ParamAndUnitExtraction.png" alt="ParamAndUnit Extraction" width="650"/></tr>
+
+<br />
+<br />
+<sup>+</sup> This third argument is not a fixed one. It can be either description or value, depending on the mention type that the unit is connected to. 
 
 ### Function Mentions
 
