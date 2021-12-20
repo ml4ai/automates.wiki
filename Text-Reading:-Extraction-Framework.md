@@ -94,7 +94,7 @@ Rules are not applied simultaneously, but are applied in a fixed order. This ord
 ```
  - name: duration
    label: Unit
-   **priority: ${priority}** # Here, the priority can be set directly as a number or as a template string (${priority}) and get the value from master file (example shown below) 
+   priority: ${priority} # Here, the priority can be set directly as a number or as a template string (${priority}) and get the value from master file (example shown below) 
    type: token
    example: "It's been 7-10 days."
    pattern: |
@@ -106,5 +106,5 @@ Rules are not applied simultaneously, but are applied in a fixed order. This ord
 ```
   - import: "org/clulab/aske_automates/grammars/units.yml"
     vars:
-      **priority: 7** # this means that the rules in the units.yml file are applied in the 7th order. 
+      priority: 7 # this means that the rules in the units.yml file are applied in the 7th order. 
 ```
