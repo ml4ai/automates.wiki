@@ -128,3 +128,5 @@ These actions can be applied in multiple places; They can be applied directly in
 
 To see the full actions currently used, follow the link [here](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/OdinActions.scala). To learn more about the Odin Actions, refer to the section 6 ("Advanced: Customizing Rule Output with Actions") in the [user manual](https://arxiv.org/abs/1509.07513).
 
+## Expansion handler
+...
