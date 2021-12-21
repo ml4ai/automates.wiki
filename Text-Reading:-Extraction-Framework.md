@@ -5,10 +5,10 @@ We extract entities and events from free text using the rule-based event extract
 Extraction framework includes the following components:
 
 - Engines
-- Odin grammar rules
-- Odin Actions
-- Expansion handler
-- Attachments
+- [Odin grammar rules](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#odin-grammar-rules)
+- [Odin Actions](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#odin-actions)
+- [Expansion handler](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#expansion-handler)
+- [Attachments](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#attachments)
 - Serialization
 - Filters
 
