@@ -129,6 +129,7 @@ These actions can be applied in multiple places; They can be applied directly in
 To see the full actions currently used, follow the link [here](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/OdinActions.scala). To learn more about the Odin Actions, refer to the section 6 ("Advanced: Customizing Rule Output with Actions") in the [user manual](https://arxiv.org/abs/1509.07513).
 
 ## Expansion handler
+
 Expansion handler is used to complement the incomplete mention arguments. It allows mention arguments to be expanded if it is linked with other tokens through a "valid" dependency relation. This "validity" of dependency relation can be specified in the object `ExpansionHandler` using the regular expression. The example below shows how the expansion works.
 
 - Before the expansion
@@ -148,4 +149,17 @@ In the example above, the `output` argument "severity" is expanded to "severity 
 The valid set of dependency relations differ among the mention types. This difference is marked as `expansionType`. Currently, there are three `expansionTypes`: `standard`, `function`, and `modelDescr`. Function mentions and ParameterSetting mentions fall under the `function` type, and ModelDescription mentions fall under the `modelDescr` type. All the other mentions are the `standard` type. To see the full features of Expansion handler, follow the link [here](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/actions/ExpansionHandler.scala).
 
 ## Attachments
-...
+
+There is information that is useful, but cannot be stored in mention structure. This information can be turned into a `ujson.Value` and stored as attachments to the mentions. For instance, context information can be provided as attachments to some types of mentions. Also, the inclusiveness/exclusiveness of the threshold in `IntervalParameterSetting` mention is provided as an attachment. See below for the examples demonstrating such cases.
+
+- Context attachment example
+
+<tr><img src="images/tr/ContextualizedEvent.png" alt="Context attachment" width="700"/></tr>
+<br />
+<br />
+
+- IntervalParameterSetting attachment example
+
+<tr><img src="images/tr/IntervalParameterSettingStructure.png" alt="IntervalParameterSetting attachment" width="700"/></tr>
+<br />
+<br />
