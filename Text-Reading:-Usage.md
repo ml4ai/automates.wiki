@@ -208,10 +208,55 @@ With the alignment pipeline, we align the following elements:
 
 Input files (TODO incl examples?):
 
-- grfn
-- comments file: Source comments come as plain text, so our text reading system can be applied to them directly after minor pre-processing (e.g., trimming each comment line). The system is readily available for the DSSAT-style comment blocks (#todo Paul or Clay, is that right?), but will need to be modified to read other types of comments. 
-- scientific publications in the json format (see the section on PDF to text conversion above TODO: link)
-- latex equations
+1) a grfn file (@Clayton todo: how is this produced)
+2) comments file: Source comments come as plain text, so our text reading system can be applied to them directly after minor pre-processing (e.g., trimming each comment line). The system is readily available for the DSSAT-style comment blocks (#todo Paul or Clay, is that right?), but will need to be modified to read other types of comments. The comments need to be passed as a `.json` file, e.g.,:
+```{
+  "sir-simple$file_head": [
+    "********************************************************************************\n",
+    "!     Input Variables:\n",
+    "!     S        Amount of susceptible members at the current timestep\n",
+    "!     I        Amount of infected members at the current timestep\n",
+    "!     R        Amount of recovered members at the current timestep\n",
+    "!     beta     Rate of transmission via contact\n",
+    "!     gamma    Rate of recovery from infection\n",
+    "!     dt       Next inter-event time\n",
+    "!\n",
+    "!     State Variables:\n",
+    "!     infected    Increase in infected at the current timestep\n",
+    "!     recovered   Increase in recovered at the current timestep\n",
+    "********************************************************************************\n"
+  ],
+  "sir-simple$file_foot": [],
+  "@container::SIR-simple::@global::sir": {
+    "head": [
+      "********************************************************************************\n",
+      "!     Input Variables:\n",
+      "!     S        Amount of susceptible members at the current timestep\n",
+      "!     I        Amount of infected members at the current timestep\n",
+      "!     R        Amount of recovered members at the current timestep\n",
+      "!     beta     Rate of transmission via contact\n",
+      "!     gamma    Rate of recovery from infection\n",
+      "!     dt       Next inter-event time\n",
+      "!\n",
+      "!     State Variables:\n",
+      "!     infected    Increase in infected at the current timestep\n",
+      "!     recovered   Increase in recovered at the current timestep\n",
+      "********************************************************************************\n"
+    ],
+    "neck": [],
+    "foot": [],
+    "internal": {}
+  }
+}
+```
+3) scientific publications in the json format (either Cosmos or Science Parse jsons; see the section on PDF to text conversion above TODO: link)
+- latex equations `.txt` file, e.g.,:
+
+```
+\frac { d S } { d t } = - \frac { \beta I S } { N }
+\frac { d I } { d t } = \frac { \beta I S } { N } - \gamma I
+\frac { d R } { d t } = \gamma I
+```
 - wikidata grounding file 
 
 ### Align information from all the sources <a name="pipeline_align"></a>
