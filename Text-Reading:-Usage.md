@@ -2,8 +2,8 @@
 
 1. Preparing input
    1. [Cosmos](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#cosmos)
-   2. [Science Parse](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#science-parse)
-   3. [Markdown](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#science-parse)/[Plain text](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#plain-text)
+   2. [Science Parse](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#science-parse)
+   3. [Markdown](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#science-parse)/[Plain text](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#plain-text)
 
 # Input Types
 
