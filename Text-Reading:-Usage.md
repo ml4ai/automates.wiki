@@ -205,10 +205,11 @@ With the alignment pipeline, we align the following elements:
 | `equation_span` | document PDF | the LaTeX representation of the variable extracted from a document PDF formala | equation reading |
 | `comment_span` | source code | the description associated with the source comment variable | text reading, rule-based extraction |
 | `identifier` | source code | source code variable | program analysis |
-| `svo_grounding` | Scientific Variable Ontology | the Scientific Variable Ontology concept associated with the variable | SPARQL endpoint |
+| ~~`svo_grounding`*~~ | ~~Scientific Variable Ontology~~ | ~~the Scientific Variable Ontology concept associated with the variable~~ | ~~SPARQL endpoint~~ |
 
+* Note: SVO grounder is not currently used as the maintaining organization has disabled the API endpoint that we were querying
 
-Input files (TODO incl examples?):
+Input files:
 
 1) a grfn file (@Clayton todo: how is this produced)
 2) comments file: Source comments come as plain text, so our text reading system can be applied to them directly after minor pre-processing (e.g., trimming each comment line). The system is readily available for the DSSAT-style comment blocks (#todo Paul or Clay, is that right?), but will need to be modified to read other types of comments. The comments need to be passed as a `.json` file, e.g.,:
@@ -285,9 +286,9 @@ which ranges between [-2.0, 2.0] (from least similar to most similar). The intui
 
   We produce these two elements jointly as arguments from a definition mention, which means no additional alignment step is required.  
 
-- Document in-text variable (`text_var`) -> SVO concept (`svo_grounding`) (Link type 5)
+~~- Document in-text variable (`text_var`) -> SVO concept (`svo_grounding`) (Link type 5)~~ 
 
-  We query the SVO ontology for each text mention, so no additional alignment step is required.  
+  ~~We query the SVO ontology for each text mention, so no additional alignment step is required.~~
 
 With the exception of comment_span/text_span alignment, which includes both string edit distance and embedding-based similarity and is not currently normalized, elements are aligned using Levenshtein (string edit) distance and are normalized to range between 0 (no match) and 1 (perfect match).
 
@@ -304,6 +305,8 @@ The input file is a JSON and and has the following elements:
 * `equations`: latex representations of the document equations produced by the equation reading system as an array of strings (optional)
 * `source_code`: {`variables`: array of source code variable JSON objects produced by program analysis, `comments`: source comment JSON object produced by program analysis} (optional)
 * `SVOgroundings`: SVO groundings produced by `/groundMentionsToSVO` endpoint as an array of JSON objects (optional)
+
+**Note:** SVO grounding is not currently available
 
 Either all or some of the elements can be aligned. For any alignment to take place, either equations or source code have to be provided in the input json in addition to the required mentions.
 
