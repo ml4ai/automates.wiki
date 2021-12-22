@@ -1,3 +1,10 @@
+# Shortcuts:
+
+1. Preparing input
+   1. [Cosmos](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#cosmos)
+   2. [Science Parse](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#science-parse)
+   3. [Markdown](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#science-parse)/[Plain text](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#plain-text)
+
 # Input Types
 
 Currently, we support reading from the following input types: json (Science Parse and COSMOS), markdown, and plain text. There is a file loader for each type as the input files are read slightly differently depending on input type. Loaders are located [here](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/data/DataLoader.scala). For some of the applications and scripts to run properly (e.g., [ExtractAndExport](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/apps/ExtractAndExport.scala), the input type (`json`, `md`, or `txt`) will need to be defined in `application.conf` [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/text_reading/src/main/resources/application.conf#L100). 
