@@ -23,7 +23,7 @@ Events:
 - [Function](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#function-mentions)
 - [Model Description](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#model-descriptions)
 - [Context](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#context-mentions)
-- DateEvent (# not included below, needs to add? @Masha)
+- [DateEvent](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#datevent-mentions)
 - CommandSequence (# not included below, needs to add? @Masha & @Sarah)
 - CommandLineParamValuePair (# not included below, needs to add? @Masha & @Sarah)
 - MD_Context (# not included below, needs to add? @Masha & @Sarah)
@@ -395,7 +395,7 @@ ex2) **If E and T data are unavailable** (context), **values of SKc from 0.5 to 
 * Structure of contextualized event mention
 <tr><img src="images/tr/ContextualizedEvent.png" alt="Contextualized Event" width="800"/></tr>
 
-### DateEvent
+### DateEvent mentions
 
 We extract a limited number of Date/Event mentions, where we indicate what events occurred on a given date. The argument indicating the event that occurred is labeled "subj" (as in grammatical subject) and the predicate argument is indicated with the label "verb". 
 
