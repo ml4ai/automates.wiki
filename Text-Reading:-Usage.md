@@ -117,7 +117,7 @@ you posted on the progress.
 After starting the webapp, use a web browser to navigate to `localhost:9000`.  There you should
 see something like this:
 
-<img src="https://github.com/ml4ai/automates/blob/master/documentation/wiki_images/aske_tr_webapp.png" alt="webapp image" />
+<img src="images/tr/webapp_image.png" alt="webapp image" />
 
 You can now submit texts for the AutoMATES reader to process.  Please note that the very first submission will
 require extra time as lazily loaded parts of the system are initialized, but subsequent texts
