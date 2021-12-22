@@ -273,7 +273,7 @@ Input files <a name="align_inputs"></a>:
 \frac { d I } { d t } = \frac { \beta I S } { N } - \gamma I
 \frac { d R } { d t } = \gamma I
 ```
-- wikidata grounding file 
+- wikidata grounding file (optional)
 
 ### Align information from all the sources <a name="pipeline_align"></a>
 
@@ -303,27 +303,11 @@ which ranges between [-2.0, 2.0] (from least similar to most similar). The intui
 
   ~~We query the SVO ontology for each text mention, so no additional alignment step is required.~~
 
-With the exception of comment_span/text_span alignment, which includes both string edit distance and embedding-based similarity and is not currently normalized, elements are aligned using Levenshtein (string edit) distance and are normalized to range between 0 (no match) and 1 (perfect match).
+With the exception of comment_span/text_span alignment, which includes both string edit distance and embedding-based similarity and is not currently normalized, elements are aligned using Levenshtein (string edit) distance and are normalized to range between 0 (no match) and 1 (perfect match). Either all or some of the elements can be aligned. 
 
 #### Usage: <a name="align_usage"></a>
 
-The alignment pipeline can be run via the `/align` endpoint. It accepts a `POST` request and takes as input a JSON object which points to the input file:
-
-* `pathToJson`: path to the input file
-
-The input file is a JSON and and has the following elements:
-* `toggles`: {`groundToSVO`: Boolean, `appendToGrFN`: Boolean}
-* `arguments`: {`maxSVOgroundingsPerVar`: Int}
-* `mentions`: the mentions extracted in Step 2 as a json object (required)
-* `equations`: latex representations of the document equations produced by the equation reading system as an array of strings (optional)
-* `source_code`: {`variables`: array of source code variable JSON objects produced by program analysis, `comments`: source comment JSON object produced by program analysis} (optional)
-* `SVOgroundings`: SVO groundings produced by `/groundMentionsToSVO` endpoint as an array of JSON objects (optional)
-
-**Note:** SVO grounding is not currently available
-
-Either all or some of the elements can be aligned. For any alignment to take place, either equations or source code have to be provided in the input json in addition to the required mentions.
-
-There is a [script](https://github.com/ml4ai/automates/blob/master/scripts/model_assembly/alignment_experiment.py) that will create a properly-formatted post request files, run it, and will produce output given. Run the script as a regular python file with the inputs listed above as arguments (in the order they are listed in the [Inputs section](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#align_inputs). The defaults for the toggles are set and can be modified [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/model_assembly/interfaces.py#L102). 
+The alignment pipeline can be run via the `/align` endpoint. There is a [script](https://github.com/ml4ai/automates/blob/master/scripts/model_assembly/alignment_experiment.py) that will create a properly-formatted post request files for the enpoint, run it, and will produce an output file. Run the script as a regular python file with the inputs listed above as arguments (in the order they are listed in the [input files above](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#align_inputs). The wikidata file needs to be passed preceded with `--wikidata_file` flag. The defaults for the toggles are set and can be modified [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/model_assembly/interfaces.py#L102). 
 
 
 
