@@ -4,6 +4,9 @@
    1. [Cosmos](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#cosmos)
    2. [Science Parse](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#science-parse)
    3. [Markdown](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#markdown)/[Plain text](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#plain-text)
+2. [Mention Extraction](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#scala-apps)
+3. [Alignment of papers and source code](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#alignment-pipeline)
+4. [Aligning model papers and source code documentation (markdowns)](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#scala-apps)
 
 # Input Types
 
@@ -63,7 +66,7 @@ sbt 'runMain org.clulab.aske.automates.apps.ParsePdfsToJson <directory_containin
 
 ## Markdown 
 
-Markdown do not require any additional preprocessing and can be run as is. \
+Markdown do not require any additional preprocessing and can be run as is. 
 
 ## Plain text
 
