@@ -399,7 +399,24 @@ ex2) **If E and T data are unavailable** (context), **values of SKc from 0.5 to 
 
 We extract a limited number of Date/Event mentions, where we indicate what events occurred on a given date. The argument indicating the event that occurred is labeled "subj" (as in grammatical subject) and the predicate argument is indicated with the label "verb". 
 
-<tr><img src="images/tr/DateEvent.png" alt="date event example" width="600"/></tr>
+<table>
+
+  <tr>
+    <th>Relation Label</th>
+    <th>Arguments</th>
+    <th>Example</th>
+
+  </tr>
+  <tr>
+    <td>Context</td>
+    <td>context</td>
+    <td><img src="images/tr/DateEvent.png" alt="date event example" width="500"/></td>
+  </tr>
+  </tr>
+
+</table>
+<br />
+
 
 Text of the event can be assembled by combining the text of the two relevant arguments, e.g. like [here](https://github.com/ml4ai/automates/blob/3bb996be27e9ee9f99e931b885707dae2c2ac567/automates/text_reading/src/main/scala/org/clulab/aske/automates/apps/ExtractAndAssembleMentionEvents.scala#L204):
 
