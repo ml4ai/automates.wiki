@@ -1,12 +1,15 @@
 # Shortcuts:
 
+To make sure everything runs properly and you know what is available, you may want to read the full page, but here are some key parts:
+
 1. Preparing input
    1. [Cosmos](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#cosmos)
    2. [Science Parse](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#science-parse)
    3. [Markdown](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#markdown)/[Plain text](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#plain-text)
 2. [Mention Extraction](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#scala-apps)
-3. [Alignment of papers and source code](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#alignment-pipeline)
+3. [Alignment of papers and source code](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#pipeline)
 4. [Aligning model papers and source code documentation (markdowns)](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#scala-apps)
+5. [Visualizer webapp](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#webapp)
 
 # Input Types
 
