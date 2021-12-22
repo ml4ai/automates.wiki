@@ -222,10 +222,10 @@ With the alignment pipeline, we align the following elements:
 
 * Note: SVO grounder is not currently used as the maintaining organization has disabled the API endpoint that we were querying
 
-Input files:
+Input files <a name="align_inputs"></a>:
 
 1) a grfn file (@Clayton todo: how is this produced)
-2) comments file: Source comments come as plain text, so our text reading system can be applied to them directly after minor pre-processing (e.g., trimming each comment line). The system is readily available for the DSSAT-style comment blocks (#todo Paul or Clay, is that right?), but will need to be modified to read other types of comments. The comments need to be passed as a `.json` file, e.g.,:
+2) comments file: Source comments come as plain text, so our text reading system can be applied to them directly after minor pre-processing (e.g., trimming each comment line). The system is readily available for the DSSAT-style comment blocks, but will need to be modified to read other types of comments. The comments need to be passed as a `.json` file, e.g.,:
 ```{
   "sir-simple$file_head": [
     "********************************************************************************\n",
@@ -265,7 +265,7 @@ Input files:
   }
 }
 ```
-3) scientific publications in the json format (either Cosmos or Science Parse jsons; see the section on PDF to text conversion above TODO: link)
+3) scientific publications in the json format (either Cosmos or Science Parse jsons; see the section on PDF to text conversion [above](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#input-types))
 - latex equations `.txt` file, e.g.,:
 
 ```
@@ -323,7 +323,7 @@ The input file is a JSON and and has the following elements:
 
 Either all or some of the elements can be aligned. For any alignment to take place, either equations or source code have to be provided in the input json in addition to the required mentions.
 
-There is a [script](https://github.com/ml4ai/automates/blob/master/scripts/model_assembly/alignment_experiment.py) that will create a properly-formatted post request files, run it, and will produce output given. Run the script as a regular python file with the inputs listed above as arguments (in the order they are listed in the Inputs section (todo: link). The defaults for the toggles are set and can be modified [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/model_assembly/interfaces.py#L102). 
+There is a [script](https://github.com/ml4ai/automates/blob/master/scripts/model_assembly/alignment_experiment.py) that will create a properly-formatted post request files, run it, and will produce output given. Run the script as a regular python file with the inputs listed above as arguments (in the order they are listed in the [Inputs section](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#align_inputs). The defaults for the toggles are set and can be modified [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/model_assembly/interfaces.py#L102). 
 
 
 
