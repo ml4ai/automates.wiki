@@ -119,7 +119,9 @@ see something like this:
 
 <img src="images/tr/webapp_image.png" alt="webapp image" />
 
-You can now submit texts for the AutoMATES reader to process.  Please note that the very first submission will
+You can now submit texts for the AutoMATES reader to process. Make sure to check the __Show everything__ box for proper display of extractions. **Note:** the webapp is not configured to display relation mentions with more than two arguments.
+
+Please note that the very first submission will
 require extra time as lazily loaded parts of the system are initialized, but subsequent texts
 will be processed much more quickly.
 
