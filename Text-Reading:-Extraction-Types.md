@@ -408,15 +408,14 @@ We extract a limited number of Date/Event mentions, where we indicate what event
 
   </tr>
   <tr>
-    <td>Command</td>
-    <td>ParamValuePair<br>commLineParamter<br>commandArgs<br>filename<repository></td>
-    <td>see above</td>
+    <td>Context</td>
+    <td>context</td>
+    <td><img src="images/tr/DateEvent.png" alt="date event example" width="500"/></td>
   </tr>
   </tr>
 
 </table>
 <br />
-
 
 Text of the event can be assembled by combining the text of the two relevant arguments, e.g. like [here](https://github.com/ml4ai/automates/blob/3bb996be27e9ee9f99e931b885707dae2c2ac567/automates/text_reading/src/main/scala/org/clulab/aske/automates/apps/ExtractAndAssembleMentionEvents.scala#L204):
 
@@ -427,6 +426,7 @@ Text of the event can be assembled by combining the text of the two relevant arg
 CommandSequences are extracted as events with two components: commands and command arguments. The command arguments are also made up of two linked components - parameters and values. CommandSequence events are enriched with these extractions based on overlapping mention spans in post-processing. See an example of this below: the trigger word denoting a command, in this example: "python", is used to identify the line as a command sequence and is linked to the following arguments to the command, such as the parameter-value pairs, the filename to be run, etc. The rules are identifying "crop" as a parameter and "Wheat" as the argument to that parameter, for example. 
 
 (# image for CommandSequence example goes here)
+
 <table>
 
   <tr>
@@ -436,9 +436,9 @@ CommandSequences are extracted as events with two components: commands and comma
 
   </tr>
   <tr>
-    <td>Context</td>
-    <td>context</td>
-    <td><img src="images/tr/DateEvent.png" alt="date event example" width="500"/></td>
+    <td>Command</td>
+    <td>ParamValuePair<br>commLineParamter<br>commandArgs<br>filename<repository></td>
+    <td>see above</td>
   </tr>
   </tr>
 
