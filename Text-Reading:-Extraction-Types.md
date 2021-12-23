@@ -426,5 +426,5 @@ Text of the event can be assembled by combining the text of the two relevant arg
 
 CommandSequences are extracted as events with two components: commands and command arguments. The command arguments are also made up of two linked components - parameters and values. CommandSequence events are enriched with these extractions based on overlapping mention spans in post-processing. See an example of this below: the trigger word denoting a command, in this example: "python", is used to identify the line as a command sequence and is linked to the following arguments to the command, such as the parameter-value pairs, the filename to be run, etc. The rules are identifying "crop" as a parameter and "Wheat" as the argument to that parameter, for example. 
 
-# < image for CommandSequence example goes here>
+(# image for CommandSequence example goes here)
 
