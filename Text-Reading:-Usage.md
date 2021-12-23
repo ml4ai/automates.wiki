@@ -195,6 +195,11 @@ Further, if you have a set of predefined entities (e.g., a gazetteer), you can p
 
 Variables found in this way will have the label `VariableGazetteer`.
 
+## Grounding to wikidata
+
+We can ground descriptions extracted from text to [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) by querying their [SPARQL Query Service](https://query.wikidata.org). To ground previously extracted mentions (extracted either through `ExtractAndExport` app or one of the web service endpoints---`/json_doc_to_mentions` or `/cosmos_json_to_mentions`, both runnable with the `extract_align_ground.py` script), run the `call_groundMentionsToWikidata` method using the the `extract_align_ground.py` script. 
+
+If there are too many mentions to ground, the query service might not be able to handle the amount. In that case, run the endpoint several times to make sure everything is grounded. There is a rudimentary cache that will save intermediate results to a file and will allow all the queries to be eventually sent to wikidata. 
 
 ## Alignment Pipeline <a name="pipeline"></a>
 
