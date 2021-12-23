@@ -10,7 +10,6 @@ Extraction framework includes the following components:
 - [Expansion handler](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#expansion-handler)
 - [Attachments](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#attachments)
 - [Serialization](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#serialization)
-- Filters
 
 In the following sections, each of these components would be explained in detail.
 
