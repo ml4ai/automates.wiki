@@ -195,7 +195,7 @@ Further, if you have a set of predefined entities (e.g., a gazetteer), you can p
 
 Variables found in this way will have the label `VariableGazetteer`.
 
-## Grounding to wikidata
+## Grounding to wikidata <a name="wikidata_endpoint"></a>
 
 We can ground descriptions extracted from text to [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) by querying their [SPARQL Query Service](https://query.wikidata.org). To ground previously extracted mentions (extracted either through `ExtractAndExport` app or one of the web service endpoints---`/json_doc_to_mentions` or `/cosmos_json_to_mentions`, both runnable with the `extract_align_ground.py` script), run the `call_groundMentionsToWikidata` method using the the `extract_align_ground.py` script. 
 
@@ -278,7 +278,43 @@ Input files <a name="align_inputs"></a>:
 \frac { d I } { d t } = \frac { \beta I S } { N } - \gamma I
 \frac { d R } { d t } = \gamma I
 ```
-- wikidata grounding file (optional)
+- wikidata grounding file (optional): the file produced with the [wikidata grounding web service endpoint](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#wikidata-endpoint), e.g.,:
+
+```
+"wikiGroundings": [{
+    "variable": "R0",
+    "groundings": [{
+      "searchTerm": "number",
+      "conceptID": "http://www.wikidata.org/entity/Q11563",
+      "conceptLabel": "number",
+      "conceptDescription": ["mathematical object used to count, label, and measure"],
+      "alternativeLabel": ["number concept"],
+      "subClassOf": ["http://www.wikidata.org/entity/Q246672,http://www.wikidata.org/entity/Q309314"],
+      "score": [3.266666666666667],
+      "source": "wikidata"
+    }, {
+      "searchTerm": "basic reproduction number",
+      "conceptID": "http://www.wikidata.org/entity/Q901464",
+      "conceptLabel": "basic reproduction number",
+      "conceptDescription": ["metric in epidemiology showing average measure of a pathogen\u2019s infectiousness"],
+      "alternativeLabel": ["R0, basic reproductive number, basic reproductive rate, basic reproductive ratio, R nought, R zero, R\u2080, Rnaught"],
+      "subClassOf": ["http://www.wikidata.org/entity/Q97204337"],
+      "score": [3.2596153846153846],
+      "source": "wikidata"
+    }, {
+      "searchTerm": "reproduction number",
+      "conceptID": "http://www.wikidata.org/entity/Q901464",
+      "conceptLabel": "basic reproduction number",
+      "conceptDescription": ["metric in epidemiology showing average measure of a pathogen\u2019s infectiousness"],
+      "alternativeLabel": ["R0, basic reproductive number, basic reproductive rate, basic reproductive ratio, R nought, R zero, R\u2080, Rnaught"],
+      "subClassOf": ["http://www.wikidata.org/entity/Q97204337"],
+      "score": [2.9907692307692306],
+      "source": "wikidata"
+    }]
+  },
+  {...}
+]
+```
 
 ### Align information from all the sources <a name="pipeline_align"></a>
 
@@ -310,7 +346,7 @@ which ranges between [-2.0, 2.0] (from least similar to most similar). The intui
 
 With the exception of comment_span/text_span alignment, which includes both string edit distance and embedding-based similarity and is not currently normalized, elements are aligned using Levenshtein (string edit) distance and are normalized to range between 0 (no match) and 1 (perfect match). Either all or some of the elements can be aligned. 
 
-#### Usage: <a name="align_usage"></a>
+#### Usage <a name="align_usage"></a>
 
 The alignment pipeline can be run via the `/align` endpoint. There is a [script](https://github.com/ml4ai/automates/blob/master/scripts/model_assembly/alignment_experiment.py) that will create a properly-formatted post request files for the enpoint, run it, and will produce an output file. Run the script as a regular python file with the inputs listed above as arguments (in the order they are listed in the [input files above](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#align_inputs). The wikidata file needs to be passed preceded with `--wikidata_file` flag. The defaults for the toggles are set and can be modified [here](https://github.com/ml4ai/automates/blob/26d129bd2d8ddfec3664747d563e2074e45972a3/automates/model_assembly/interfaces.py#L102). 
 
