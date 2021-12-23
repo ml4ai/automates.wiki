@@ -408,8 +408,8 @@ We extract a limited number of Date/Event mentions, where we indicate what event
 
   </tr>
   <tr>
-    <td>Context</td>
-    <td>context</td>
+    <td>DateEvent</td>
+    <td>subj, verb (the date is the trigger)</td>
     <td><img src="images/tr/DateEvent.png" alt="date event example" width="500"/></td>
   </tr>
   </tr>
