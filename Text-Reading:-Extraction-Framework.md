@@ -16,36 +16,6 @@ In the following sections, each of these components would be explained in detail
 
 <sup>+</sup> A trigger is a word or a phrase that is used in a rule-based system to signal the presence of an event of interest.
 
-## Mention Extraction: <a name="mentionExtraction"></a> (#note: does this belong here? @masha)
-
-To extract mentions from the json files we produced during Step 1, use the `/jsonDoc_to_mentions` endpoint. The endpoint takes as input a json object with the following structure:
-
-* `'json' : <path to the json file produced by Science Parse>`.
-
-To send requests via the endpoint, you need to have the webapp running (see more [here](#webapp)). You can extract mentions by using `CURL`:
-
-```bash
-> curl \
-  --header "Content-type: application/json" \
-  --request POST \
-  --data '<input JSON object>' \
-  http://localhost:9000/jsonDoc_to_mentions
-```
-Example of the data argument: `--data '{"json": "userDir/petpno_Penman.json"}'`
-
-**NOTE:** Steps 1 and 2 can be done jointly by using the `pdf_to_mentions` endpoint, which requires that Science Parse is running and takes as input a JSON with the following parameter:
- * `pdf`: the path to the PDF file to process
-
-```bash
-> curl \
-  --header "Content-type: application/json" \
-  --request POST \
-  --data '<input JSON file>' \
-  http://localhost:9000/pdf_to_mentions
-```
-
-**Note**: an alternative way to extract mentions from PDFs is described [here. ](https://github.com/ml4ai/automates/blob/master/docs/documentation/TR-standalone-reading-instructions.md)
-
 ## Odin grammar rules
 
 The rule-writing framework is flexible. It allows the user to extract events with multiple arguments, use dependency graphs or surface patterns, add constrains to extractions using regular expressions, incorporate previously extracted events, and more. As a gentle introduction, here we provide two examples of the rules we use in our reading system (see all the rules [here](https://github.com/ml4ai/automates/tree/master/src/text_reading/src/main/resources/org/clulab/aske_automates/grammars)). 
