@@ -8,7 +8,7 @@ To make sure everything runs properly and you know what is available, you may wa
    3. [Markdown](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#markdown)/[Plain text](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#plain-text)
 2. Mention Extraction
    1. [Scala App](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#scala-apps)
-   2. [Webservice endpoint]()
+   2. [Webservice endpoint](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#webservice)
    3. [PDF -> mentions using Docker](https://github.com/ml4ai/automates/blob/master/docs/documentation/TR-standalone-reading-instructions.md) (not recently tested)
 3. [Alignment of papers and source code](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#pipeline)
 4. [Aligning model papers and source code documentation (markdowns)](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#scala-apps)
@@ -150,7 +150,7 @@ program with `exit`.
 We have a number of endpoints defined in [`HomeController`](https://github.com/ml4ai/automates/blob/master/automates/text_reading/webapp/app/controllers/HomeController.scala). Those can be used to convert PDFs to jsons, extract mentions given pdfs and different json formats, ground mentions to WikiData, and more. 
 When the webapp is run, it exposes a web service at port `9000` via these endpoints. Every endpoint accepts a `POST` request and takes a JSON. 
 
-For example, the `/process_text` endpoint takes a JSON with the following parameter:
+For example, the `/process_text` endpoint, which extracts mentions from a given text string, takes a JSON with the following parameter:
 
 * `text`: the text you wish to submit for parsing by Eidos.
 
