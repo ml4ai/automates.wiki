@@ -10,6 +10,7 @@ To make sure everything runs properly and you know what is available, you may wa
 3. [Alignment of papers and source code](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#pipeline)
 4. [Aligning model papers and source code documentation (markdowns)](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#scala-apps)
 5. [Visualizer webapp](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#webapp)
+6. [Grounding descriptions to wikidata](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#wikidata_endpoint)
 
 # Input Types
 
@@ -278,7 +279,7 @@ Input files <a name="align_inputs"></a>:
 \frac { d I } { d t } = \frac { \beta I S } { N } - \gamma I
 \frac { d R } { d t } = \gamma I
 ```
-- wikidata grounding file (optional): the file produced with the [wikidata grounding web service endpoint](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#wikidata-endpoint), e.g.,:
+- wikidata grounding file (optional): the file produced with the [wikidata grounding web service endpoint](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#wikidata_endpoint), e.g.,:
 
 ```
 "wikiGroundings": [{
