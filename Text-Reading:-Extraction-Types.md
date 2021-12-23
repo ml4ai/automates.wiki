@@ -24,7 +24,7 @@ Events:
 - [Model Description](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#model-descriptions)
 - [Context](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#context-mentions)
 - [DateEvent](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#dateevent-mentions)
-- CommandSequence (# not included below, needs to add? @Masha & @Sarah)
+- [CommandSequence](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#commandsequence-mentions)
 - CommandLineParamValuePair (# not included below, needs to add? @Masha & @Sarah)
 - MD_Context (# not included below, needs to add? @Masha & @Sarah)
 
