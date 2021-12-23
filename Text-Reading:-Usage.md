@@ -148,7 +148,7 @@ program with `exit`.
 # Web Service <a name="webservice"></a>
 
 We have a number of endpoints defined in [`HomeController`](https://github.com/ml4ai/automates/blob/master/automates/text_reading/webapp/app/controllers/HomeController.scala). Those can be used to convert PDFs to jsons, extract mentions given pdfs and different json formats, ground mentions to WikiData, and more. 
-When the webapp is run, it exposes a web service at port `9000` via these endpoints. Every endpoint accepts a `POST` request and takes a JSON. 
+When the [webapp](https://github.com/ml4ai/automates/wiki/Text-Reading:-Usage#webapp) is run, it exposes a web service at port `9000` via these endpoints. Every endpoint accepts a `POST` request and takes a JSON. 
 
 For example, the `/process_text` endpoint, which extracts mentions from a given text string, takes a JSON with the following parameter:
 
