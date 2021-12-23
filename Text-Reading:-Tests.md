@@ -29,4 +29,4 @@ For example, to run Description tests, run:
  sbt 'testOnly org.clulab.aske.automates.text.TestDescriptions'
 ```
 
-We additionally have [alignment tests](https://github.com/ml4ai/automates/tree/master/automates/text_reading/src/test/scala/org/clulab/aske/automates/alignment) and [serialization tests](https://github.com/ml4ai/automates/tree/master/automates/text_reading/src/test/scala/org/clulab/aske/automates/serialization)
+We additionally have [alignment tests](https://github.com/ml4ai/automates/tree/master/automates/text_reading/src/test/scala/org/clulab/aske/automates/alignment) and [serialization tests](https://github.com/ml4ai/automates/tree/master/automates/text_reading/src/test/scala/org/clulab/aske/automates/serialization).
