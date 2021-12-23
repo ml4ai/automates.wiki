@@ -9,7 +9,7 @@ Extraction framework includes the following components:
 - [Odin Actions](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#odin-actions)
 - [Expansion handler](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#expansion-handler)
 - [Attachments](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#attachments)
-- Serialization
+- [Serialization](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#serialization)
 - Filters
 
 In the following sections, each of these components would be explained in detail.
@@ -163,3 +163,7 @@ There is information that is useful, but cannot be stored in mention structure. 
 <tr><img src="images/tr/IntervalParameterSettingStructure.png" alt="IntervalParameterSetting attachment" width="700"/></tr>
 <br />
 <br />
+
+## Serialization
+
+We serialize (save to file) and deserialize (load) mentions using [Automates JSON Serializer](https://github.com/ml4ai/automates/blob/master/automates/text_reading/src/main/scala/org/clulab/aske/automates/serializer/AutomatesSerializer.scala), which is a [ujson](https://www.lihaoyi.com/post/uJsonfastflexibleandintuitiveJSONforScala.html) implementation of [Processors Json Serializer](https://github.com/clulab/processors/blob/master/main/src/main/scala/org/clulab/serialization/json/JSONSerializer.scala), modified to account for some changes in mention structure and handle attachments. 
