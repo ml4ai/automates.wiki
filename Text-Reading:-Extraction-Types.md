@@ -12,9 +12,9 @@ Entities:
 - [Measurements (Value, Unit)](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
 - [Filename](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
 - [Repository](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
-- String (#todo: not listed below. Need to add? @Masha & Sarah)
-- Command (#todo: not listed below. Need to add? @Masha & Sarah)
-- CommLineParameter (#todo: not listed below. Need to add? @Masha & Sarah)
+- String (#todo: not listed below. Need to add? @Sarah)
+- Command (#todo: not listed below. Need to add? @Sarah)
+- CommLineParameter (#todo: not listed below. Need to add? @Sarah)
 
 Events:
 - [Description](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#description-mentions)
@@ -25,8 +25,8 @@ Events:
 - [Context](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#context-mentions)
 - [DateEvent](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#dateevent-mentions)
 - [CommandSequence](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#commandsequence-mentions)
-- CommandLineParamValuePair (# not included below, needs to add? @Masha & @Sarah)
-- MD_Context (# not included below, needs to add? @Masha & @Sarah)
+- CommandLineParamValuePair (# not included below, needs to add? @Sarah)
+- MD_Context (# not included below, needs to add? @Sarah)
 
 In the following sections, we will explain each mention type with example sentences. To learn more about the overall workflow of Text Reading pipeline, see the associated [github Wiki](https://github.com/ml4ai/automates/wiki/Text-Reading-Overview#overview--1) and the [user manual](https://arxiv.org/abs/1509.07513). To see the rules used to extract these mention types, follow the link [here](https://github.com/ml4ai/automates/tree/master/automates/text_reading/src/main/resources/org/clulab/aske_automates/grammars).
 
