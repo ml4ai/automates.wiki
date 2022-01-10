@@ -79,7 +79,13 @@ To prepare the vectors for the use with our pipeline, please append a header wit
 
 **Note:** using different word embeddings may slightly change the outputs of the alignment pipeline. 
 
+## Setting python path 
 
+For some apps and scripts to run properly, you will need to set `PYTHONPATH` as a shell environment variable, using the following command:
+
+```
+export PYTHONPATH="<path_to_automates_root_directory>:${PYTHONPATH}"
+```
 
 
 
