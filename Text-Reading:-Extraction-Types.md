@@ -421,7 +421,7 @@ Text of the event can be assembled by combining the text of the two relevant arg
 
 ```m.arguments("subj").head.text + " " + m.arguments("verb").head.text```
 
-### CommandSequence Mentions
+### Command and CommandSequence Mentions
 
 CommandSequences are extracted as events with two components: `Command`s and `commandArgs` (arguments). The command arguments are also made up of two linked components - parameters and values. `CommandSequence` events are enriched with these extractions based on overlapping mention spans in post-processing. See an example of this below: the trigger word denoting a `Command`, in this example: "python", is used to identify everything after it on the line as a `CommandSequence`. It is linked to the following arguments to the command, such as the filename to be run, the parameter-value pairs, etc. The rules are identifying "crop" as a parameter and "Wheat" as the argument to that parameter.
 <table>
@@ -433,7 +433,7 @@ CommandSequences are extracted as events with two components: `Command`s and `co
 
   </tr>
   <tr>
-    <td>Command</td>
+    <td>Command<br>CommandSequence</td>
     <td>ParamValuePair<br>commLineParamter<br>commandArgs<br>filename<repository></td>
     <td><img src="https://user-images.githubusercontent.com/34466941/155807088-d986d5aa-bb16-47c8-aaff-40cd4a6398ef.png" alt="CommandSequenceExample" width="500"/></td>
   </tr>
