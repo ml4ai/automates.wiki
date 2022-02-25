@@ -426,6 +426,7 @@ Text of the event can be assembled by combining the text of the two relevant arg
 ```m.arguments("subj").head.text + " " + m.arguments("verb").head.text```
 
 <br/>
+
 ### CommandLineParamValuePair Mentions
 
 `CommandLineParamValuePair` events are extracted given the existence of a [CommLineParameter](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities) that is followed by an argument. The parameter and value make up the pair.
