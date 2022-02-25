@@ -479,7 +479,7 @@ Some `MDContext` mentions (short for 'Markdown Context') are extracted with the 
   </tr>
   <tr>
     <td>MDContext</td>
-    <td>parameter<br><value></td>
+    <td>parameter<br/>value</td>
     <td><img width="600" alt="MDContext example" src="https://user-images.githubusercontent.com/34466941/155817303-32049a9c-e688-4f90-9f22-91353c7b1dcc.png"></td>
   </tr>
 
