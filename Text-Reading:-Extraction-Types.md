@@ -24,9 +24,9 @@ Events:
 - [Model Description](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#model-descriptions)
 - [Context](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#context-mentions)
 - [DateEvent](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#dateevent-mentions)
-- [CommandSequence](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#commandsequence-mentions)
-- CommandLineParamValuePair (# not included below, needs to add? @Sarah)
-- MD_Context (# not included below, needs to add? @Sarah)
+- [CommandLineParamValuePair](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#param-val-pair-mentions)
+- [Command and CommandSequence](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#commandsequence-mentions)
+- [MD_Context](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#md-context-mentions)
 
 In the following sections, we will explain each mention type with example sentences. To learn more about the overall workflow of Text Reading pipeline, see the associated [github Wiki](https://github.com/ml4ai/automates/wiki/Text-Reading-Overview#overview--1) and the [user manual](https://arxiv.org/abs/1509.07513). To see the rules used to extract these mention types, follow the link [here](https://github.com/ml4ai/automates/tree/master/automates/text_reading/src/main/resources/org/clulab/aske_automates/grammars).
 
