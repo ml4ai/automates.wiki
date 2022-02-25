@@ -24,9 +24,9 @@ Events:
 - [Model Description](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#model-descriptions)
 - [Context](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#context-mentions)
 - [DateEvent](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#dateevent-mentions)
-- [CommandLineParamValuePair](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#param-val-pair-mentions)
-- [Command and CommandSequence](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#commandsequence-mentions)
-- [MD_Context](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#md-context-mentions)
+- [CommandLineParamValuePair](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#commandlineparamvaluepair-mentions)
+- [CommandSequence](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#commandsequence-mentions)
+- [MD_Context](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#mdcontext-mentions)
 
 In the following sections, we will explain each mention type with example sentences. To learn more about the overall workflow of Text Reading pipeline, see the associated [github Wiki](https://github.com/ml4ai/automates/wiki/Text-Reading-Overview#overview--1) and the [user manual](https://arxiv.org/abs/1509.07513). To see the rules used to extract these mention types, follow the link [here](https://github.com/ml4ai/automates/tree/master/automates/text_reading/src/main/resources/org/clulab/aske_automates/grammars).
 
@@ -421,7 +421,9 @@ Text of the event can be assembled by combining the text of the two relevant arg
 
 ```m.arguments("subj").head.text + " " + m.arguments("verb").head.text```
 
-### Command and CommandSequence Mentions
+### CommandLineParamValuePair Mentions
+
+### CommandSequence Mentions
 
 CommandSequences are extracted as events with two components: `Command`s and `commandArgs` (arguments). The command arguments are also made up of two linked components - parameters and values. `CommandSequence` events are enriched with these extractions based on overlapping mention spans in post-processing. See an example of this below: the trigger word denoting a `Command`, in this example: "python", is used to identify everything after it on the line as a `CommandSequence`. It is linked to the following arguments to the command, such as the filename to be run, the parameter-value pairs, etc. The rules are identifying "crop" as a parameter and "Wheat" as the argument to that parameter.
 <table>
@@ -441,3 +443,5 @@ CommandSequences are extracted as events with two components: `Command`s and `co
 
 </table>
 <br />
+
+### MDContext Mentions
