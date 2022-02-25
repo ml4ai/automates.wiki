@@ -12,8 +12,7 @@ Entities:
 - [Measurements (Value, Unit)](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
 - [Filename](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
 - [Repository](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
-- String (#todo: not listed below. Need to add? @Sarah)
-- Command (#todo: not listed below. Need to add? @Sarah)
+- [Command](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
 - [CommLineParameter](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
 
 Events:
@@ -85,6 +84,11 @@ We extract various types of entities that are used as building blocks in event m
     <td>Repository</td>
     <td>https://gitlab.pik-potsdam.de/twist/twist-global-model.git</td>
     <td><img src="images/tr/Repository.png" alt="Repository Image" width="400"/></td>
+  </tr>
+  <tr>
+    <td>Command</td>
+    <td>python, run_twist.py, git, docker, etc.</td>
+    <td><img src="https://user-images.githubusercontent.com/34466941/155817731-789cfad6-746d-4069-8571-4987e1bf5cb6.png" alt="Command Image" width="200"/></td>
   </tr>
   <tr>
     <td>CommLineParameter</td>
@@ -468,7 +472,7 @@ CommandSequences are extracted as events with two components: `Command`s and `co
 
 ### MDContext Mentions
 
-Some `MDContext` mentions (short for 'Markdown Context') are extracted with the intention of matching relevant parameters with optional values to provide context to commands in code blocks. Due to the nature of this rule, matches may be inconsistent. For use example, if a line in a markdown file contained: `- Wheat: 'RUS', 'UKR', 'KAZ', 'RUS,UKR' or 'RUS,UKR,KAZ'` the MDContext mention would match `Wheat` as the parameter and the string (in this example) values following the `:` as values corresponding to that parameter. 
+Some `MDContext` mentions (short for 'Markdown Context') are extracted with the intention of matching relevant parameters with optional values to provide context to commands in code blocks. Due to the nature of these rules, matches may be inconsistent. For use example, if a line in a markdown file contained: `- Wheat: 'RUS', 'UKR', 'KAZ', 'RUS,UKR' or 'RUS,UKR,KAZ'` the MDContext mention would match `Wheat` as the parameter and the string (in this example) values following the `:` as values corresponding to that parameter. 
 <table>
 
   <tr>
