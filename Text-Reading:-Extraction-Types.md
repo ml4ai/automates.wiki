@@ -436,7 +436,7 @@ CommandSequences are extracted as events with two components: commands and comma
   <tr>
     <td>Command</td>
     <td>ParamValuePair<br>commLineParamter<br>commandArgs<br>filename<repository></td>
-    <td><img src="images/tr/CommandSequenceExample.png" alt="command sequence example" width="500"/></td>
+    <td><img src="https://user-images.githubusercontent.com/34466941/155807088-d986d5aa-bb16-47c8-aaff-40cd4a6398ef.png" alt="CommandSequenceExample" width="500"/></td>
   </tr>
   </tr>
 
