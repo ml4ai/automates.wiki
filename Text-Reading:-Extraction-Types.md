@@ -89,7 +89,7 @@ We extract various types of entities that are used as building blocks in event m
   <tr>
     <td>CommLineParameter</td>
     <td>--crop</td>
-    <td><img src="images/tr/Repository.png" alt="Repository Image" width="400"/></td>
+    <td><img src="https://user-images.githubusercontent.com/34466941/155816371-fae07b16-efb2-4006-8952-a69db84fd787.png" alt="Parameter Image" width="200"/></td>
   </tr>
 
 </table>
@@ -467,4 +467,21 @@ CommandSequences are extracted as events with two components: `Command`s and `co
 <br />
 
 ### MDContext Mentions
+
+Some `MDContext` mentions (short for 'Markdown Context') are extracted with the intention of matching relevant parameters with optional values to provide context to commands in code blocks. Due to the nature of this rule, matches may be inconsistent. For use example, if a line in a markdown file contained: `- Wheat: 'RUS', 'UKR', 'KAZ', 'RUS,UKR' or 'RUS,UKR,KAZ'` the MDContext mention would match `Wheat` as the parameter and the string (in this example) values following the `:` as values corresponding to that parameter. 
+<table>
+
+  <tr>
+    <th>Relation Label</th>
+    <th>Arguments</th>
+    <th>Example</th>
+
+  </tr>
+  <tr>
+    <td>MDContext</td>
+    <td>parameter<br><value></td>
+    <td><img width="600" alt="MDContext example" src="https://user-images.githubusercontent.com/34466941/155817303-32049a9c-e688-4f90-9f22-91353c7b1dcc.png"></td>
+  </tr>
+
+</table>
 
