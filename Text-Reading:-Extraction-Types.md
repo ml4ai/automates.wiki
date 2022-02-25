@@ -14,7 +14,7 @@ Entities:
 - [Repository](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
 - String (#todo: not listed below. Need to add? @Sarah)
 - Command (#todo: not listed below. Need to add? @Sarah)
-- CommLineParameter (#todo: not listed below. Need to add? @Sarah)
+- [CommLineParameter](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
 
 Events:
 - [Description](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#description-mentions)
@@ -86,6 +86,10 @@ We extract various types of entities that are used as building blocks in event m
     <td>https://gitlab.pik-potsdam.de/twist/twist-global-model.git</td>
     <td><img src="images/tr/Repository.png" alt="Repository Image" width="400"/></td>
   </tr>
+  <tr>
+    <td>CommLineParameter</td>
+    <td>--crop</td>
+    <td><img src="images/tr/Repository.png" alt="Repository Image" width="400"/></td>
   </tr>
 
 </table>
@@ -421,7 +425,24 @@ Text of the event can be assembled by combining the text of the two relevant arg
 
 ```m.arguments("subj").head.text + " " + m.arguments("verb").head.text```
 
+<br/>
 ### CommandLineParamValuePair Mentions
+
+`CommandLineParamValuePair` events are extracted given the existence of a [CommLineParameter](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities) that is followed by an argument. The parameter and value make up the pair.
+<table>
+
+  <tr>
+    <th>Relation Label</th>
+    <th>Arguments</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>CommandLineParamValuePair</td>
+    <td>CommLineParameter</td>
+    <td><img src="https://user-images.githubusercontent.com/34466941/155811563-838690b0-6a43-4181-8009-b32d691e6973.png" alt="CommandLineParamValuePair example" width="250"/></td>
+  </tr>
+</table>
+<br />
 
 ### CommandSequence Mentions
 
@@ -435,8 +456,8 @@ CommandSequences are extracted as events with two components: `Command`s and `co
 
   </tr>
   <tr>
-    <td>Command<br>CommandSequence</td>
-    <td>ParamValuePair<br>commLineParamter<br>commandArgs<br>filename<repository></td>
+    <td>CommandSequence</td>
+    <td>Command</td>
     <td><img src="https://user-images.githubusercontent.com/34466941/155807088-d986d5aa-bb16-47c8-aaff-40cd4a6398ef.png" alt="CommandSequenceExample" width="500"/></td>
   </tr>
   </tr>
@@ -445,3 +466,4 @@ CommandSequences are extracted as events with two components: `Command`s and `co
 <br />
 
 ### MDContext Mentions
+
