@@ -30,6 +30,8 @@ The TextEngine contains rules used for extracting information from scientific pu
    - Dates
    - Units
    - Models
+   - Filenames
+   - Repositories
  - Events
    - [Descriptions](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#description-mentions)
    - [Parameter Settings](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#parameter-setting-mentions)
