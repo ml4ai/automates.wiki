@@ -24,7 +24,7 @@ There are three types of engines within the extraction framework.
  - [CommentEngine](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#commentengine)
 
 ### TextEngine
-The TextEngine is the largest of the engines, encompassing rules used for extracting information from scientific publications. It contains rules that match:
+The TextEngine contains rules used for extracting information from scientific publications. The rules match:
  - [Entities](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
    - Locations
    - Dates
@@ -40,8 +40,7 @@ The TextEngine is the largest of the engines, encompassing rules used for extrac
    - [Date Events](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#dateevent-mentions)
 
 ### MarkdownEngine
-The MarkdownEngine contains rules used to extract information from and about commands from model documents (i.e., READMEs). 
-It contains rules that match:
+The MarkdownEngine contains rules used to extract information from and about commands from model documents (i.e., READMEs). The rules match:
  - [Entities](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
    - Filenames
    - Repositories
@@ -53,7 +52,7 @@ It contains rules that match:
    - [Markdown Context](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#mdcontext-mentions)
 
 ### CommentEngine
-The CommentEngine contains rules used to extract information from source comments. It contains rules that match:
+The CommentEngine contains rules used to extract information from source comments. The rules match:
  - [Identifiers](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
    - [Descriptions](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#description-mentions)
    - [Units](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
