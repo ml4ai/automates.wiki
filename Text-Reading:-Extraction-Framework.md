@@ -4,7 +4,7 @@ We extract entities and events from free text using the rule-based event extract
 
 Extraction framework includes the following components:
 
-- Engines
+- [Engines](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#engines)
 - [Odin grammar rules](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#odin-grammar-rules)
 - [Odin Actions](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#odin-actions)
 - [Expansion handler](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#expansion-handler)
@@ -14,6 +14,50 @@ Extraction framework includes the following components:
 In the following sections, each of these components would be explained in detail.
 
 <sup>+</sup> A trigger is a word or a phrase that is used in a rule-based system to signal the presence of an event of interest.
+
+
+## Engines
+
+There are three types of engines within the extraction framework. 
+ - [TextEngine](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#textengine)
+ - [MarkdownEngine](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#markdownengine)
+ - [CommentEngine](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#commentengine)
+
+### TextEngine
+The TextEngine is the largest of the engines, encompassing rules used for extracting information from scientific publications. It contains rules that match:
+ - [Entities](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
+   - Locations
+   - Dates
+   - Units
+   - Models
+ - Events
+   - [Descriptions](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#description-mentions)
+   - [Parameter Settings](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#parameter-setting-mentions)
+   - [Unit Relations](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#unitrelations-mentions)
+   - [Functions](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#function-mentions)
+   - [Model Descriptions](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#model-descriptions)
+   - [Context](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#context-mentions)
+   - [Date Events](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#dateevent-mentions)
+
+### MarkdownEngine
+The MarkdownEngine contains rules used to extract information from and about commands from model documents (i.e., READMEs). 
+It contains rules that match:
+ - [Entities](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
+   - Filenames
+   - Repositories
+   - Commands
+   - Command Line Parameters
+ - Events
+   - [Command Line Parameter-Value Pairs](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#commandlineparamvaluepair-mentions)
+   - [Command Sequences](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#commandsequence-mentions)
+   - [Markdown Context](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#mdcontext-mentions)
+
+### CommentEngine
+The CommentEngine contains rules used to extract information from source comments. It contains rules that match:
+ - [Identifiers](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
+   - [Descriptions](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#description-mentions)
+   - [Units](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
+
 
 ## Odin grammar rules
 
