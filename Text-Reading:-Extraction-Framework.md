@@ -23,6 +23,8 @@ There are three types of engines within the extraction framework.
  - [MarkdownEngine](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#markdownengine)
  - [CommentEngine](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Framework#commentengine) 
 
+See [Text Reading: Setup](https://github.com/ml4ai/automates/wiki/Text-Reading:-Setup) for more information on getting started with a particular engine.
+
 ### TextEngine
 The TextEngine contains rules used for extracting information from scientific publications. The rules match:
  - [Entities](https://github.com/ml4ai/automates/wiki/Text-Reading:-Extraction-Types#entities)
