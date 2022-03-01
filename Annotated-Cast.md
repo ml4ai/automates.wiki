@@ -107,7 +107,7 @@ class AnnCastPass:
         # call internal visit
         return self._visit(node)
 
-    def visit_list(self, node_list: typing.List[AnnCastAstNode]):
+    def visit_node_list(self, node_list: typing.List[AnnCastAstNode]):
         return [self.visit(node) for node in node_list]
 
     @singledispatchmethod
