@@ -80,3 +80,133 @@
 All of the above nodes `X` are converted to Annotated Cast nodes with names `AnnCastX` except the following:
   - `SourceRef`: the Annotated Cast node copies the `SourceRef` from the associated CAST node
   - `BinaryOperator`, `UnaryOperator`, `VarType`: these are simply enums
+
+### Prototype for new Annotated Cast pass:
+```python
+from automates.program_analysis.CAST2GrFN.visitors.annotated_cast import *
+
+class AnnCastPass:
+    def __init__(self, ann_cast: AnnCast):
+        self.ann_cast = ann_cast
+        self.nodes = self.ann_cast.nodes
+        # Any other state variables that are needed during
+        # the pass
+        for node in self.ann_cast.nodes:
+            self.print_then_visit(node)
+
+    def visit(self, node: AnnCastNode):
+        """
+        External visit that calls the internal visit
+        Useful for debugging/development.  For example,
+        printing the nodes that are visited
+        """
+        # debug printing
+        class_name = node.__class__.__name__
+        print(f"\nProcessing node type {class_name}")
+
+        # call internal visit
+        return self._visit(node)
+
+    @singledispatchmethod
+    def _visit(self, node: AstNode):
+        """
+        Internal visit
+        """
+        raise NameError(f"Unrecognized node type: {type(node)}")
+
+    @_visit.register
+    def visit_assignment(self, node: Assignment):
+        pass
+
+    @_visit.register
+    def visit_attribute(self, node: Attribute):
+        pass
+
+    @_visit.register
+    def visit_binary_op(self, node: BinaryOp):
+        pass
+
+    @_visit.register
+    def visit_boolean(self, node: Boolean):
+        pass
+
+    @_visit.register
+    def visit_call(self, node: Call):
+        pass
+
+    @_visit.register
+    def visit_class_def(self, node: ClassDef):
+        pass
+
+    @_visit.register
+    def visit_dict(self, node: Dict):
+        pass
+
+    @_visit.register
+    def visit_expr(self, node: Expr):
+        pass
+
+    @_visit.register
+    def visit_function_def(self, node: FunctionDef):
+        pass
+
+    @_visit.register
+    def visit_list(self, node: List):
+        pass
+
+    @_visit.register
+    def visit_loop(self, node: Loop):
+        pass
+
+    @_visit.register
+    def visit_model_break(self, node: ModelBreak):
+        pass
+
+    @_visit.register
+    def visit_model_continue(self, node: ModelContinue):
+        pass
+
+    @_visit.register
+    def visit_model_if(self, node: ModelIf):
+        pass
+
+    @_visit.register
+    def visit_model_return(self, node: ModelReturn):
+        pass
+
+    @_visit.register
+    def visit_module(self, node: Module):
+        pass
+
+    @_visit.register
+    def visit_name(self, node: Name):
+        pass
+
+    @_visit.register
+    def visit_number(self, node: Number):
+        pass
+
+    @_visit.register
+    def visit_set(self, node: Set):
+        pass
+
+    @_visit.register
+    def visit_string(self, node: String):
+        pass
+
+    @_visit.register
+    def visit_subscript(self, node: Subscript):
+        pass
+
+    @_visit.register
+    def visit_tuple(self, node: Tuple):
+        pass
+
+    @_visit.register
+    def visit_unary_op(self, node: UnaryOp):
+        pass
+
+    @_visit.register
+    def visit_var(self, node: Var):
+        pass
+```
