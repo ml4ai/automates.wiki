@@ -1,7 +1,7 @@
 ### CAST Nodes
-    AstNode: 
+    AstNode:
       - Base class
-    Assignment: 
+    Assignment:
       - left: AstNode
       - right: AstNode
     Attribute:
@@ -75,3 +75,8 @@
     Var:
       - val: Name
       - type: VarType (unused)
+
+
+All of the above nodes `X` are converted to Annotated Cast nodes with names `AnnCastX` except the following:
+  - `SourceRef`: the Annotated Cast node copies the `SourceRef` from the associated CAST node
+  - `BinaryOperator`, `UnaryOperator`, `VarType`: these are simply enums
