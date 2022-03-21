@@ -82,6 +82,11 @@ All of the above nodes `X` are converted to Annotated Cast nodes with names `Ann
   - `BinaryOperator`, `UnaryOperator`, `VarType`: these are simply enums
 
 ### Prototype for new Annotated Cast pass:
+
+(TODO:
+Instead remove this here and instead add pointer ann_cast_prototype.py as that is the reference implementation;
+add here explanation for intended use of the prototype...)
+
 ```python
 from automates.program_analysis.CAST2GrFN.visitors.annotated_cast import *
 
