@@ -28,7 +28,7 @@
     Expr:
       - expr: AstNode
     FunctionDef:
-      - name: str (COMMENT: we should convert this to a Name node)
+      - name: str (TODO: convert this to a Name node (currently in Py2CAST, also do for GCC2CAST))
       - func_args: List[Var]
       - body: List[AstNode]
     List:
@@ -37,7 +37,7 @@
       - expr: AstNode
       - body: List[AstNode]
     ModelBreak: basically unused, and no fields
-    ModelContinue: basically unuses, and no fields
+    ModelContinue: basically unused, and no fields
     ModelIf:
       - expr: AstNode
       - body: List[AstNode] (if body)
