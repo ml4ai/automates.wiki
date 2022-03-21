@@ -218,3 +218,7 @@ class AnnCastPass:
     def visit_var(self, node: AnnCastVar):
         pass
 ```
+
+### Annotated CAST 'passes'
+
+(TODO: add documentation for each of the annotated CAST inference passes. Possibly better name than 'pass'?)
