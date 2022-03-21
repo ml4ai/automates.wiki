@@ -219,6 +219,8 @@ class AnnCastPass:
         pass
 ```
 
-### Annotated CAST 'passes'
+### Annotated CAST passes
 
-(TODO: add documentation for each of the annotated CAST inference passes. Possibly better name than 'pass'?)
+Note: 'pass' has a conventional use in language implementation and compilers to denote a pass across the data structure to infer additional properties based on existing properties, and add those new properties in-place in the data structure or as part of new data structure.
+
+(TODO: add documentation for each of the annotated CAST inference passes.)
