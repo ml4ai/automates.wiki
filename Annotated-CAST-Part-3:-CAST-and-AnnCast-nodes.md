@@ -88,7 +88,6 @@ All of the above nodes `X` are converted to Annotated Cast nodes with names `Ann
 For every CAST node `NodeName` there is an associatd Annotated CAST node called `AnnCastNodeName`, with the exception of `AnnCastNode`.  `AnnCastNode` is the Annotated CAST analog of `AstNode`.  Each Annotated CAST node has the same attributes as it associated CAST node, excluding the Swagger generated internal attributes.  Many Annotated CAST nodes have additional attributes which are populated during the various Annotated CAST passes.  Below, we list the attributes we have added to Annotated CAST nodes.
 
     AnnCastCall: 
-    added attributes to store information for GrFN interfaces
     **TODO:** update if any removed
       # dicts mapping a Name id to its fullid
       - top_interface_in: Dict[var_id, fullid]
@@ -97,16 +96,11 @@ For every CAST node `NodeName` there is an associatd Annotated CAST node called 
       - bot_interface_out: Dict[var_id, fullid]
 
     AnnCastFunctionDef: 
-    added attributes include:
-      - information on modified, accessed, and used variables
-      - information for GrFN interfaces
-      - information on variable versions
-    
       # for bot_interface_in
       - ret_val: 
       - modified_globals: 
-      - modified_vars: Dict[var_var_id, var_name]
-      - accessed_vars: Dict[var_var_id, var_name]
+      - modified_vars: Dict[var_id, var_name]
+      - accessed_vars: Dict[var_id, var_name]
       - used_vars: Dict[var_id, str]
       - con_scope: List
     
@@ -121,13 +115,9 @@ For every CAST node `NodeName` there is an associatd Annotated CAST node called 
       - body_highest_var_vers = Dict[var_id, version]
     
     AnnCastLoop(AnnCastNode):
-    added attributes include:
-      - information on modified, accessed, and used variables
-      - information for GrFN interfaces
-      - information on variable versions
       # dicts mapping a Name id to its string name
-      - modified_vars: Dict[var_var_id, var_name]
-      - accessed_vars: Dict[var_var_id, var_name]
+      - modified_vars: Dict[var_id, var_name]
+      - accessed_vars: Dict[var_id, var_name]
       - used_vars: Dict[var_id, str]
       - con_scope: List
     
@@ -147,21 +137,17 @@ For every CAST node `NodeName` there is an associatd Annotated CAST node called 
       - exit: Dict[var_id, fullid]
     
     AnnCastModelIf:
-    added attributes include:
-      - information on modified, accessed, and used variables
-      - information for GrFN interfaces
-      - information on variable versions
       # dicts mapping a Name id to its string name
-      - modified_vars: Dict[var_var_id, var_name]
-      - accessed_vars: Dict[var_var_id, var_name]
+      - modified_vars: Dict[var_id, var_name]
+      - accessed_vars: Dict[var_id, var_name]
       - used_vars: Dict[var_id, str]
       - con_scope: List
 
       # dicts mapping a Name id to variable string name
       # for variables used in the if expr
-      - expr_accessed_vars: Dict[var_var_id, var_name]
-      - expr_modified_vars: Dict[var_var_id, var_name]
-      - expr_used_vars: Dict[var_var_id, var_name]
+      - expr_accessed_vars: Dict[var_id, var_name]
+      - expr_modified_vars: Dict[var_id, var_name]
+      - expr_used_vars: Dict[var_id, var_name]
 
       # dicts mapping Name id to highest version at end of "block"
       - expr_highest_var_vers: Dict[var_id, version]
@@ -179,9 +165,8 @@ For every CAST node `NodeName` there is an associatd Annotated CAST node called 
       - decision_out: Dict[var_id, fullid]
     
     AnnCastName:
-    added attributes to store container scope for this node, its version, and its associated GrFN variable id
       # container_scope is used to aid GrFN generation
-      self.con_scope = None
+      self.con_scope: List[str]
       # versions are bound to the cope of the variable
-      self.version = None
-      self.grfn_id = None
+      self.version: int
+      self.grfn_id: grfn_var_id
