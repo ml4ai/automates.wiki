@@ -18,7 +18,7 @@ There are currently six passes in this process, implemented in the following `.p
 ## cast_to_annotated.py
 This pass traverses the CAST nodes and generates an annotated cast version of the CAST. It does this by copying each CAST node to a corresponding `AnnCastNode` which has additional attributes (fields) that are used in later passes to maintain information for GrFN generation. The information gathered in the various passes includes, for example, the variables modified and used by each container, and the version, scope and GrFN identifier of each variable reference. 
 
-The specific attributes for each annotated cast node are shown in **Part 3**. As an example, however, the code below shows the annotated cast class definition for an `AnnCastName` node:
+The specific attributes for each annotated cast node are shown in [Part 3](https://github.com/ml4ai/automates/wiki/Annotated-CAST-Part-3:-CAST-and-AnnCast-nodes). As an example, however, the code below shows the annotated cast class definition for an `AnnCastName` node:
 
 ```python
 class AnnCastName(AnnCastNode):
@@ -48,7 +48,7 @@ The annotated cast for a node representing a container must maintain extensive i
   - the highest versions of all variables used in the container
   - dictionaries for each of the interfaces required by the container that map variable ids to their `fullid`s
 
-There are containers for if statements, loops, function definitions, and function calls.
+There are containers for if statements, loops, and function definitions/calls. (TODO: make a naming convention for these container types.)
 
 ## id_collapse_pass.py
 The GCC compiler maps all variable names to unique numerical identifiers, which is required to correctly disambiguate global and local variables that use the same name (i.e., a local variable `x` versus a global variable `x`). However, the ids generated are overly long, which complicates manual inspection and debugging. 
@@ -57,10 +57,20 @@ During this pass, we collapse the variable ids (stored in `AnnCastName` nodes as
 
 ## container_scope_pass.py
 
-As mentioned, we distinguish each instance of a variable reference with its `fullid`, which consists of the variable name and its numerical id, version, and scope. For GrFN, the normal meaning of lexical scope is augmented with container scope information. For example, variable `x` appearing in an `if` body in `main` would have the scope `module.main.if0-ifbody`, whereas variable `x` appearing in a nested `if` body in `main` would have the scope `module.main.if0.if-body.if0.if-body`. 
-
 This pass traverses the annotated CAST to determine scoping information for all containers and variables. In addition, for each container, it keeps track of which variables are modified or accessed within the container and modifies the container attributes accordingly.
 
+As mentioned, we distinguish each instance of a variable reference with its `fullid`, which consists of the variable name and its numerical id, version, and scope. The scoping information created for function definitions and calls follows typical scoping rules. For example, all functions in C are contained in the top-level namespace which we call `module`. The scopes for `x` and `y` in the snippet below are shown in the comments:
+
+```c
+int main(){
+   int x = 10;   // x has scope module.main
+   int y = 0;    // y has scope module.main
+   ...
+}
+```
+However, the scopes for variables occurring in if and loop containers are refined to include the lexical context of where the variable occurs in the container. This refinement of scoping is used to make variable versions unique to the execution path.
+
+For example, variable `x` appearing in an `if` body in `main` would have the scope `module.main.if0.if-body`, whereas variable `x` appearing in the `else` body would have the scope `module.main.if0.else-body`. We perform a similar refinement of scopes for loop containers.
 
 
 ## variable_version_pass.py
@@ -71,20 +81,20 @@ Within a container, each variable starts at version 0. If the variable is assign
 
 For example, assuming that this code snippet is the first `if` in `main`, the variable versions of `x` are shown in the comments:
 
-```python
-   if (x > 100)     # x ver 0 id 1 in module.main.if0.if-expr
+```c
+   if (x > 100)     // x ver 0 id 1 in module.main.if0.if-expr
    {
            
-       x = x + y;   # x ver 0 id 1  module.main.if0.if-body (on RHS)
-                    # x ver 1 id 1  module.main.if0.if-body (on LHS)
+       x = x + y;   // x ver 0 id 1  module.main.if0.if-body (on RHS)
+                    // x ver 1 id 1  module.main.if0.if-body (on LHS)
                
-       x = x + 1;   # x ver 1 id 1  module.main.if0.if-body (on RHS)
-                    # x ver 2 id 1  module.main.if0.if-body (on LHS)
+       x = x + 1;   // x ver 1 id 1  module.main.if0.if-body (on RHS)
+                    // x ver 2 id 1  module.main.if0.if-body (on LHS)
    }
    else
    {
-       x = x + 100; # x ver 0 id 1  module.main.if0.if-else (on RHS)
-                    # x ver 1 id 1  module.main.if0.if-body (on LHS)
+       x = x + 100; # x ver 0 id 1  module.main.if0.else-body (on RHS)
+                    # x ver 1 id 1  module.main.if0.else-body (on LHS)
    }
 ```
 
