@@ -101,7 +101,7 @@ For example, assuming that this code snippet is the first `if` in `main`, the sc
 
 The `AnnCastName` nodes for `x` will be annotated with the correct versions during this pass.
 
-This pass determines the highest versions all variables used in each lexical context of the container and stores that information in the attributes of the container. In the above example, we see that the highest version of `x` in the if-body is version 2, and the highest version of `x` in the else-body is 1. 
+This pass also determines the highest versions all variables used in each lexical context of the container and stores that information in the attributes of the container. In the above example, we see that the highest version of `x` in the if-body is version 2, and the highest version of `x` in the else-body is 1. 
 
 To maintain this information, the `AnnCastModelIf` node has the following attributes:
 ```python
