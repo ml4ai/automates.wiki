@@ -5,7 +5,7 @@ Note: 'pass' has a conventional use in language implementation and compilers to 
 
 The Python script `cast_to_annotated.py` reads a JSON file that contains the CAST representation of a program and transforms it to annotated CAST. It then calls a series of additional passes that each augment the information in the annotated CAST nodes in preparation for the GrFN generation. The final pass uses the information in the annotated CAST to generate the GrFN json and the visual representation.
 
-There are currently five passes in this process, implemented in the following `.py` files:
+There are currently six passes in this process, implemented in the following `.py` files:
 
   - `cast_to_annotated.py`
   - `id_collapse_pass.py`
@@ -16,11 +16,9 @@ There are currently five passes in this process, implemented in the following `.
 
 
 ## cast_to_annotated.py
-This pass traverses the CAST nodes and generates an annotated cast version of the CAST. It does this by copying each CAST node to a corresponding AnnCastNode which has additional attributes (fields) that are used in later passes to maintain information for GrFN generation. The information gathered in the various passes includes, for example, the variables modified and used by each container, and the version, scope and GrFN identifier of each variable reference. 
+This pass traverses the CAST nodes and generates an annotated cast version of the CAST. It does this by copying each CAST node to a corresponding `AnnCastNode` which has additional attributes (fields) that are used in later passes to maintain information for GrFN generation. The information gathered in the various passes includes, for example, the variables modified and used by each container, and the version, scope and GrFN identifier of each variable reference. 
 
-**TODO**: what are the additional attributes for Annotated CAST? This information should be somewhere, along with CAST node attributes
-
-The code below shows the annotated cast for a CAST Name node:
+The specific attributes for each annotated cast node are shown in **Part 3**. As an example, the code below shows the annotated cast version of a CAST `Name` node, which is an `AnnCastName` node:
 
 ```python
 class AnnCastName(AnnCastNode):
@@ -35,7 +33,7 @@ class AnnCastName(AnnCastNode):
         self.grfn_id = None
 ```
 
-Ultimately, each reference to a variable held in an AnnCastName node is disambiguated by its variable name, numerical id, version, and scope. We call this the `fullid` of the variable and track the `fullid`s in the following two attributes of the primary AnnCastNode:
+Ultimately, each reference to a variable held in an `AnnCastName` node is disambiguated by its variable name, numerical id, version, and scope. We call this the `fullid` of the variable and track the `fullid`s in the following two attributes of the primary AnnCastNode:
 
 ```python
         self.grfn_id_to_grfn_var = {}
