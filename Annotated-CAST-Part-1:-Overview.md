@@ -75,36 +75,42 @@ For example, variable `x` appearing in an `if` body in `main` would have the sco
 
 ## variable_version_pass.py
 
-This pass determines the correct version of each instance of a variable reference and stores that version in its respective `AnnCastName` node.  In addition, each container has attributes to store the highest versions of the variables seen in that container scope. This pass stores that information for each container.
+The version of a variable is dependent on its container scope and the number of assignments made to that variable within the scope.
+This pass determines the version of each variable reference and stores that version in its respective `AnnCastName` node.  In addition, each container has attributes to store the highest versions of the variables seen in that container scope. This pass stores that information for each container.
 
-Within a container, each variable starts at version 0. If the variable is assigned to within that container scope, its version increases. In addition, the container scopes make explicit which branch of the container scope the variable appears in. For example, `x` occurring in the body of  an `if` statement has a different scope from `x` occurring in the `else` body.
+Within a container, each variable starts at version 0. If the variable is assigned to within that container scope, its version increases. This pass traverses the annotated CAST to determine scoping information for all containers and variables. Recall that for if and loop containers, the scopes make explicit the lexical context of the container the variable appears in. For example, `x` occurring in the body of an if statement has a different scope from `x` occurring in the else body and this affects the versioning of those variables.
 
-For example, assuming that this code snippet is the first `if` in `main`, the variable versions of `x` are shown in the comments:
+For example, assuming that this code snippet is the first `if` in `main`, the scopes and variable versions of `x` are shown in the comments:
 
 ```c
-   if (x > 100)     // x ver 0 id 1 in module.main.if0.if-expr
+   if (x > 100)     // x ver 0 in module.main.if0.if-expr
    {
            
-       x = x + y;   // x ver 0 id 1  module.main.if0.if-body (on RHS)
-                    // x ver 1 id 1  module.main.if0.if-body (on LHS)
+       x = x + y;   // x ver 0 in module.main.if0.if-body (on RHS)
+                    // x ver 1 in module.main.if0.if-body (on LHS)
                
-       x = x + 1;   // x ver 1 id 1  module.main.if0.if-body (on RHS)
-                    // x ver 2 id 1  module.main.if0.if-body (on LHS)
+       x = x + 1;   // x ver 1 in module.main.if0.if-body (on RHS)
+                    // x ver 2 in module.main.if0.if-body (on LHS)
    }
    else
    {
-       x = x + 100; # x ver 0 id 1  module.main.if0.else-body (on RHS)
-                    # x ver 1 id 1  module.main.if0.else-body (on LHS)
+       x = x + 100; # x ver 0 in module.main.if0.else-body (on RHS)
+                    # x ver 1 in module.main.if0.else-body (on LHS)
    }
 ```
 
-We see that the highest version of `x` in the if-body is version 2, and the highest version of `x` in the else-body is 1. This pass determines the highest versions all variables used for each branch of the container and stores that information in the attributes of the given container. So for example, the `AnnCastModelIf` node has the following attributes to store that information:
+The `AnnCastName` nodes for `x` will be annotated with the correct versions during this pass.
+
+This pass determines the highest versions all variables used in each lexical context of the container and stores that information in the attributes of the container. In the above example, we see that the highest version of `x` in the if-body is version 2, and the highest version of `x` in the else-body is 1. 
+
+To maintain this information, the `AnnCastModelIf` node has the following attributes:
 ```python
         self.expr_highest_var_vers = {}
         self.ifbody_highest_var_vers = {}
         self.elsebody_highest_var_vers = {}
 
 ```
+Other containers have analogous attributes to maintain this information.
 
 
 ## grfn_var_creation_pass.py
