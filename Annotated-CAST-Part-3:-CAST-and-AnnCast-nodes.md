@@ -87,6 +87,10 @@ All of the above nodes `X` are converted to Annotated Cast nodes with names `Ann
 # Annotated CAST nodes
 For every CAST node `NodeName` there is an associatd Annotated CAST node called `AnnCastNodeName`, with the exception of `AnnCastNode`.  `AnnCastNode` is the Annotated CAST analog of `AstNode`.  Each Annotated CAST node has the same attributes as it associated CAST node, excluding the Swagger generated internal attributes.  Many Annotated CAST nodes have additional attributes which are populated during the various Annotated CAST passes.  Below, we list the attributes we have added to Annotated CAST nodes.
 
+**TODO: update link to master branch, once merged**
+The Annotated CAST node classes are defined in [annotated_cast.py](https://github.com/ml4ai/automates/blob/jobagy/annotated-cast/automates/program_analysis/CAST2GrFN/visitors/annotated_cast.py)
+
+
     AnnCastCall: 
     **TODO:** update if any removed
       # dicts mapping a Name id to its fullid
