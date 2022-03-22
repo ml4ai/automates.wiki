@@ -123,6 +123,4 @@ We also want to start on what `VariableNode`s will be on each side of an interfa
 
 ## Prototype for new Annotated Cast pass:
 
-Each pass does a traversal of the annotated CAST, which means that code for the visitor pattern is repeated on any given pass. To facilitate implementing a new pass, we have a prototype of the visitor code that can be used as a starting point for a new pass. This is in the branch in the file `ann_cast_prototype.py`.
-
-(TODO: Instead remove this here and instead add pointer ann_cast_prototype.py as that is the reference implementation.)
+Each pass does a traversal of the annotated CAST, which means that code for the visitor pattern is repeated on any given pass. To facilitate implementing a new pass, we have a prototype of the visitor code that can be used as a starting point for a new pass. This prototype is named (`annotated_cast.py`)[https://github.com/ml4ai/automates/blob/jobagy/annotated-cast/automates/program_analysis/CAST2GrFN/visitors/ann_cast_pass_prototype.py]
