@@ -101,6 +101,8 @@ There are currently five passes in this process, implemented in the following `.
 ### cast_to_annotated.py
 This pass traverses the CAST nodes and generates an annotated cast version of the CAST. It does this by copying each CAST node to a corresponding AnnCastNode which has additional attributes (fields) that are used in later passes to maintain information for GrFN generation. The information gathered in the various passes includes, for example, the variables modified and used by each container, and the version, scope and GrFN identifier of each variable reference. 
 
+**TODO**: what are the additional attributes for Annotated CAST? This information should be somewhere, along with CAST node attributes
+
 The code below shows the annotated cast for a CAST Name node:
 
 ```python
@@ -116,7 +118,7 @@ class AnnCastName(AnnCastNode):
         self.grfn_id = None
 ```
 
-Ultimately, each reference to a variable held in an AnnCastName node is disambiguated by its variable name, numerical id, version, and static scope. We call this the `fullid` of the variable and track the `fullid`s in the following two attributes of the primary AnnCastNode:
+Ultimately, each reference to a variable held in an AnnCastName node is disambiguated by its variable name, numerical id, version, and scope. We call this the `fullid` of the variable and track the `fullid`s in the following two attributes of the primary AnnCastNode:
 
 ```python
         self.grfn_id_to_grfn_var = {}
@@ -138,7 +140,7 @@ During this pass, we collapse the variable ids (stored in AnnCastName nodes) to 
 
 ### container_scope_pass.py
 
-As mentioned, we distinguish each instance of a variable reference with its `fullid`, which consists of the variable name and its numerical id, version, and static scope. For GrFN, the normal meaning of static scope is augmented with container scoping information. For example, variable `x` appearing in an `if` body in `main` would have the scope `module.main.if0-ifbody`, whereas variable `x` appearing in a nested `if` body in `main` would have the scope `module.main.if0.if-body.if0.if-body`. 
+As mentioned, we distinguish each instance of a variable reference with its `fullid`, which consists of the variable name and its numerical id, version, and scope. For GrFN, the normal meaning of scope is augmented with container scoping information. For example, variable `x` appearing in an `if` body in `main` would have the scope `module.main.if0-ifbody`, whereas variable `x` appearing in a nested `if` body in `main` would have the scope `module.main.if0.if-body.if0.if-body`. 
 
 This pass traverses the annotated CAST to determine scoping information for all containers and variables. In addition, for each container, it keeps track of which variables are modified or accessed within the container and modifies the container attributes accordingly.
 
@@ -146,7 +148,7 @@ This pass traverses the annotated CAST to determine scoping information for all 
 
 ### variable_version_pass.py
 
-(Describe variable version scheme.) 
+**TODO:**(Describe variable version scheme.) 
 Within a container, each variable starts at version 0. If the variable is assigned to within that container scope, its version increases. For example, assuming that this code snippet is the first `if` in `main`, the variable versions of `x` are shown in the comments:
 
 ```python
@@ -159,10 +161,9 @@ Within a container, each variable starts at version 0. If the variable is assign
        x = x + 1;   # x ver 1 id 1  module.main.if0.if-body (on RHS)
                     # x ver 2 id 1  module.main.if0.if-body (on LHS)
    }
-
-
 ```
-This pass determines the correct version of each instance of a variable reference and stores that version in the respective AnnCastName node `x`.  In addition, each container has an attribute to store the highest versions of the variables seen in that container scope. This pass stores that information for each container.
+This pass determines the correct version of each instance of a variable reference and stores that version in the respective AnnCastName node.  In addition, each container has an attribute to store the highest versions of the variables seen in that container scope. This pass stores that information for each container.
+**TODO**: Mention that we distinguish highest versions along different branches, etc.  This allows us to retain most (all?) of the lexical scoping information that would be lost if we only had container scope.
 
 
 ### to_grfn_pass.py
