@@ -118,9 +118,3 @@ We also want to start on what `VariableNode`s will be on each side of an interfa
 ## to_grfn_pass.py
 
 
-
-# Annotated CAST Passes Details
-
-## Prototype for new Annotated Cast pass:
-
-Each pass does a traversal of the annotated CAST, which means that code for the visitor pattern is repeated on any given pass. To facilitate implementing a new pass, we have a prototype of the visitor code that can be used as a starting point for a new pass. This prototype is named (`annotated_cast.py`)[https://github.com/ml4ai/automates/blob/jobagy/annotated-cast/automates/program_analysis/CAST2GrFN/visitors/ann_cast_pass_prototype.py]
