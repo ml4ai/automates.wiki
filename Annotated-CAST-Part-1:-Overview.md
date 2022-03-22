@@ -11,6 +11,7 @@ There are currently five passes in this process, implemented in the following `.
   - `id_collapse_pass.py`
   - `container_scope_pass.py`
   - `variable_version_pass.py`
+  - `grfn_var_creation_pass.py`
   - `to_grfn_pass.py`
 
 
@@ -81,6 +82,7 @@ Within a container, each variable starts at version 0. If the variable is assign
 This pass determines the correct version of each instance of a variable reference and stores that version in the respective AnnCastName node.  In addition, each container has an attribute to store the highest versions of the variables seen in that container scope. This pass stores that information for each container.
 **TODO**: Mention that we distinguish highest versions along different branches, etc.  This allows us to retain most (all?) of the lexical scoping information that would be lost if we only had container scope.
 
+## grfn_var_creation_pass.py
 
 ## to_grfn_pass.py
 
