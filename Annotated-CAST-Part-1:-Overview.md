@@ -65,10 +65,11 @@ This pass traverses the annotated CAST to determine scoping information for all 
 
 ## variable_version_pass.py
 
-**TODO:**(Describe variable version scheme.) 
-This pass determines the versions of all `AnnCastName` nodes and populates the dictionaries for container nodes that hold the mappings of variable ids to their highest version in that scope.
+This pass determines the correct version of each instance of a variable reference and stores that version in its respective `AnnCastName` node.  In addition, each container has attributes to store the highest versions of the variables seen in that container scope. This pass stores that information for each container.
 
-Within a container, each variable starts at version 0. If the variable is assigned to within that container scope, its version increases. For example, assuming that this code snippet is the first `if` in `main`, the variable versions of `x` are shown in the comments:
+Within a container, each variable starts at version 0. If the variable is assigned to within that container scope, its version increases. In addition, the container scopes make explicit which branch of the container scope the variable appears in. For example, `x` occurring in the body of  an `if` statement has a different scope from `x` occurring in the `else` body.
+
+For example, assuming that this code snippet is the first `if` in `main`, the variable versions of `x` are shown in the comments:
 
 ```python
    if (x > 100)     # x ver 0 id 1 in module.main.if0.if-expr
@@ -80,13 +81,25 @@ Within a container, each variable starts at version 0. If the variable is assign
        x = x + 1;   # x ver 1 id 1  module.main.if0.if-body (on RHS)
                     # x ver 2 id 1  module.main.if0.if-body (on LHS)
    }
+   else
+   {
+       x = x + 100; # x ver 0 id 1  module.main.if0.if-else (on RHS)
+                    # x ver 1 id 1  module.main.if0.if-body (on LHS)
+   }
 ```
-This pass determines the correct version of each instance of a variable reference and stores that version in the respective AnnCastName node.  In addition, each container has an attribute to store the highest versions of the variables seen in that container scope. This pass stores that information for each container.
-**TODO**: Mention that we distinguish highest versions along different branches, etc.  This allows us to retain most (all?) of the lexical scoping information that would be lost if we only had container scope.
+
+We see that the highest version of `x` in the if-body is version 2, and the highest version of `x` in the else-body is 1. This pass determines the highest versions all variables used for each branch of the container and stores that information in the attributes of the given container. So for example, the `AnnCastModelIf` node has the following attributes to store that information:
+```python
+        self.expr_highest_var_vers = {}
+        self.ifbody_highest_var_vers = {}
+        self.elsebody_highest_var_vers = {}
+
+```
+
 
 ## grfn_var_creation_pass.py
 
-(Note: at this point, we want to create the GrFN graphs and are not concerned with the lambda's that are required for execution.)
+(NOTE: at this point, we want to create the GrFN graphs and are not concerned with the lambda's that are required for execution.)
 
 To make a GrFN `VariableNode`, we need
   - `VariableIdentifier`:
