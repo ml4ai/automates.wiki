@@ -1,4 +1,4 @@
-### CAST Nodes
+# CAST Nodes
     AstNode:
       - Base class
     Assignment:
@@ -82,7 +82,7 @@ All of the above nodes `X` are converted to Annotated Cast nodes with names `Ann
   - `BinaryOperator`, `UnaryOperator`, `VarType`: these are simply enums
 
 
-### Annotated CAST passes
+# Annotated CAST passes
 
 Note: 'pass' has a conventional use in language implementation and compilers to denote a pass across the data structure that infers additional properties based on existing properties, and adds those new properties in-place in the data structure or as part of new data structure.
 
@@ -98,7 +98,7 @@ There are currently five passes in this process, implemented in the following `.
   - `to_grfn_pass.py`
 
 
-### cast_to_annotated.py
+## cast_to_annotated.py
 This pass traverses the CAST nodes and generates an annotated cast version of the CAST. It does this by copying each CAST node to a corresponding AnnCastNode which has additional attributes (fields) that are used in later passes to maintain information for GrFN generation. The information gathered in the various passes includes, for example, the variables modified and used by each container, and the version, scope and GrFN identifier of each variable reference. 
 
 **TODO**: what are the additional attributes for Annotated CAST? This information should be somewhere, along with CAST node attributes
@@ -133,12 +133,12 @@ The annotated cast for a node representing a container must maintain extensive i
   - the highest versions of all variables used in the container
   - dictionaries for each of the interfaces required by the container that map variable ids to their `fullid`s
 
-### id_collapse_pass.py
+## id_collapse_pass.py
 The GCC compiler maps all variable names to unique numerical identifiers, which is required to correctly disambiguate global and local variables that use the same name (i.e., a local variable `x` versus a global variable `x`). However, the ids generated are overly long, which complicates manual inspection and debugging. 
 
 During this pass, we collapse the variable ids (stored in AnnCastName nodes) to numbers that start at zero and increase as needed.
 
-### container_scope_pass.py
+## container_scope_pass.py
 
 As mentioned, we distinguish each instance of a variable reference with its `fullid`, which consists of the variable name and its numerical id, version, and scope. For GrFN, the normal meaning of scope is augmented with container scoping information. For example, variable `x` appearing in an `if` body in `main` would have the scope `module.main.if0-ifbody`, whereas variable `x` appearing in a nested `if` body in `main` would have the scope `module.main.if0.if-body.if0.if-body`. 
 
@@ -146,7 +146,7 @@ This pass traverses the annotated CAST to determine scoping information for all 
 
 
 
-### variable_version_pass.py
+## variable_version_pass.py
 
 **TODO:**(Describe variable version scheme.) 
 Within a container, each variable starts at version 0. If the variable is assigned to within that container scope, its version increases. For example, assuming that this code snippet is the first `if` in `main`, the variable versions of `x` are shown in the comments:
@@ -166,10 +166,10 @@ This pass determines the correct version of each instance of a variable referenc
 **TODO**: Mention that we distinguish highest versions along different branches, etc.  This allows us to retain most (all?) of the lexical scoping information that would be lost if we only had container scope.
 
 
-### to_grfn_pass.py
+## to_grfn_pass.py
 
 
-### Prototype for new Annotated Cast pass:
+## Prototype for new Annotated Cast pass:
 
 Each pass does a traversal of the annotated CAST, which means that code for the visitor pattern is repeated on any given pass. To facilitate implementing a new pass, we have a prototype of the visitor code that can be used as a starting point for a new pass. This is in the branch in the file `ann_cast_prototype.py`.
 
