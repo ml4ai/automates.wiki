@@ -117,6 +117,8 @@ Other containers have analogous attributes to maintain this information.
 
 (NOTE: at this point, we want to create the GrFN graphs and are not concerned with the lambda's that are required for execution.)
 
+(TODO: Provide and intro to this section.)
+
 To make a GrFN `VariableNode`, we need
   - `VariableIdentifier`:
     - `namespace`: `str`
