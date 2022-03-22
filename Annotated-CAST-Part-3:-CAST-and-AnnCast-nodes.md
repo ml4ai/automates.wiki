@@ -85,4 +85,103 @@ All of the above nodes `X` are converted to Annotated Cast nodes with names `Ann
 
 
 # Annotated CAST nodes
-**Todo**
+For every CAST node `NodeName` there is an associatd Annotated CAST node called `AnnCastNodeName`, with the exception of `AnnCastNode`.  `AnnCastNode` is the Annotated CAST analog of `AstNode`.  Each Annotated CAST node has the same attributes as it associated CAST node, excluding the Swagger generated internal attributes.  Many Annotated CAST nodes have additional attributes which are populated during the various Annotated CAST passes.  Below, we list the attributes we have added to Annotated CAST nodes.
+j    
+    AnnCastCall: 
+    added attributes to store information for GrFN interfaces
+    **TODO:** update if any removed
+      # dicts mapping a Name id to its fullid
+      - top_interface_in: Dict[var_id, fullid]
+      - top_interface_out: Dict[var_id, fullid]
+      - bot_interface_in: Dict[var_id, fullid]
+      - bot_interface_out: Dict[var_id, fullid]
+
+    AnnCastFunctionDef: 
+    added attributes include:
+      - information on modified, accessed, and used variables
+      - information for GrFN interfaces
+      - information on variable versions
+    
+      # for bot_interface_in
+      - ret_val: 
+      - modified_globals: 
+      - modified_vars: Dict[var_var_id, var_name]
+      - accessed_vars: Dict[var_var_id, var_name]
+      - used_vars: Dict[var_id, str]
+      - con_scope: List
+    
+    **TODO:** update if any removed
+      # dicts mapping a Name id to its fullid
+      - top_interface_in: Dict[var_id, fullid]
+      - top_interface_out: Dict[var_id, fullid]
+      - bot_interface_in: Dict[var_id, fullid]
+      - bot_interface_out: Dict[var_id, fullid]
+    
+      # dict mapping Name id to highest version at end of "block"
+      - body_highest_var_vers = Dict[var_id, version]
+    
+    AnnCastLoop(AnnCastNode):
+    added attributes include:
+      - information on modified, accessed, and used variables
+      - information for GrFN interfaces
+      - information on variable versions
+      # dicts mapping a Name id to its string name
+      - modified_vars: Dict[var_var_id, var_name]
+      - accessed_vars: Dict[var_var_id, var_name]
+      - used_vars: Dict[var_id, str]
+      - con_scope: List
+    
+      # dicts mapping Name id to highest version at end of "block"
+      - expr_highest_var_vers: Dict[var_id, version]
+      - body_highest_var_vers: Dict[var_id, version]
+    
+      # dicts mapping a Name id to its fullid
+      - top_interface_in: Dict[var_id, fullid]
+      - top_interface_out: Dict[var_id, fullid]
+      - bot_interface_in: Dict[var_id, fullid]
+      - bot_interface_out: Dict[var_id, fullid]
+      - condition_in: Dict[var_id, fullid]
+      - condition_out: Dict[var_id, fullid]
+      - decision_in: Dict[var_id, fullid]
+      - decision_out: Dict[var_id, fullid]
+      - exit: Dict[var_id, fullid]
+    
+    AnnCastModelIf:
+    added attributes include:
+      - information on modified, accessed, and used variables
+      - information for GrFN interfaces
+      - information on variable versions
+      # dicts mapping a Name id to its string name
+      - modified_vars: Dict[var_var_id, var_name]
+      - accessed_vars: Dict[var_var_id, var_name]
+      - used_vars: Dict[var_id, str]
+      - con_scope: List
+
+      # dicts mapping a Name id to variable string name
+      # for variables used in the if expr
+      - expr_accessed_vars: Dict[var_var_id, var_name]
+      - expr_modified_vars: Dict[var_var_id, var_name]
+      - expr_used_vars: Dict[var_var_id, var_name]
+
+      # dicts mapping Name id to highest version at end of "block"
+      - expr_highest_var_vers: Dict[var_id, version]
+      - ifbody_highest_var_vers: Dict[var_id, version]
+      - elsebody_highest_var_vers: Dict[var_id, version]
+    
+      # dicts mapping a Name id to its fullid
+      - top_interface_in: Dict[var_id, fullid]
+      - top_interface_out: Dict[var_id, fullid]
+      - bot_interface_in: Dict[var_id, fullid]
+      - bot_interface_out: Dict[var_id, fullid]
+      - condition_in: Dict[var_id, fullid]
+      - condition_out: Dict[var_id, fullid]
+      - decision_in: Dict[var_id, fullid]
+      - decision_out: Dict[var_id, fullid]
+    
+    AnnCastName:
+    added attributes to store container scope for this node, its version, and its associated GrFN variable id
+      # container_scope is used to aid GrFN generation
+      self.con_scope = None
+      # versions are bound to the cope of the variable
+      self.version = None
+      self.grfn_id = None
