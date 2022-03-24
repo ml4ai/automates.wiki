@@ -115,9 +115,9 @@ Other containers have analogous attributes to maintain this information.
 
 ## grfn_var_creation_pass.py
 
-(NOTE: at this point, we want to create the GrFN graphs and are not concerned with the lambda's that are required for execution.)
+In order to create the GrFN, we must 
 
-(TODO: Provide and intro to this section.)
+(TODO: Provide an intro to this section.)
 
 To make a GrFN `VariableNode`, we need
   - `VariableIdentifier`:
@@ -129,10 +129,12 @@ To make a GrFN `VariableNode`, we need
   
 In Loop and Conditional containers, we will need to store the same GrFN `VariableNodes` at different `AnnCastName` nodes.  For example, the version 0 of a variable in the If scope should be used for version 0 of ifbody and elsebody scope.
 
-We also want to start on what `VariableNode`s will be on each side of an interface or decision node, and  create the condtional `VariableNode`s.
+We also want to start on what `VariableNode`s will be on each side of an interface or decision node, and  create the conditional `VariableNode`s.
 
 **Goal:** At the end of this pass, we will have created all `VariableNode`s that will be used in the GrFN. We will also have made note of what `VariableNode`s are used at container interfaces, container decision nodes, and container conditional nodes.
 
 ## to_grfn_pass.py
+This pass uses the GrFN variables created previously to create a NetworkX graph. All of the GrFN variables are added as nodes to a NetworkX directed graph. The annotated cast is then traversed in order to create the additional nodes needed for containers (i.e., interfaces, decisions, and conditions) and for assignments. The information stored at each annotated cast node of a container or assignment is used to add the necessary edges to the directed graph. 
 
+(Thought: perhaps we could start with a list the components of the GrFN graph (interface, decision, assignment, etc.) and then describe the mapping from language construct to its GrFn components (i.e., if statement to the GrFN components use to represent it.)
 
