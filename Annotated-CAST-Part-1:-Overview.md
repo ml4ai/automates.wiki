@@ -112,6 +112,8 @@ To maintain this information, the `AnnCastModelIf` node has the following attrib
 ```
 Other containers have analogous attributes to maintain this information.
 
+(TODO: perhaps start a discussion here about connecting the versions of variables.) As mentioned above, we see that the highest version of `x` in the if-body is version 2, and the highest version of `x` in the else-body is 1. In the GrFN, those two options will be the inputs to a decision. We must maintain that information in the node for the if statement and likewise have a convention for naming the variable that will be the outcome of the decision... 
+
 
 ## grfn_var_creation_pass.py
 
