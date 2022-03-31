@@ -84,7 +84,7 @@ The version of a variable is dependent on its container scope and the number of 
 
 ### Variable versions
 
-Within a container, each variable starts at version 0. If the variable is assigned to within that container scope, its version increases For example, `x` occurring in the body of an if statement has a different scope from `x` occurring in the else body and this affects the versioning of those variables.
+Within a container, each variable starts at version 0. If the variable is assigned to within that container scope, its version increases. Also, recall that `x` occurring in the body of an if statement has a different scope from `x` occurring in the else body and this affects the versioning of those variables.
 
 To illustrate, assuming that this code snippet is the first `if` in `main`, the scopes and variable versions of `x` are shown in the comments:
 
