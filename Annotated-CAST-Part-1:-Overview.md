@@ -70,9 +70,9 @@ int main(){
    ...
 }
 ```
-However, the scopes for variables occurring in IF and LOOP containers are refined to include the lexical context of where the variable occurs in the container. This refinement of scoping is used to make variable versions unique to the execution path.
+The scoping information for IF and LOOP containers are refined to include the lexical context of where a variable occurs in the container. This refinement of scoping is used to make variable versions unique to the execution path.
 
-For example, variable `x` appearing in an `if` body in `main` would have the scope `module.main.if0.if-body`, whereas variable `x` appearing in the `else` body would have the scope `module.main.if0.else-body`. We perform a similar refinement of scopes for loops.
+For example, in an `if` statement, a variable can occur in the if expression, the if body, or the else body. A variable `x` appearing in an `if` body in `main` would have the scope `module.main.if0.if-body`, whereas variable `x` appearing in the `else` body would have the scope `module.main.if0.else-body`. We perform a similar refinement of scopes for loops.
 
 
 ## variable_version_pass.py
