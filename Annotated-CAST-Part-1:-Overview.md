@@ -127,9 +127,11 @@ Other containers have analogous attributes to maintain this information.
 ### Interface variable version conventions
 (TODO: Note that it is not just interfaces that need to know versions for inputs and outputs, but also decisions, etc. Will fix the phrasing here when the primitive "boxes" have been defined.)
 
-The version information of the variables lays the foundation for creating the interfaces needed for the containers and the ability to link the versions going into an interface with the versions of the variables leaving the interface.
+The version information of the variables lays the foundation for creating the interfaces needed for the containers and the ability to link the versions going into an interface with the versions of the variables leaving the interface. Consider the GrFN for the example above:
 
-For the example above, the two possible versions of `x` will be the inputs to a decision. In general, the inputs will be the highest versions of each variable along each possible path. For the outcome of the decision, the convention is that it will always be version 1. (Need to show an the decision node, or show the entire example for ex.c)
+<img width="328" alt="ex_GrFN" src="https://user-images.githubusercontent.com/34658942/161173804-9eea8fa0-bb84-47a9-9055-2754466fcb1d.png">
+
+For the decision node, the two possible versions of `x` will be the inputs (as well as the condition variable). In general, the inputs will be the highest versions of each variable along each possible path. For the outcome of the decision, the convention is that it will always be version 1, with the scope of the IF container. (Need to show an the decision node, or show the entire example for ex.c)
 
 
 ## grfn_var_creation_pass.py
