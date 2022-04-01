@@ -131,7 +131,13 @@ The version information of the variables lays the foundation for creating the in
 
 <img width="328" alt="ex_GrFN" src="https://user-images.githubusercontent.com/34658942/161173804-9eea8fa0-bb84-47a9-9055-2754466fcb1d.png">
 
-For the decision node, the two possible versions of `x` will be the inputs (as well as the condition variable). In general, the inputs will be the highest versions of each variable along each possible path. For the outcome of the decision, the convention is that it will always be version 1, with the scope of the IF container. (Need to show an the decision node, or show the entire example for ex.c)
+For the decision node, the two possible versions of `x` will be the inputs (as well as the condition variable). In general, the inputs will be the highest versions of each variable along each possible path. For the outcome of the decision, the convention is that it will always be version 1, and will have the scope of the IF container. 
+
+(TODO: more discussion of the convention)
+
+The annotated cast node for the IF container is populated with the `fullids` of all incoming and outgoing variables for each of its primitive "boxes". For this example, the annotated CAST is shown here:
+
+<img width="1035" alt="ex_AnnCAST-interfaces" src="https://user-images.githubusercontent.com/34658942/161175408-e0d7f1b4-fe7a-4ee2-bb34-903e780ab97a.png">
 
 
 ## grfn_var_creation_pass.py
