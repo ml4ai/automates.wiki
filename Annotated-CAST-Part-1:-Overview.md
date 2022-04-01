@@ -113,7 +113,7 @@ Recall that the id_collapse pass determines the unique `id` of each variable. In
 
 ### Highest variable version within a container
 
-Once the container has been visited, we know the highest version of each variable used in the container (and in each branch of the container for an IF). In the example above, the highest version of `x` in the if-body is version 2, and the highest version of `x` in the else-body is 1. 
+Once the container has been visited, we know the highest version of each variable used in the container (and also for each branch of an IF or LOOP container). In the example above, the highest version of `x` in the if expression is version 0, the highest version of `x` in the body is version 2, and the highest version of `x` in the else is 1. 
 
 To maintain this information, the `AnnCastModelIf` node for the IF container has the following attributes:
 ```python
@@ -125,10 +125,11 @@ To maintain this information, the `AnnCastModelIf` node for the IF container has
 Other containers have analogous attributes to maintain this information.
 
 ### Interface variable version conventions
+(TODO: Note that it is not just interfaces that need to know versions for inputs and outputs, but also decisions, etc. Will fix the phrasing here when the primitive "boxes" have been defined.)
 
-The version information of the variables lays the foundation for creating the interfaces needed for the containers and the ability to link the inputs and outputs of the variables across the interfaces.
+The version information of the variables lays the foundation for creating the interfaces needed for the containers and the ability to link the versions going into an interface with the versions of the variables leaving the interface.
 
-For the example above, the two possible versions of `x` will be the inputs to a decision. In general, the inputs will be the highest versions of each variable along each possible path. For the outcome of the decision, the convention is that it will always be version 1. (Need to show an interface, or show the entire example for wikiex.c)
+For the example above, the two possible versions of `x` will be the inputs to a decision. In general, the inputs will be the highest versions of each variable along each possible path. For the outcome of the decision, the convention is that it will always be version 1. (Need to show an the decision node, or show the entire example for ex.c)
 
 
 ## grfn_var_creation_pass.py
