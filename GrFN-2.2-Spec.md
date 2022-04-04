@@ -18,14 +18,16 @@ Primitive function building-blocks:
 
 ## subgraph/container types:
 
-- Function
-  - DOES NOT YET INCLUDE: call vs. definition
-- Conditional
-  - condition
-  - if-block, else-block
-- Loop
-  - loop condition
-  - EXIT, BREAK, CONTINUE variables
+### Function
+- DOES NOT YET INCLUDE: call vs. definition
+
+### Conditional
+- condition
+- if-block, else-block
+
+### Loop
+- loop condition
+- EXIT, BREAK, CONTINUE variables
 
 
 # Hyperedges
