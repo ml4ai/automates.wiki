@@ -107,7 +107,7 @@ To illustrate, assuming that this code snippet is the first `if` in `main`, the 
 
 The `AnnCastName` nodes for `x` will be annotated with the correct versions during this pass. 
 
-Recall that the id_collapse pass determines the unique `id` of each variable. In the code snippet above, `x` has `id` 1 and `y` has `id` 0. A portion of the annotated CAST tree for the code above is shown here:
+Recall that the id_collapse pass determines the unique `id` of each variable. Assume that `y` has `id` 1 and `x` has `id` 2. A portion of the annotated CAST tree for the code above is shown here:
 
 <img width="1189" alt="ex_annCAST" src="https://user-images.githubusercontent.com/34658942/161163326-3cd9e96d-9bfb-4242-b65e-b37060411531.png">
 
