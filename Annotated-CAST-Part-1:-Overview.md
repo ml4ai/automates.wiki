@@ -133,13 +133,13 @@ A container consists of a grouping of `primitive boxes` and, possibly, nested co
 
 In order to represent the GrFN data flow, we must connect the versions of variables coming in to the primitive interfaces and decision nodes with the variable versions coming out of them. 
 
-For a decision node of an IF container, the inputs will be the highest versions of each variable along the each possible execution path. The outputs will be version 1 of those variables, with the scope of the IF container. For example, for the decision node in the IF container example above, the inputs are the three possible versions of `x` of the execution paths:
+For a decision node of an IF container, the inputs will be the highest versions of each variable along the each possible execution path. The outputs will be version 1 of those variables, with the scope of the IF container. For example, for the decision node in the IF container example above, the inputs are the two possible versions of `x` of the execution paths:
 
-`inputs: x.2.0.if0.if-expr, x.2.2.if0.if-body, x.2.1.if0.else-body `
+`inputs: x.2.2.module.main.if0.if-body, x.2.1.module.main.if0.else-body `
 
 For the outcome of the decision, the convention is that it will always be version 1, and will have the scope of the IF container. 
 
-`output: x.2.1.if0`
+`output: x.2.1.module.main.if0`
 
 
 
