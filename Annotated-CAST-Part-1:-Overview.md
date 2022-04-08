@@ -124,18 +124,26 @@ To maintain this information, the `AnnCastModelIf` node for the IF container has
 ```
 Other containers have analogous attributes to maintain the highest versions of the variables used in the container.
 
-### Interface variable version conventions
-(TODO: Note that it is not just interfaces that need to know versions for inputs and outputs, but also decisions, etc. Will fix the phrasing here when the primitive "boxes" have been defined.)
+### Variable version conventions
+(TODO: Note that it is not just interfaces that need to know versions for inputs and outputs, but also decisions nodes, etc. Will fix the phrasing here when the primitive "boxes" have been defined.)
 
-The version information of the variables lays the foundation for creating the interfaces needed for the containers and the ability to link the versions going into an interface with the versions of the variables leaving the interface. Consider the GrFN for the example above:
+A container consists of a grouping of `primitive boxes` and, possibly, nested containers. For example, the container for the if statement above is shown here:
 
 <img width="328" alt="ex_GrFN" src="https://user-images.githubusercontent.com/34658942/161173804-9eea8fa0-bb84-47a9-9055-2754466fcb1d.png">
 
-For the decision node, the two possible versions of `x` will be the inputs (as well as the condition variable). In general, the inputs will be the highest versions of each variable along each possible path. For the outcome of the decision, the convention is that it will always be version 1, and will have the scope of the IF container. 
+In order to represent the GrFN data flow, we must connect the versions of variables coming in to the primitive interfaces and decision nodes with the variable versions coming out of them. In general, the inputs will be the highest versions of each variable along each possible path. For example, for the decision node in the if container example above, the inputs are the three possible versions of `x` of the execution paths:
+
+`inputs: x.2.0.if0.if-expr, x.2.2.if0.if-body, x.2.1.if0.else-body `
+
+For the outcome of the decision, the convention is that it will always be version 1, and will have the scope of the IF container. 
+
+`output: x.2.1.if0`
+
+The version information of the variables lays the foundation for creating the inputs and outputs of a container's interface and decision nodes and the ability to link those variables in order to represent the data flow.
 
 (TODO: more discussion of the convention)
 
-The annotated cast node for the IF container is populated with the `fullids` of all incoming and outgoing variables for each of its primitive "boxes". For this example, the annotated CAST is shown here:
+The annotated cast node for the IF container is populated with the `fullids` of all incoming and outgoing variables for each of its primitive `boxes`. For this example, the annotated CAST is shown here:
 
 <img width="1035" alt="ex_AnnCAST-interfaces" src="https://user-images.githubusercontent.com/34658942/161175408-e0d7f1b4-fe7a-4ee2-bb34-903e780ab97a.png">
 
