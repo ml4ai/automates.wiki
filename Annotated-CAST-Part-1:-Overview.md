@@ -122,7 +122,7 @@ To maintain this information, the `AnnCastModelIf` node for the IF container has
         self.elsebody_highest_var_vers = {}
 
 ```
-Other containers have analogous attributes to maintain this information.
+Other containers have analogous attributes to maintain the highest versions of the variables used in the container.
 
 ### Interface variable version conventions
 (TODO: Note that it is not just interfaces that need to know versions for inputs and outputs, but also decisions, etc. Will fix the phrasing here when the primitive "boxes" have been defined.)
