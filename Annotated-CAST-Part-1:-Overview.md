@@ -54,9 +54,11 @@ The specific attributes needed for each type of container differ according to th
 Refer to [Part 3](https://github.com/ml4ai/automates/wiki/Annotated-CAST-Part-3:-CAST-and-AnnCast-nodes) for a detailed listing of the attributes of each container type.
 
 ## id_collapse_pass.py
-The GCC compiler maps all variable names to unique numerical identifiers, which is required to correctly disambiguate global and local variables that use the same name (i.e., a local variable `x` versus a global variable `x`). However, the ids generated are overly long, which complicates manual inspection and debugging. 
+The GCC compiler maps all variable names to unique numerical identifiers, which is required to correctly disambiguate global and local variables that use the same name (i.e., a local variable `x` versus a global variable `x`). However, the ids generated are overly long, which complicates manual inspection and debugging. During this pass, we collapse the variable ids (stored in `AnnCastName` nodes as shown above) to numbers that start at zero and increase as needed.
 
-During this pass, we collapse the variable ids (stored in `AnnCastName` nodes as shown above) to numbers that start at zero and increase as needed.
+This pass also collects and stores the following additional information needed in later passes:
+  - for each function, whether it returns a value
+  - for the module, determines the set of global variables
 
 ## container_scope_pass.py
 
