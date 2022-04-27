@@ -12,6 +12,7 @@ There are currently six passes in this process, implemented in the following `.p
   - `container_scope_pass.py`
   - `variable_version_pass.py`
   - `grfn_var_creation_pass.py`
+  - `lambda_expression_pass.py`
   - `to_grfn_pass.py`
 
 
@@ -169,6 +170,9 @@ In Loop and Conditional containers, we will need to store the same GrFN `Variabl
 We also want to start on what `VariableNode`s will be on each side of an interface or decision node, and  create the conditional `VariableNode`s.
 
 **Goal:** At the end of this pass, we will have created all `VariableNode`s that will be used in the GrFN. We will also have made note of what `VariableNode`s are used at container interfaces, container decision nodes, and container conditional nodes.
+
+## lambda_expression_pass.py
+This pass creates the lambda expressions that are used to represent computations in the source code and also those lambda expressions that are required to implement the control flow paths of execution.
 
 ## to_grfn_pass.py
 This pass uses the GrFN variables created previously to create a NetworkX graph. All of the GrFN variables are added as nodes to a NetworkX directed graph. The annotated cast is then traversed in order to create the additional nodes needed for containers (i.e., interfaces, decisions, and conditions) and for assignments. The information stored at each annotated cast node of a container or assignment is used to add the necessary edges to the directed graph. 
