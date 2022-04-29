@@ -75,7 +75,7 @@ int main(){
 ```
 The scoping information for IF and LOOP containers are refined to include the lexical context of where a variable occurs in the container. This refinement of scoping is used to make variable versions unique to the execution path.
 
-For example, in an `if` statement, a variable can occur in the if expression, the if body, or the else body. A variable `x` appearing in an `if` body in `main` would have the scope `module.main.if0.if-body`, whereas variable `x` appearing in the `else` body would have the scope `module.main.if0.else-body`. The scopes for `x` and `y` in the simple if statement below are shown in the comments:
+For example, in an `if` statement, a variable can occur in the if expression, the if body, or the else body and this placement is reflected in the scope information for the variable. To illustrate, assuming that this code snippet is the first `if` in `main`, the scopes of `x` and `y` are shown in the comments:
 
 ```c
    if (x > 100)     // x has scope module.main.if0.if-expr
