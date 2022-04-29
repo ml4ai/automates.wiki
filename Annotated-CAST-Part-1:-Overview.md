@@ -62,7 +62,7 @@ This pass also collects and stores the following additional information needed i
 
 ## container_scope_pass.py
 
-This pass traverses the annotated CAST to determine scoping information for all containers and variables. In addition, for each container, it keeps track of which variables are modified or accessed within the container and stores that in the container attributes accordingly.
+This pass traverses the annotated CAST to determine scoping information for all variables and containers. In addition, for each container, it keeps track of which variables are modified or accessed within the container and stores that in the container attributes accordingly.
 
 As mentioned, we distinguish each instance of a variable reference with its `fullid`, which consists of the variable name and its numerical id, version, and scope. The scoping information created for FUNCTION-DEF containers follows the scoping rules of the source language. For example, all functions in C are contained in the top-level namespace which we call `module`. The scopes for `x` and `y` in the snippet below are shown in the comments:
 
@@ -75,8 +75,25 @@ int main(){
 ```
 The scoping information for IF and LOOP containers are refined to include the lexical context of where a variable occurs in the container. This refinement of scoping is used to make variable versions unique to the execution path.
 
-For example, in an `if` statement, a variable can occur in the if expression, the if body, or the else body. A variable `x` appearing in an `if` body in `main` would have the scope `module.main.if0.if-body`, whereas variable `x` appearing in the `else` body would have the scope `module.main.if0.else-body`. We perform a similar refinement of scopes for loops.
+For example, in an `if` statement, a variable can occur in the if expression, the if body, or the else body. A variable `x` appearing in an `if` body in `main` would have the scope `module.main.if0.if-body`, whereas variable `x` appearing in the `else` body would have the scope `module.main.if0.else-body`. 
 
+```c
+   if (x > 100)     // x has scope module.main.if0.if-expr
+   {
+           
+       x = x + y;   // x has scope module.main.if0.if-body 
+                    // y has scope module.main.if0.if-body 
+               
+       x = x + 1;   // x has scope module.main.if0.if-body 
+                  
+   }
+   else
+   {
+       x = x + 100; // x has scope module.main.if0.else-body 
+                  
+   }
+```
+We perform a similar refinement of scopes for loops.
 
 ## variable_version_pass.py
 
