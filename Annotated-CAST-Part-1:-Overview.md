@@ -42,16 +42,16 @@ class AnnCastName(AnnCastNode):
         self.name = name
         self.id = id
         self.source_refs = source_refs
-        # container_scope is used to aid GrFN generation
+        # the container scope this Name node is contained in
         self.con_scope = None
-        # the a string of the function scope this Name node is "living" in  
+        # the function scope this Name node is contained in  
         self.base_func_scopestr: str = ""
         # versions are bound to the scope of the variable
         self.version = None
         self.grfn_id = None
 ```
 
-Ultimately, each reference to a variable represented by an `AnnCastName` node is disambiguated by its variable name, numerical id, version, and scope. We call this the `fullid` of the variable and track the `fullid`s in the following two attributes of the primary AnnCastNode:
+Ultimately, each reference to a variable represented by an `AnnCastName` node is disambiguated by its variable name, numerical id, version, and scope. We call this the `fullid` of the variable and track the `fullid`s in the following two attributes of the  `PipelineState` object:
 
 ```python
         self.grfn_id_to_grfn_var = {}
