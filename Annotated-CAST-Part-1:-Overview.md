@@ -16,9 +16,9 @@ There are currently seven passes in the CAST to GrFN pipleline, implemented in t
   - `to_grfn_pass.py`
 
 ## cast_to_annotated.py
-This pass traverses the CAST nodes and generates an annotated cast version of the CAST. It does this by copying each CAST node to a corresponding `AnnCastNode` which has additional attributes (fields) that are used in later passes to maintain information for GrFN generation. The information gathered in the various passes includes, for example, the variables modified and used by each container, and the version, scope and GrFN identifier of each variable reference. 
+This pass traverses the CAST nodes and generates an annotated CAST version of the CAST. It does this by copying each CAST node to a corresponding `AnnCastNode` which has additional attributes (fields) that are used in later passes to maintain information for GrFN generation. The information gathered in the various passes includes, for example, the variables modified and used by each container, and the version, scope and GrFN identifier of each variable reference. 
 
-The specific attributes for each annotated cast node are shown in [Part 3](https://github.com/ml4ai/automates/wiki/Annotated-CAST-Part-3:-CAST-and-AnnCast-nodes). As an example, however, the code below shows the annotated cast class definition for an `AnnCastName` node:
+The specific attributes for each annotated cast node are shown in [Part 3](https://github.com/ml4ai/automates/wiki/Annotated-CAST-Part-3:-CAST-and-AnnCast-nodes). As an example, however, the code below shows the annotated CAST class definition for an `AnnCastName` node:
 
 ```python
 class AnnCastName(AnnCastNode):
@@ -70,7 +70,7 @@ class PipelineState:
         ...
 ```
 
-After traversing all of the CAST nodes and creating the Annotated cast versions of each node, the `cast_to_annotated.py` pass instantiates a `PipelineState` object with a reference to the new Annotated cast and returns this objec.
+After traversing all of the CAST nodes and creating the `AnnCast` versions of each node, the `cast_to_annotated.py` pass instantiates a `PipelineState` object with a reference to the new annotated CAST and returns this object.
 
 ## id_collapse_pass.py
 The GCC compiler maps all variable names to unique numerical identifiers, which is required to correctly disambiguate global and local variables that use the same name (i.e., a local variable `x` versus a global variable `x`). However, the ids generated are overly long, which complicates manual inspection and debugging. During this pass, we collapse the variable ids (stored in `AnnCastName` nodes as shown above) to numbers that start at zero and increase as needed.
