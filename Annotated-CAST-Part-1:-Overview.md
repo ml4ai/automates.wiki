@@ -70,8 +70,6 @@ The specific attributes needed for each type of container differ according to th
 
 Refer to [Part 3](https://github.com/ml4ai/automates/wiki/Annotated-CAST-Part-3:-CAST-and-AnnCast-nodes) for a detailed listing of the attributes of each container type.
 
-In addition to the information that will be populated in the attributes of the AnnCast nodes, there is also "global" state that is incrementally filled out during the passes. That state is held in the `PipelineState` object, a portion of which is shown below:
-
 After traversing all of the CAST nodes and creating the `AnnCastNode` versions of each node, the `cast_to_annotated.py` pass instantiates a `PipelineState` object with a reference to the new annotated CAST and returns this object.
 
 ## id_collapse_pass.py
