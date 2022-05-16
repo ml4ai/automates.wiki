@@ -39,6 +39,7 @@ The specific attributes for each annotated cast node are shown in [Part 3](https
 ```python
 class AnnCastName(AnnCastNode):
     def __init__(self, name, id, source_refs):
+        super().__init__(self)
         self.name = name
         self.id = id
         self.source_refs = source_refs
@@ -76,8 +77,41 @@ After traversing all of the CAST nodes and creating the `AnnCastNode` versions o
 The GCC compiler maps all variable names to unique numerical identifiers, which is required to correctly disambiguate global and local variables that use the same name (i.e., a local variable `x` versus a global variable `x`). However, the ids generated are overly long, which complicates manual inspection and debugging. During this pass, we collapse the variable ids (stored in `AnnCastName` nodes as shown above) to numbers that start at zero and increase as needed.
 
 This pass also collects and stores the following additional information needed in later passes:
-  - for each function, whether it returns a value
-  - for the module, determines the set of global variables
+  - determines the set of global variables in this module
+  - determines the set of function definitions in this module
+  - for each call, determines if the called function has a function definition (i.e., is not a library function)
+  - for each call to a function, determines its invocation index
+
+A function call's invocation index is used to differentiate multiple calls to the same function. The first invocation has index 0, then second invocation has index 1 and so on.
+ 
+As the nodes are visited, this pass populates two dictionaries:
+  - a mapping of calling scopes to `AnnCastCall` nodes
+     (stored locally and used only in this pass)
+  - a mapping of function `ID`s to `AnnCastFunctionDef` nodes
+     (stored in the PipelineState object)
+
+The `AnnCastCall` node has two attributes that are populated in this pass, one for the calling index and one to indicate that the function being called has a function definition:
+
+```python
+class AnnCastCall(AnnCastNode):
+    def __init__(self, func, arguments, source_refs):
+        super().__init__(self)
+        self.func: AnnCastName = func
+        self.arguments = arguments
+        self.source_refs = source_refs
+
+        # the index of this Call node over all invocations of this function
+        self.invocation_index: int
+        # keep track of whether the Call has an associated FunctionDef
+        self.has_func_def: bool = False
+        ...
+
+```
+When the `AnnCastCall` node is visited, we increment the index counter and also add the node to the local dictionary of calling scopes to `AnnCastCall` nodes. However when visiting the call node, we don't know yet whether the function being called has a function definition (i.e, is defined in this module). All nodes must be visited first to determine that.
+
+When an `AnnCastFunctionDef` is visited, it is added to the dictionary of `id`'s to `AnnCastFunctionDef` nodes, which is stored in the `PiplelineState` object.
+
+Once all the nodes have been visited, the dictionary of cached calling scopes to `AnnCastCall` nodes is processed and the attribute in the `AnnCastCall` nodes are set according to information in the `PiplelineState`'s dictionary of stored function definitions.
 
 ## container_scope_pass.py
 
