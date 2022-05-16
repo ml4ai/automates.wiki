@@ -16,7 +16,7 @@ There are currently seven passes in the CAST to GrFN pipleline, implemented in t
   - `to_grfn_pass.py`
 
 ## cast_to_annotated.py
-This pass traverses the CAST nodes and generates an annotated CAST version of the CAST. It does this by copying each CAST node to a corresponding `AnnCastNode` which has additional attributes (fields) that are used in later passes to maintain information for GrFN generation. The information gathered in the various passes includes, for example, the variables modified and used by each container, and the version, scope and GrFN identifier of each variable reference. 
+This pass traverses the CAST nodes and generates an annotated CAST version of the CAST. It does this by copying each CAST node to a corresponding `AnnCastNode` which has additional attributes (fields) that are used in later passes to maintain information for GrFN generation.
 
 In addition to the information that will be populated in the attributes of the annotated CAST nodes, there is also "global" state that is incrementally filled out during the passes. That state is held in the `PipelineState` object, a portion of which is shown below:
 
@@ -31,6 +31,8 @@ class PipelineState:
         self.fullid_to_grfn_id = {}
         ...
 ```
+
+The information gathered in the various passes is extensive and includes, for example, the version, scope and GrFN identifier of each variable reference, the variables modified and used by each container, and the GrFN variables used for the interfaces.
 
 The specific attributes for each annotated cast node are shown in [Part 3](https://github.com/ml4ai/automates/wiki/Annotated-CAST-Part-3:-CAST-and-AnnCast-nodes). As an example, however, the code below shows the annotated CAST class definition for an `AnnCastName` node:
 
