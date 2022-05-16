@@ -107,7 +107,7 @@ class AnnCastCall(AnnCastNode):
         ...
 
 ```
-When the `AnnCastCall` node is visited, we increment the index counter and also add the node to the local dictionary of calling scopes to `AnnCastCall` nodes. However when visiting the call node, we don't know yet whether the function being called has a function definition (i.e, is defined in this module). All nodes must be visited first to determine that.
+When the `AnnCastCall` node is visited, we increment the index counter and also add the node to the local dictionary of calling scopes to `AnnCastCall` nodes. However when visiting the call node, we don't know yet whether the function being called has a function definition (i.e., is defined in this module). All nodes must be visited first to determine that.
 
 When an `AnnCastFunctionDef` is visited, it is added to the dictionary of `id`'s to `AnnCastFunctionDef` nodes, which is stored in the `PiplelineState` object.
 
