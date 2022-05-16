@@ -3,9 +3,9 @@
 Note: 'pass' has a conventional use in language implementation and compilers to denote a pass across the data structure that infers additional properties based on existing properties, and adds those new properties in-place in the data structure or as part of new data structure.
 
 
-The Python script `cast_to_annotated.py` reads a JSON file that contains the CAST representation of a program and transforms it to annotated CAST. It then calls a series of additional passes that each augment the information in the annotated CAST nodes in preparation for the GrFN generation. The final pass uses the information in the annotated CAST to generate the GrFN json and the visual representation.
+The Python script `run_ann_cast_pipeline.py` reads a JSON file that contains the CAST representation of a program and transforms it to annotated CAST. It then calls a series of additional passes that each augment the information in the annotated CAST nodes in preparation for the GrFN generation. The final pass uses the information in the annotated CAST to generate the GrFN json and the visual representation.
 
-There are currently six passes in this process, implemented in the following `.py` files:
+There are currently seven passes in the CAST to GrFN pipleline, implemented in the following `.py` files:
 
   - `cast_to_annotated.py`
   - `id_collapse_pass.py`
@@ -16,6 +16,15 @@ There are currently six passes in this process, implemented in the following `.p
   - `to_grfn_pass.py`
 
 
+```
+class PipelineState:
+    def __init__(self, ann_nodes: typing.List, grfn2_2: bool):
+        self.GENERATE_GRFN_2_2 = grfn2_2
+        self.nodes = ann_nodes
+        ...
+
+
+```
 ## cast_to_annotated.py
 This pass traverses the CAST nodes and generates an annotated cast version of the CAST. It does this by copying each CAST node to a corresponding `AnnCastNode` which has additional attributes (fields) that are used in later passes to maintain information for GrFN generation. The information gathered in the various passes includes, for example, the variables modified and used by each container, and the version, scope and GrFN identifier of each variable reference. 
 
@@ -29,6 +38,8 @@ class AnnCastName(AnnCastNode):
         self.source_refs = source_refs
         # container_scope is used to aid GrFN generation
         self.con_scope = None
+        # the a string of the function scope this Name node is "living" in  
+        self.base_func_scopestr: str = ""
         # versions are bound to the scope of the variable
         self.version = None
         self.grfn_id = None
@@ -52,6 +63,24 @@ The specific attributes needed for each type of container differ according to th
   - dictionaries for each of the interfaces required by the container that map variable ids to their `fullid`s
 
 Refer to [Part 3](https://github.com/ml4ai/automates/wiki/Annotated-CAST-Part-3:-CAST-and-AnnCast-nodes) for a detailed listing of the attributes of each container type.
+
+In addition to the information that will be populated in the attributes of the AnnCast nodes, there is also "global" state that is incrementally filled out during the passes. That state is held in the `PipelineState` object, a portion of which is shown below:
+
+```
+class PipelineState:
+    def __init__(self, ann_nodes: typing.List, grfn2_2: bool):
+        self.GENERATE_GRFN_2_2 = grfn2_2
+        self.nodes = ann_nodes
+
+        self.func_con_scopestr_to_id = {}
+        # dict mapping container scope strings to their nodes
+        self.con_scopestr_to_node = {}
+        # dict mapping function IDs to their FunctionDef nodes.
+        self.func_id_to_def = {}
+        ...
+```
+
+After traversing all of the CAST nodes and creating the Annotated cast versions of each node, the `cast_to_annotated.py` pass instantiates a `PipelineState` object with a reference to the new Annotated cast and returns this objec.
 
 ## id_collapse_pass.py
 The GCC compiler maps all variable names to unique numerical identifiers, which is required to correctly disambiguate global and local variables that use the same name (i.e., a local variable `x` versus a global variable `x`). However, the ids generated are overly long, which complicates manual inspection and debugging. During this pass, we collapse the variable ids (stored in `AnnCastName` nodes as shown above) to numbers that start at zero and increase as needed.
