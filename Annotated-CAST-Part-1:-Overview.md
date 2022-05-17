@@ -248,6 +248,8 @@ To illustrate this, recall that the id_collapse pass determines the unique `id` 
 
 Note that each `AnnCastName` node is annotated with its variable name, scope, version and id.
 
+To accomplish this, we maintain a dictionary mapping each container scope to a dictionary of the highest variable version for each variable used in that container. When a container is visited, we initialize its dictionary of variable versions to 0 for all of the used variables in the container. When an `AnnCastName` node is visited, if it is on the LHS of an assignment, we increment the variable version for the variable in the corresponding dictionary of the container scope. The `AnnCastName` version attribute is set to that version. Otherwise, the `AnnCastName` node is on the LHS and is being accessed only and not modified. We use the version of the variable that is currently in the container scope's dictionary of variable versions and set the `AnnCastName` version attribute accordingly.
+
 ### Highest variable version within a container
 
 Once the container has been visited, we know the highest version of each variable used in the container (and also for each branch of an IF or LOOP container). In the example above, the highest version of `x` in the if expression is version 0, the highest version of `x` in the body is version 2, and the highest version of `x` in the else is 1. 
