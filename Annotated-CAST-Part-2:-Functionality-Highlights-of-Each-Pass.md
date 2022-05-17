@@ -17,26 +17,26 @@ Here we highlight the main functionality provided by each Annotated CAST pass.
 3.  Determine if an `AnnCastCall` node should be a GrFN 2.2 type Call, and if so, make a deep copy of its associated `AnnCastFunctionDef`.
 4.  Create `GrfnContainerSrcRef` for each container.  This is used to populate GrFN container metadata.
 
-### `VariableVersionPass`
+## `VariableVersionPass`
 1. Determine container scope dependent versions for each `AnnCastName` node, and create GrFN `VariableNode`s for modified variables.
 2. Populate container top and bottom interfaces.  For If and Loop containers, used variables are propagated through the top interface, and modified variables are propagated through the bottom interface.  For Calls and FunctionDefs arguments/parameters and used globals are propagated through the top interface, while modified globals and return value (if existent) is propagated through the bottom interface.
 3. For CAST coming from Python, dummy assignments are added at the top of functions so that variable propagation is in line with CAST coming from GCC.
 
-### `GrfnVarCreationPass`
+## `GrfnVarCreationPass`
 1. Creating GrFN variables for If and Loop interfaces.
 2. Creating GrFN variables for any `AnnCastName` nodes which don't already have a GrFN variable associated with them.
 3. Aliasing versions for variables across container scopes.  For example, for an If or Loop container the `INIT_VERSION` of a variable entering the body is the aliased to the highest version of that variable appearing in the If/Loop conditional expression.  This aliasing ensures that linking GrFN variables "locally" within container scopes will produce correct adjacencies.
 4. Creating and setting up If and Loop GrFN Condition node and If GrFN Decision node.
 
-### `GrfnAssignmentPass`
+## `GrfnAssignmentPass`
 1. Create GrFN `LITERAL` or `ASSIGN` `LambdaNodes` for all explicit/from source assignments.
 2. Create GrFN `LITERAL` or `ASSIGN` `LambdaNodes` for function arguments and function return values.
 
-### `LambdaExpressionPass`
+## `LambdaExpressionPass`
 1. Populate `expr_str` attribute of all `AnnCast` nodes.
 2. Combine node `expr_str`'s to generate lambda expressions for each `LambdaNode`including interfaces, assignments, conditions, and decisions
 
-### `ToGrfnPass`
+## `ToGrfnPass`
 1. Build `GroundedFunctionNetwork` graph including 
   - creating `LambdaNode`'s for each interface, decision, and condition
   - creating `HyperEdges` between GrFN `VariableNode`'s and `LambdaNode`s
