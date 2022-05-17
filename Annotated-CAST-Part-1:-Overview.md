@@ -18,17 +18,17 @@ There are currently seven passes in the CAST to GrFN pipleline, implemented in t
 ## cast_to_annotated.py
 This pass traverses the CAST nodes and generates an annotated CAST version of the CAST. It does this by copying each CAST node to a corresponding `AnnCastNode` which has additional attributes (fields) that are used in later passes to maintain information for GrFN generation.
 
-In addition to the information that will be populated in the attributes of the annotated CAST nodes, there is also "global" state that is incrementally filled out during the passes. That state is held in the `PipelineState` object, a portion of which is shown below:
+In addition to the information that will be populated in the attributes of the annotated CAST nodes, there is also "global" state that is incrementally filled out during the passes. The `PipelineState` class defines the attributes used to hold the global pipeline state. A portion of the class is shown below:
 
 ```
 class PipelineState:
     def __init__(self, ann_nodes: typing.List, grfn2_2: bool):
         self.GENERATE_GRFN_2_2 = grfn2_2
         self.nodes = ann_nodes
-        self.grfn_id_to_grfn_var = {}
         # the fullid of a AnnCastName node is a string which includes its
         # variable name, numerical id, version, and scope
         self.fullid_to_grfn_id = {}
+        self.grfn_id_to_grfn_var = {}
         ...
 ```
 
@@ -60,7 +60,7 @@ Ultimately, each reference to a variable represented by an `AnnCastName` node is
         self.grfn_id_to_grfn_var = {}
 ```
 
-The annotated cast for a node representing a container must maintain extensive information for GrFN generation. There are containers for if statements, loops, and function definitions. We will refer to these container types respectively as IF, LOOP, and FUNCTION_DEF containers. In the annotated CAST, the respective node types are `AnnCastModelIf`, `AnnCastLoop`, and `AnnCastFunctionDef`.
+The annotated CAST for a node representing a container must maintain extensive information for GrFN generation. There are containers for if statements, loops, and function definitions. We will refer to these container types respectively as IF, LOOP, and FUNCTION_DEF containers. In the annotated CAST, the respective node types are `AnnCastModelIf`, `AnnCastLoop`, and `AnnCastFunctionDef`.
 
 The specific attributes needed for each type of container differ according to the semantics of container, however, some of the common attributes are the following:
   - the modified, accessed, and used variables
@@ -81,7 +81,7 @@ This pass also collects and stores the following additional information needed i
   - for each call, determines if the called function has a function definition (i.e., is not a library function)
   - for each call to a function, determines its invocation index
 
-A function call's invocation index is used to differentiate multiple calls to the same function. The first invocation has index 0, then second invocation has index 1 and so on.
+A function call's invocation index is used to differentiate multiple calls to the same function. The first invocation has index 0, the second invocation has index 1, and so on.
  
 As the nodes are visited, this pass populates two dictionaries:
   - a mapping of calling scopes to `AnnCastCall` nodes
