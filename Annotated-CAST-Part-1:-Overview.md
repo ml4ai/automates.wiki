@@ -168,7 +168,7 @@ This pass determines the variables that are accessed, modified, or used by each 
         self.used_vars: typing.Dict[int, str]
 ```
 
-For this pass, the visitor methods take arguments for the current scope and also the base function scope that the variable occurs in. This is necessary in order to correctly propagate information about variable usage through the scopes. For example, consider the function in the code snippet below:
+For this pass, the visitor methods take arguments for the current scope and also the scope of the function that is currently being processed. This is necessary in order to correctly propagate information about variable usage through the scopes. For example, consider the function in the code snippet below:
 
 ```c
 int g = 100;
