@@ -5,7 +5,7 @@ Here we highlight the main functionality provided by each Annotated CAST pass.
 ## `IdCollapsePass`
 1. Collapses ids of `AnnCastName` nodes stating with zero.  This is mainly necessary for CAST generated on the GCC side, since GCC assigns random ids (read as multiple digit ids) to identifiers.
 2. Determines which `AnnCastName` nodes are global variables.  We say that an `AnnCastName` is global if it is used at the module scope.  If a name node is used at the module scope, we add it to `PipelineState`'s `module_node.used_vars` dict.  This dict is used by `PipelineState`'s methods `is_global_var()` and `all_globals_dict()`.
-3. Determines if a `AnnCastCall` node has an associated `AnnCastFunctionDef`, and determines the `invocation_index` of the Call node.  
+3. Determines if an `AnnCastCall` node has an associated `AnnCastFunctionDef`, and determines the `invocation_index` of the Call node.  
 
 ## `ContainerScopePass` 
 1. Stores the container scope for each `AnnCastName` node.
