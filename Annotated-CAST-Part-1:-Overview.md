@@ -108,8 +108,11 @@ class AnnCastCall(AnnCastNode):
 ```
 When the `AnnCastCall` node is visited, we increment the index counter and also add the node to the local dictionary of calling scopes to `AnnCastCall` nodes. However when visiting the call node, we don't know yet whether the function being called has a function definition (i.e., is defined in this module). All nodes must be visited first to determine that.
 
-When an `AnnCastFunctionDef` is visited, it is added to the dictionary of `id`'s to `AnnCastFunctionDef` nodes, which is stored in the `PiplelineState` object.
-
+When an `AnnCastFunctionDef` is visited, it is added to the dictionary of `id`'s to `AnnCastFunctionDef` nodes, which is stored in the following attribute of the `PiplelineState` object:
+```python
+        # dict mapping function IDs to their FunctionDef nodes.
+        self.func_id_to_def = {}
+```
 Once all the nodes have been visited, the dictionary of cached calling scopes to `AnnCastCall` nodes is processed and the attribute in the `AnnCastCall` nodes are set according to information in the `PiplelineState`'s dictionary of stored function definitions.
 
 ## container_scope_pass.py
