@@ -119,7 +119,7 @@ Once all the nodes have been visited, the dictionary of cached calling scopes to
 
 This pass traverses the annotated CAST to determine scoping information for all variables and containers. In addition, for each container, it keeps track of which variables are modified or accessed within the container and stores that in the container attributes accordingly.
 
-###Scoping
+### Scoping
 As mentioned, we distinguish each instance of a variable reference with its `fullid`, which consists of the variable name and its numerical id, version, and scope. The scoping information created for FUNCTION-DEF containers follows the scoping rules of the source language. For example, all functions in C are contained in the top-level namespace which we call `module`. The scopes for `x` and `y` in the snippet below are shown in the comments:
 
 ```c
@@ -151,7 +151,7 @@ For example, in an `if` statement, a variable can occur in the if expression, th
 ```
 We perform a similar refinement of scopes for loops.
 
-###Modified and accessed variables
+### Modified and accessed variables
 This pass determines the variables that are accessed, modified, or used by each container. For each container type, the corresponding AnnCastNode has attributes to store this information as well as the scope information for the container itself. Those attributes are shown below:
 
 ```python
