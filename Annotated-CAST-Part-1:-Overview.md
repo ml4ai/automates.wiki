@@ -302,7 +302,7 @@ Specifically, this pass will
   - create GrFN variables nodes for all remaining variables
   - create the GrFN variables for the conditionals
   - record which GrFN variables are used at container interfaces, container decision nodes, and container conditional nodes
-  - alias
+  - alias variables across container scopes
 
 The remaining GrFN nodes for the interfaces, decisions, and conditions will be created in a later passes.
 
