@@ -169,7 +169,7 @@ int func(int x){
    ...
 ```
 
-When the variable `g` or `z` is visited, we need to propagate this information back to the scope of the enclosing if scope and the enclosing base function scope. For local variables, we can stop propagation at the base function level. However, for globals, we need to propagate that information to the enclosing scope. (TODO: First introduce the containers and the data that it maintained for them.)
+When the variable `g` or `z` is visited, we need to propagate this information back to the scope of the enclosing if container and the enclosing base function container. For local variables, we can stop propagation at the base function level. However, for globals, we need to propagate that information to the containers of the enclosing scope. (A Python example would be better.)
 
 
 In order to determine if a variable is accessed or modified, during the traversal we keep track of whether the current node is on the RHS or LHS of an assignment. The traversal also 
