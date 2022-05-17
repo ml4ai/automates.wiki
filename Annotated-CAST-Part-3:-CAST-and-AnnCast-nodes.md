@@ -91,32 +91,107 @@ For every CAST node `NodeName` there is an associatd Annotated CAST node called 
 
 The Annotated CAST node classes are defined in [`automates/program_analysis/CAST2GrFN/visitors/annotated_cast.py`](https://github.com/ml4ai/automates/blob/jobagy/annotated-cast/automates/program_analysis/CAST2GrFN/visitors/annotated_cast.py)
 
+    
+    AnnCastAssignment:
+      - grfn_assignment: GrfnAssignment
+
+    AnnCastAttribute:
+      
+    AnnCastBinaryOp:
+      
+    AnnCastBoolean:
 
     AnnCastCall: 
     **TODO:** update if any removed
+
+      # index of this Call node over all invocations of this function
+      - invocation_index: int
+  
       # dicts mapping a Name id to its fullid
       - top_interface_in: Dict[var_id, fullid]
       - top_interface_out: Dict[var_id, fullid]
       - bot_interface_in: Dict[var_id, fullid]
       - bot_interface_out: Dict[var_id, fullid]
 
+      # dicts mapping Name id to Name string
+      - top_interface_vars: Dict[var_id, str]
+      - bot_interface_vars: Dict[var_id, str]
+
+      # GrFN lambda expressions
+      - top_interface_lambda: str
+      - bot_interface_lambda: str
+
+      # maps Name id to fullid
+      - globals_accessed_before_mod: Dict[var_id,fullid]
+      - used_globals:                Dict[var_id,fullid]
+
+      # maps Name id to fullid
+      - in_ret_val:  Dict[var_id,fullid]
+      - out_ret_val: Dict[var_id,fullid]
+
+      # Determines if this is a GrFN 2.2 call
+      # The associated FunctionDef is copied to make a GrFN 2.2 container
+      # if this flag is True
+      - is_grfn_2_2: bool
+
+      # copied function def used for GrFN 2.2
+      - func_def_copy: typing.Optional[AnnCastFunctionDef]  
+
+      # Maps argument index to created argument fullid
+      - arg_index_to_fullid:   Dict[,]
+      - param_index_to_fullid: Dict[,]
+
+      # Maps positional index to GrfnAssignment
+      # GrfnAssignment stores ASSIGN/LITERAL node, its inputs, and its outputs
+      - arg_assignments:       Dict[int, GrfnAssignment]
+ 
+      # Metadata attributes
+      - grfn_con_src_ref: GrfnContainerSrcRef
+ 
+    AnnCastDict:
+
+    AnnCastExpr:
+
     AnnCastFunctionDef: 
       # for bot_interface_in
-      - ret_val: 
-      - modified_globals: 
-      - modified_vars: Dict[var_id, var_name]
-      - accessed_vars: Dict[var_id, var_name]
-      - used_vars: Dict[var_id, str]
+
       - con_scope: List
-    
-    **TODO:** update if any removed
+      - has_ret_val: bool
+
+      - in_ret_val: Dict[var_id, fullid]
+      - out_ret_val: Dict[var_id, fullid]
+   
+      - modified_vars: Dict[var_id, var_name]   # TODO: var_id = Ints?? var_name = strings?
+      - vars_accessed_before_mod: Dict[var_id, var_name]
+      - used_vars: Dict[var_id, var_id]
+
+      - top_interface_vars: Dict[int, str] 
+      - bot_interface_vars: Dict[int, str]  
+
+      - globals_accessed_before_mod: Dict
+      - used_globals:                Dict
+
+      - modified_globals: Dict
+
+      - arg_index_to_fullid: Dict[int, fullid]
+      - param_index_to_fullid: Dict[int, fullid]
+
       # dicts mapping a Name id to its fullid
-      - top_interface_in: Dict[var_id, fullid]
-      - top_interface_out: Dict[var_id, fullid]
-      - bot_interface_in: Dict[var_id, fullid]
-      - bot_interface_out: Dict[var_id, fullid]
-    
-      # dict mapping Name id to highest version at end of "block"
+      - top_interface_in: Dict[var_id,fullid]
+      - top_interface_out: Dict[var_id,fullid]
+      - bot_interface_in: Dict[var_id,fullid]
+      - bot_interface_out: Dict[var_id,fullid]
+
+      - top_interface_lambda: str
+      - bot_interface_lambda: str
+
+      # dict mapping Name id to highest version at end of "block"     
+      - body_highest_var_vers: Dict[,]
+     
+      - grfn_con_src_ref: GrfnContainerSrcRef
+
+      - dummy_grfn_assignments: List    
+      
       - body_highest_var_vers = Dict[var_id, version]
     
     AnnCastLoop(AnnCastNode):
