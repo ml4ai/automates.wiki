@@ -299,9 +299,10 @@ The annotated cast node for the IF container is populated with the `fullids` of 
 The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. In this pass, we will complete the creation of all of the nodes that represent GrFN variables. In the IF container shown above, the variables nodes are all the circles (or ovals) outlined in red.
 
 Specifically, this pass will
-create the GrFN variables nodes
-create the GrFN variables for the conditionals
-record which GrFN variables are used at container interfaces, container decision nodes, and container conditional nodes
+  - create GrFN variables nodes for all remaining variables
+  - create the GrFN variables for the conditionals
+  - record which GrFN variables are used at container interfaces, container decision nodes, and container conditional nodes
+  - alias
 
 The remaining GrFN nodes for the interfaces, decisions, and conditions will be created in a later passes.
 
