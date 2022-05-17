@@ -194,7 +194,7 @@ It is not known that variable `g` is modified until we visit that node. At that 
 In order to determine if a variable is accessed or modified, during the traversal we keep track of whether the current node is on the RHS or LHS of an assignment. In the example above, in the inner `if`, variables `y` and `x` are on the RHS only and consequently will be added to the accessed variables attribute of the container. Variables `g` and `z` are on the RHS and will be added to the modified variables attribute of the inner IF container. 
 
 ### A note on implementation details
-For ease of access, this pass records the modified, accessed before modified, and used variables for each container in a separate data structure called `ContainerData`. 
+For ease of access, this pass records the modified, accessed before modified, and used variables for each container in a separate data structure called `ContainerData`. The class definition is shown below:
 
 ```python
 class ContainerData:
@@ -208,7 +208,7 @@ class ContainerData:
         self.used_vars = {}
 
 ```
-As the nodes are visited, any new containers are added to 1) a dictionary that maps container scope strings to ContainerData, and 2) a dictionary that maps container scope strings to container nodes. After visiting all nodes and collecting the variable usage information for all containers, the information in the dictionaries is written to the attributes of the container nodes.
+As the nodes are visited, any new containers are added to 1) a dictionary that maps container scope strings to `ContainerData`, and 2) a dictionary that maps container scope strings to container nodes. After visiting all nodes and collecting the variable usage information for all containers, the information in the dictionaries is written to the attributes of the container nodes.
 
 ## variable_version_pass.py
 
