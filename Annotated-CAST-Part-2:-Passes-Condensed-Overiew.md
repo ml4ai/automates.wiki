@@ -24,3 +24,11 @@ Three main purposes:
 3. For CAST coming from Python, dummy assignments are added at the top of functions so that variable propagation is in line with CAST coming from GCC.
 
 ### `GrfnVarCreationPass`
+Four main purposes:
+1. Creating GrFN variables for If and Loop interfaces.
+2. Creating GrFN variables for any `AnnCastName` nodes which don't already have a GrFN variable associated with them.
+3. Aliasing versions for variables across container scopes.  For example, for an If or Loop container the `INIT_VERSION` of a variable entering the body is the aliased to the highest version of that variable appearing in the If/Loop conditional expression.  This aliasing ensures that linking GrFN variables "locally" within container scopes will produce correct adjacencies.
+4. Creating and setting up If and Loop GrFN Condition node and If GrFN Decision node.
+
+### `GrfnAssignmentPass`
+
