@@ -22,3 +22,5 @@ Three main purposes:
 1. Determine container scope dependent versions for each `AnnCastName` node, and create GrFN `VariableNode`s for modified variables.
 2. Populate container top and bottom interfaces.  For If and Loop containers, used variables are propagated through the top interface, and modified variables are propagated through the bottom interface.  For Calls and FunctionDefs arguments/parameters and used globals are propagated through the top interface, while modified globals and return value (if existent) is propagated through the bottom interface.
 3. For CAST coming from Python, dummy assignments are added at the top of functions so that variable propagation is in line with CAST coming from GCC.
+
+### `GrfnVarCreationPass`
