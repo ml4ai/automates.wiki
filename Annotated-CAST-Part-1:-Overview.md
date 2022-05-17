@@ -274,18 +274,18 @@ For the top interface of the IF container the inputs will be the current highest
 
 In this case, we can see from the annotated CAST that the current highest versions of `x` and `y` coming in to the if are `x.2.2.module.main_id0` and `y` is `y.1.2.module.main_id0` respectively. The interface will have the following input and output variables:
 
-inputs: `x.2.2.module.main_id0`, `y.1.2.module.main_id0`
-outputs: `x.2.0.module.main_id0.if0`, `y.1.0.module.main_id0.if0`
+  - inputs: `x.2.2.module.main_id0`, `y.1.2.module.main_id0`
+  - outputs: `x.2.0.module.main_id0.if0`, `y.1.0.module.main_id0.if0`
 
 The outputs of the top IF interface will propagate to the if conditional expression, the if body, and the else body. 
 
 For a decision node of an IF container, the inputs will be the highest versions of each variable along the each possible execution path. The outputs will be version 1 of those variables, with the scope of the IF container. For example, for the decision node in the IF container example above, the inputs are the two possible versions of `x` of the execution paths:
 
-`inputs: x.2.2.module.main.if0.if-body, x.2.1.module.main.if0.else-body `
+  - `inputs: x.2.2.module.main.if0.if-body, x.2.1.module.main.if0.else-body `
 
 For the outcome of the decision, the convention is that it will always be version 1, and will have the scope of the IF container. 
 
-`output: x.2.1.module.main.if0`
+  - `output: x.2.1.module.main.if0`
 
 The annotated cast node for the IF container is populated with the `fullids` of all incoming and outgoing variables for each of its primitive `boxes`. For this example, the annotated CAST is shown here:(TODO-move this since the interfaces are not fully built out until the next pass)
 
@@ -304,7 +304,7 @@ Specifically, this pass will
   - record which GrFN variables are used at container interfaces, container decision nodes, and container conditional nodes
   - alias variables across container scopes
 
-The remaining GrFN nodes for the interfaces, decisions, and conditions will be created in a later passes.
+The remaining GrFN nodes for the interfaces, decisions, and conditions will be created in later passes.
 
 A GrFN variable is called a `VariableNode` and consists of the following:
   - `VariableIdentifier`:
@@ -323,5 +323,4 @@ This pass creates the lambda expressions that are used to represent computations
 ## to_grfn_pass.py
 This pass uses the GrFN variables created previously to create a NetworkX graph. All of the GrFN variables are added as nodes to a NetworkX directed graph. The annotated CAST is then traversed in order to create the additional nodes needed for containers (i.e., interfaces, decisions, and conditions) and for assignments. The information stored at each annotated CAST node of a container or assignment is used to add the necessary edges to the directed graph. 
 
-(Thought: perhaps we could start with a list the components of the GrFN graph (interface, decision, assignment, etc.) and then describe the mapping from language construct to its GrFn components (i.e., if statement to the GrFN components use to represent it.)
 
