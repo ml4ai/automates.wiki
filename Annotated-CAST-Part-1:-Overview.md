@@ -52,13 +52,12 @@ class AnnCastName(AnnCastNode):
         self.grfn_id = None
 ```
 
-Ultimately, each reference to a variable represented by an `AnnCastName` node is disambiguated by its variable name, numerical id, version, and scope. We call this the `fullid` of the variable and track the `fullid`s in the following two attributes of the  `PipelineState` object:
-
+Ultimately, each reference to a variable represented by an `AnnCastName` node is disambiguated by its variable name, numerical id, version, and scope, which we call the `fullid` of the variable. The `fullid`s are used to track the GrFN variables as they are created during the various passes. The following two attributes of the `PipelineState` object are dictionaries used for this purpose:
 ```python
-        self.grfn_id_to_grfn_var = {}
-        # the fullid of a AnnCastName node is a string which includes its
-        # variable name, numerical id, version, and scope
+        # a map of fullid's to GrFN id's
         self.fullid_to_grfn_id = {}
+        # a map of GrFN id's to GrFN variables
+        self.grfn_id_to_grfn_var = {}
 ```
 
 The annotated cast for a node representing a container must maintain extensive information for GrFN generation. There are containers for if statements, loops, and function definitions. We will refer to these container types respectively as IF, LOOP, and FUNCTION_DEF containers. In the annotated CAST, the respective node types are `AnnCastModelIf`, `AnnCastLoop`, and `AnnCastFunctionDef`.
