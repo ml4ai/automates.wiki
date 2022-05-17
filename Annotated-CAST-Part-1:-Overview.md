@@ -119,6 +119,7 @@ Once all the nodes have been visited, the dictionary of cached calling scopes to
 
 This pass traverses the annotated CAST to determine scoping information for all variables and containers. In addition, for each container, it keeps track of which variables are modified or accessed within the container and stores that in the container attributes accordingly.
 
+###Scoping
 As mentioned, we distinguish each instance of a variable reference with its `fullid`, which consists of the variable name and its numerical id, version, and scope. The scoping information created for FUNCTION-DEF containers follows the scoping rules of the source language. For example, all functions in C are contained in the top-level namespace which we call `module`. The scopes for `x` and `y` in the snippet below are shown in the comments:
 
 ```c
@@ -150,6 +151,23 @@ For example, in an `if` statement, a variable can occur in the if expression, th
 ```
 We perform a similar refinement of scopes for loops.
 
+###Modified and accessed variables
+This pass determines the variables that are accessed, modified, or used by each container. For each container type, the corresponding AnnCastNode has attributes to store this information as well as the scope information for the container itself. Those attributes are shown below:
+
+```python
+
+        # container scope
+        self.con_scope: typing.List
+        # function scope that this container node is contained in   
+        self.base_func_scopestr: str = ""
+
+        # dicts mapping a Name id to string name
+        # used for container interfaces
+        self.modified_vars: typing.Dict[int, str]
+        self.vars_accessed_before_mod: typing.Dict[int, str]
+        self.used_vars: typing.Dict[int, str]
+```
+
 For this pass, the visitor methods take arguments for the current scope and also the base function scope that the variable occurs in. This is necessary in order to correctly propagate information about variable usage through the scopes. For example, consider the function in the code snippet below:
 
 ```c
@@ -171,10 +189,9 @@ int func(int x){
    ...
 ```
 
-When the variable `g` or `z` is visited, we need to propagate this information back to the scope of the enclosing if container and the enclosing base function container. For local variables, we can stop propagation at the base function level. However, for globals, we need to propagate that information to the containers of the enclosing scope. (A Python example would be better.)
+It is not known that variable `g` is modified until we visit that node. At that point, the scope for `g` is `module.func.if0.if-body.if0.if-body`. We will update the modified variables attribute of the inner if container, we need to propagate this information back to the enclosing if container and the enclosing base function container. The variable `z` will be added to the modified variables attributes of those containers. For local variables, we can stop propagation at the base function level. However, since `z` is global, we need to propagate that information to the containers of all enclosing scopes, in this case, the container for the module. 
 
-
-In order to determine if a variable is accessed or modified, during the traversal we keep track of whether the current node is on the RHS or LHS of an assignment. The traversal also 
+In order to determine if a variable is accessed or modified, during the traversal we keep track of whether the current node is on the RHS or LHS of an assignment. In the example above, in the inner `if`, variables `y` and `x` are on the RHS only and consequently will be added to the accessed variables attribute of the container. Variables `g` and `z` are on the RHS and will be added to the modified variables attribute of the container.
 
 ## variable_version_pass.py
 
