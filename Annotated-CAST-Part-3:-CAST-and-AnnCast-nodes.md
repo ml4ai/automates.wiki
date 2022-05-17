@@ -194,38 +194,73 @@ The Annotated CAST node classes are defined in [`automates/program_analysis/CAST
       
       - body_highest_var_vers = Dict[var_id, version]
     
-    AnnCastLoop(AnnCastNode):
-      # dicts mapping a Name id to its string name
-      - modified_vars: Dict[var_id, var_name]
-      - accessed_vars: Dict[var_id, var_name]
-      - used_vars: Dict[var_id, str]
+    AnnCastLoop:
+      # Loop container scope
       - con_scope: List
-    
+   
+      # Function scopestring 
+      - base_func_scopestr: str
+
+      # dicts mapping a Name id to its string name
+      # used for container interfaces
+      - modified_vars: Dict[var_id, var_name]       
+      - vars_accessed_before_mod: Dict[var_id, var_name]
+      - used_vars: Dict[var_id, str]
+      - top_interface_vars: Dict[var_id, str]
+      - top_interface_updated_vars: Dict[var_id, str]
+      - bot_interface_vars: Dict[var_id, str]      
+
       # dicts mapping Name id to highest version at end of "block"
       - expr_highest_var_vers: Dict[var_id, version]
       - body_highest_var_vers: Dict[var_id, version]
-    
+
+      # dicts mapping a Name id to variable string name
+      # for variables used in the Loop expr
+      - expr_vars_accessed_before_mod: Dict[var_id, str]
+      - expr_modified_vars: Dict[var_id, str]
+      - expr_used_vars: Dict[var_id, str]
+
       # dicts mapping a Name id to its fullid
-      - top_interface_in: Dict[var_id, fullid]
+      # initial versions for the top interface come from enclosing scope
+      # updated versions for the top interface are versions 
+      # at the bottom of the loop after one or more executions of the loop
+      - top_interface_initial: Dict[var_id, fullid]
+      - top_interface_updated: Dict[var_id, fullid]
       - top_interface_out: Dict[var_id, fullid]
       - bot_interface_in: Dict[var_id, fullid]
       - bot_interface_out: Dict[var_id, fullid]
       - condition_in: Dict[var_id, fullid]
       - condition_out: Dict[var_id, fullid]
-      - decision_in: Dict[var_id, fullid]
-      - decision_out: Dict[var_id, fullid]
-      - exit: Dict[var_id, fullid]
-    
+ 
+      # GrFN VariableNode for the condition node
+      - condition_var = None
+
+      # GrFN lambda expressions
+      - top_interface_lambda: str
+      - bot_interface_lambda: str
+      - condition_lambda: str
+      # metadata attributes
+      - grfn_con_src_ref: GrfnContainerSrcRef
+
+    AnnCastModelBreak:
+    AnnCastModelContinue:  
+      
     AnnCastModelIf:
+      # Container scope
+      - con_scope: List
+      # Function scope string this ModelIf node is "living" in
+      - base_func_scopestr: str
+ 
       # dicts mapping a Name id to its string name
       - modified_vars: Dict[var_id, var_name]
-      - accessed_vars: Dict[var_id, var_name]
-      - used_vars: Dict[var_id, str]
-      - con_scope: List
-
+      - vars_accessed_before_mod: Dict[var_id, var_name]
+      - used_vars: Dict[var_id, var_name]
+      - top_interface_vars: Dict[var_id, var_name]
+      - bot_interface_vars: Dict[var_id, var_name]
+      
       # dicts mapping a Name id to variable string name
       # for variables used in the if expr
-      - expr_accessed_vars: Dict[var_id, var_name]
+      - expr_vars_accessed_before_mod: Dict[var_id, var_name]
       - expr_modified_vars: Dict[var_id, var_name]
       - expr_used_vars: Dict[var_id, var_name]
 
@@ -244,9 +279,54 @@ The Annotated CAST node classes are defined in [`automates/program_analysis/CAST
       - decision_in: Dict[var_id, fullid]
       - decision_out: Dict[var_id, fullid]
     
+      # GrFN VariableNode for the condition node
+      - condition_var: None 
+
+      # GrFN lambda expressions
+      - top_interface_lambda: str
+      - bot_interface_lambda: str
+      - condition_lambda: str
+      - decision_lambda: str
+
+      # metadata attributes
+      - grfn_con_src_ref: GrfnContainerSrcRef
+     
+
+    AnnCastModelReturn:
+      # Cache the FunctionDef node this return statement lies in
+      - owning_func_def: Optional[AnnCastFunctionDef] 
+      # Store GrfnAssignment for use in GrFN generation
+      - grfn_assignment: Optional[GrfnAssignment]
+
+    AnnCastModule: 
+      - modified_vars: Dict[int, str]
+      - vars_accessed_before_mod: Dict[int,str]
+      - used_vars: Dict[int,str]
+      - con_scope: List
+    
+      - grfn_con_src_ref: GrfnContainerSrcRef
+
     AnnCastName:
       # container_scope is used to aid GrFN generation
-      self.con_scope: List[str]
-      # versions are bound to the cope of the variable
-      self.version: int
-      self.grfn_id: grfn_var_id
+      - self.con_scope: List[str]
+
+      # Function scopestr this Name node is "living" in
+      - base_func_scopestr: str
+
+      # versions are bound to the scope of the variable
+      - self.version: int
+      - self.grfn_id: grfn_var_id
+
+    AnnCastNumber:
+       
+    AnnCastSet:
+    AnnCastString:
+    AnnCastSubscript:
+    AnnCastTuple:
+    AnnCastUnaryOp:
+    AnnCastVar: 
+
+
+
+
+
