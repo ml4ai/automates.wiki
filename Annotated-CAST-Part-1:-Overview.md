@@ -287,7 +287,7 @@ For the outcome of the decision, the convention is that it will always be versio
 
 `output: x.2.1.module.main.if0`
 
-The annotated cast node for the IF container is populated with the `fullids` of all incoming and outgoing variables for each of its primitive `boxes`. For this example, the annotated CAST is shown here:
+The annotated cast node for the IF container is populated with the `fullids` of all incoming and outgoing variables for each of its primitive `boxes`. For this example, the annotated CAST is shown here:(TODO-move this since the interfaces are not fully built out until the next pass)
 
 <img width="1035" alt="ex_AnnCAST-interfaces" src="https://user-images.githubusercontent.com/34658942/161175408-e0d7f1b4-fe7a-4ee2-bb34-903e780ab97a.png">
 
@@ -296,7 +296,9 @@ The annotated cast node for the IF container is populated with the `fullids` of 
 
 ## grfn_var_creation_pass.py
 
-In order to create the GrFN, we must 
+The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. In this pass, we create the variables nodes that appear in the GrFN
+
+This pass the end of this pass creates the GrFN that will be used in the GrFN. We will also have made note of what `VariableNode`s are used at container interfaces, container decision nodes, and container conditional nodes.
 
 (TODO: Provide an intro to this section.)
 
@@ -318,7 +320,7 @@ We also want to start on what `VariableNode`s will be on each side of an interfa
 This pass creates the lambda expressions that are used to represent computations in the source code and also those lambda expressions that are required to implement the control flow paths of execution.
 
 ## to_grfn_pass.py
-This pass uses the GrFN variables created previously to create a NetworkX graph. All of the GrFN variables are added as nodes to a NetworkX directed graph. The annotated cast is then traversed in order to create the additional nodes needed for containers (i.e., interfaces, decisions, and conditions) and for assignments. The information stored at each annotated cast node of a container or assignment is used to add the necessary edges to the directed graph. 
+This pass uses the GrFN variables created previously to create a NetworkX graph. All of the GrFN variables are added as nodes to a NetworkX directed graph. The annotated CAST is then traversed in order to create the additional nodes needed for containers (i.e., interfaces, decisions, and conditions) and for assignments. The information stored at each annotated CAST node of a container or assignment is used to add the necessary edges to the directed graph. 
 
 (Thought: perhaps we could start with a list the components of the GrFN graph (interface, decision, assignment, etc.) and then describe the mapping from language construct to its GrFn components (i.e., if statement to the GrFN components use to represent it.)
 
