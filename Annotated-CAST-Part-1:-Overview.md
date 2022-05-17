@@ -296,13 +296,16 @@ The annotated cast node for the IF container is populated with the `fullids` of 
 
 ## grfn_var_creation_pass.py
 
-The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. In this pass, we create the variables nodes that appear in the GrFN
+The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. In this pass, we will complete the creation of all of the nodes that represent GrFN variables. In the IF container shown above, the variables nodes are all the circles (or ovals) outlined in red.
 
-This pass the end of this pass creates the GrFN that will be used in the GrFN. We will also have made note of what `VariableNode`s are used at container interfaces, container decision nodes, and container conditional nodes.
+Specifically, this pass will
+create the GrFN variables nodes
+create the GrFN variables for the conditionals
+record which GrFN variables are used at container interfaces, container decision nodes, and container conditional nodes
 
-(TODO: Provide an intro to this section.)
+The remaining GrFN nodes for the interfaces, decisions, and conditions will be created in a later passes.
 
-To make a GrFN `VariableNode`, we need
+A GrFN variable is called a `VariableNode` and consists of the following:
   - `VariableIdentifier`:
     - `namespace`: `str`
     - `scope`: `str`
@@ -310,11 +313,8 @@ To make a GrFN `VariableNode`, we need
     - `index`: `int` (which is the version attribute in `AnnCastName` nodes)
     - `metadata`: `List[TypedMetadata]` (for now just an empty list)
   
-In Loop and Conditional containers, we will need to store the same GrFN `VariableNodes` at different `AnnCastName` nodes.  For example, the version 0 of a variable in the If scope should be used for version 0 of ifbody and elsebody scope.
+(Note: In Loop and Conditional containers, we will need to store the same GrFN `VariableNodes` at different `AnnCastName` nodes.  For example, the version 0 of a variable in the If scope should be used for version 0 of ifbody and elsebody scope. We also want to start on what `VariableNode`s will be on each side of an interface or decision node, and  create the conditional `VariableNode`s.)
 
-We also want to start on what `VariableNode`s will be on each side of an interface or decision node, and  create the conditional `VariableNode`s.
-
-**Goal:** At the end of this pass, we will have created all `VariableNode`s that will be used in the GrFN. We will also have made note of what `VariableNode`s are used at container interfaces, container decision nodes, and container conditional nodes.
 
 ## lambda_expression_pass.py
 This pass creates the lambda expressions that are used to represent computations in the source code and also those lambda expressions that are required to implement the control flow paths of execution.
