@@ -1,4 +1,4 @@
-# Annotated CAST Passes Details
+# Annotated CAST: Functionality Highlights of Each Pass
 
 ## Prototype for new Annotated Cast pass:
 
