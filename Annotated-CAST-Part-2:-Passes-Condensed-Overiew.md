@@ -31,4 +31,12 @@ Four main purposes:
 4. Creating and setting up If and Loop GrFN Condition node and If GrFN Decision node.
 
 ### `GrfnAssignmentPass`
+Two main purposes:
+1. Create GrFN `LITERAL` or `ASSIGN` `LambdaNodes` for all explicit/from source assignments.
+2. Create GrFN `LITERAL` or `ASSIGN` `LambdaNodes` for function arguments and function return values.
+
+### `LambdaExpressionPass`
+Two main purposes:
+1. Populate `expr_str` attribute of all `AnnCast` nodes.
+2. Combine node `expr_str`'s to generate lambda expressions for each `LambdaNode`including interfaces, assignments, conditions, and decisions
 
