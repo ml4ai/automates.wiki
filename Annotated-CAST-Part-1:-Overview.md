@@ -242,9 +242,11 @@ To illustrate, continuing with the previous `if` example, the scopes and variabl
 
 The `AnnCastName` nodes for `x` will be annotated with the correct versions during this pass. 
 
-Recall that the id_collapse pass determines the unique `id` of each variable. Assume that `y` has `id` 1 and `x` has `id` 2. A portion of the annotated CAST tree for the code above is shown here:
+To illustrate this, recall that the id_collapse pass determines the unique `id` of each variable. Assume that `y` has `id` 1 and `x` has `id` 2. A portion of the annotated CAST tree for the code above is shown here:
 
 <img width="1189" alt="ex_annCAST" src="https://user-images.githubusercontent.com/34658942/161163326-3cd9e96d-9bfb-4242-b65e-b37060411531.png">
+
+Note that each `AnnCastName` node is annotated with its variable name, scope, version and id.
 
 ### Highest variable version within a container
 
