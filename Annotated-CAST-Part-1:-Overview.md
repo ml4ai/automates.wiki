@@ -148,6 +148,32 @@ For example, in an `if` statement, a variable can occur in the if expression, th
 ```
 We perform a similar refinement of scopes for loops.
 
+For this pass, the visitor methods take arguments for the current scope and also the base function scope that the variable occurs in. This is necessary in order to correctly propagate information about variable usage through the scopes. For example, consider the function in the code snippet below:
+
+```c
+int g = 100;
+int func(int x){
+   int y = 10*x;
+   int z = 0;
+   if (x > 20)        // x has scope module.func.if0.if-expr
+   {
+           
+       x = x + y;     // x has scope module.func.if0.if-body 
+                      // y has scope module.func.if0.if-body 
+       if (y > 100)
+          g = y + 1;  //g has scope module.func.if0.if-body.if0.if-body
+       else:
+          z = x + 1;  //z has scope module.func.if0.if-body.if0.else-body        
+   }
+   else
+   ...
+```
+
+When the variable `g` or `z` is visited, we need to propagate this information back to the scope of the enclosing if scope and the enclosing base function scope. For local variables, we can stop propagation at the base function level. However, for globals, we need to propagate that information to the enclosing scope. (TODO: First introduce the containers and the data that it maintained for them.)
+
+
+In order to determine if a variable is accessed or modified, during the traversal we keep track of whether the current node is on the RHS or LHS of an assignment. The traversal also 
+
 ## variable_version_pass.py
 
 The version of a variable is dependent on its container scope and the number of assignments made to that variable within that scope and its specific lexical point of reference. This pass performs three tasks: 
