@@ -315,14 +315,14 @@ For ease of discussion, we loosely refer to all of these as interfaces. The `Ann
         self.decision_out = {}
 ```
 
-These attributes store dictionaries mapping variable `id`'s to `fullids`. For the if example above, the top interface is populated as shown below:
-  - `top_interface_in`  is `{2: x.2.2.module.main_id0, 1: y.1.2.module.main_id0} 
-  - `top_interface_out` is `{2: x.2.0.module.main_id0.if0, 1: y.1.0.module.main_id0.if0 }
+As the comment indicates, the attributes store dictionaries mapping variable `id`'s to `fullids`. For the if example above, the top interface is populated as shown below:
+  - `top_interface_in`  is `{2: x.2.2.module.main_id0, 1: y.1.2.module.main_id0}` 
+  - `top_interface_out` is `{2: x.2.0.module.main_id0.if0, 1: y.1.0.module.main_id0.if0 }`
 
 
 
 ### GrFN variables
-The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. In the IF container shown above, the variables nodes are all the circles (or ovals) outlined in red. This pass creates some of the GrFN variable nodes.
+The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. During this pass, we begin to create some of the nodes of the GrFN, specifically a subset of the variable nodes.
 
 A GrFN variable is represented by the `VariableNode` class, which is defined in networks.py. It consists of the following components:
   - `VariableIdentifier`: a GrFN identifier
@@ -331,6 +331,8 @@ A GrFN variable is represented by the `VariableNode` class, which is defined in 
     - `var_name`: `str`
     - `index`: `int` (which is the version attribute in `AnnCastName` nodes)
     - `metadata`: `List[TypedMetadata]` 
+
+(TODO: explain making the GrFNs for arguments/calls and the modified variables.)
 
 ## grfn_var_creation_pass.py
 
