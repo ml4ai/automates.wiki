@@ -212,10 +212,14 @@ As the nodes are visited, any new containers are added to the following two dict
 
 ## variable_version_pass.py
 
-The version of a variable is dependent on its container scope and the number of assignments made to that variable within that scope. This pass performs three tasks: 
+The version of a variable is dependent on its container scope and the number of assignments made to that variable within that scope. The variable versioning is critical to linking the GrFN variables in later passes.
+
+This pass performs the following tasks: 
   - determines the version of each variable reference and stores that version in its respective `AnnCastName` node
   - stores the highest versions of the variables seen in each container scope
   - starts to populate the inputs and outputs of container interfaces
+  - creates GrFN variables for modified variables
+  - creates GrFN variables for the arguments and parameters of function calls and the return value of a function (if present)
 
 ### Variable versions
 
@@ -279,7 +283,7 @@ In this case, we can see from the annotated CAST that the current highest versio
 
 The outputs of the top IF interface will propagate to the if conditional expression, the if body, and the else body. 
 
-For a decision node of an IF container, the inputs will be the highest versions of each variable along the each possible execution path. The outputs will be version 1 of those variables, with the scope of the IF container. For example, for the decision node in the IF container example above, the inputs are the two possible versions of `x` of the execution paths:
+For a decision node of an IF container, the inputs will be the highest versions of each variable along the each possible execution path. For example, for the decision node in the IF container example above, the inputs are the two possible versions of `x` of the execution paths:
 
   - `inputs: x.2.2.module.main.if0.if-body, x.2.1.module.main.if0.else-body `
 
@@ -292,9 +296,9 @@ The annotated cast node for the IF container is populated with the `fullids` of 
 <img width="1035" alt="ex_AnnCAST-interfaces" src="https://user-images.githubusercontent.com/34658942/161175408-e0d7f1b4-fe7a-4ee2-bb34-903e780ab97a.png">
 
 ### GrFN variables
-The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. In the IF container shown above, the variables nodes are all the circles (or ovals) outlined in red. This pass begins creating some of the GrFN variable nodes
+The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. In the IF container shown above, the variables nodes are all the circles (or ovals) outlined in red. This pass creates some of the GrFN variable nodes.
 
-A GrFN variable is represented by the `VariableNode` class, which is defined in networks.py. It consists of the following:
+A GrFN variable is represented by the `VariableNode` class, which is defined in networks.py. It consists of the following components:
   - `VariableIdentifier`: a GrFN identifier
     - `namespace`: `str`
     - `scope`: `str`
@@ -310,19 +314,16 @@ Specifically, this pass will
   - create GrFN variables nodes for all remaining variables
   - create the GrFN variables for the conditionals
   - record which GrFN variables are used at container interfaces, container decision nodes, and container conditional nodes
-  - alias variables across container scopes
+  - alias the GrFB variables across container scopes
 
 The remaining GrFN nodes for the interfaces, decisions, and conditions will be created in later passes.
 
-A GrFN variable is called a `VariableNode` and consists of the following:
-  - `VariableIdentifier`:
-    - `namespace`: `str`
-    - `scope`: `str`
-    - `var_name`: `str`
-    - `index`: `int` (which is the version attribute in `AnnCastName` nodes)
-    - `metadata`: `List[TypedMetadata]` (for now just an empty list)
   
 (Note: In Loop and Conditional containers, we will need to store the same GrFN `VariableNodes` at different `AnnCastName` nodes.  For example, the version 0 of a variable in the If scope should be used for version 0 of ifbody and elsebody scope. We also want to start on what `VariableNode`s will be on each side of an interface or decision node, and  create the conditional `VariableNode`s.)
+
+TODO: Move this to the correct place. For the if example above, the annotated CAST with the fully populated IF interface is shown here:
+
+<img width="1035" alt="ex_AnnCAST-interfaces" src="https://user-images.githubusercontent.com/34658942/161175408-e0d7f1b4-fe7a-4ee2-bb34-903e780ab97a.png">
 
 
 ## lambda_expression_pass.py
