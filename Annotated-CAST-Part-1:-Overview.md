@@ -276,7 +276,7 @@ In order to represent the GrFN data flow, we must connect the versions of variab
 
 For the top interface of the IF container the inputs will be the current highest version of the variables in the enclosing scope. By convention, the versions of the variables coming out of the interface will be version 0 in the current `if0` scope. For the decision, the versions of the variables coming out will be version 1 in the current `if0` scope.
 
-To illustrate this, we will use the if expression example above. We can see from the annotated CAST that the current highest versions of `x` and `y` coming in to the if are `x.2.2.module.main_id0` and `y` is `y.1.2.module.main_id0` respectively. The IF top interface will have the following input and output variables:
+To illustrate this, we will use the if expression example above. We can see from the annotated CAST that the current highest versions of `x` and `y` coming in to the if from the enclosing scope are `x.2.2.module.main_id0` and `y.1.2.module.main_id0` respectively. The IF top interface will have the following input and output variables:
 
   - inputs:  `x.2.2.module.main_id0`, `y.1.2.module.main_id0`
   - outputs: `x.2.0.module.main_id0.if0`, `y.1.0.module.main_id0.if0`
