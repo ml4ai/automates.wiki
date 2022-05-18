@@ -152,7 +152,7 @@ For example, in an `if` statement, a variable can occur in the if expression, th
 We perform a similar refinement of scopes for loops.
 
 ### Modified and accessed variables
-This pass determines the variables that are accessed, modified, or used by each container. For each container type, the corresponding AnnCastNode has attributes to store this information as well as the scope information for the container itself. Those attributes are shown below:
+This pass determines the variables that are accessed, modified, or used by each container. For each container type, the corresponding `AnnCastNode` has attributes to store this information as well as the scope information for the container itself. Those attributes are shown below:
 
 ```python
 
@@ -189,9 +189,9 @@ int func(int x){
    ...
 ```
 
-It is not known that variable `g` is modified until we visit that node. At that point, the scope for `g` is `module.func.if0.if-body.if0.if-body`. We will update the modified variables attribute of the inner IF container, however we also need to propagate this information back to the enclosing IF container and the enclosing base FUNCTION-DEF container. The variable `z` will be added to the modified variables attributes of those containers. For local variables, we can stop propagation at the base function level. However, since `z` is global, we need to propagate that information to the containers of all enclosing scopes, in this case, the container for the module. 
+It is not known that variable `g` is modified until we visit that node. At that point, the scope for `g` is `module.func.if0.if-body.if0.if-body`. We will update the modified variables attribute of the inner IF container, however we also need to propagate this information back to the enclosing IF container and the enclosing base FUNCTION-DEF container. The variable `z` will be added to the `modified_vars` attributes of those containers. For local variables, we can stop propagation at the base function level. However, since `z` is global, we need to propagate that information to the containers of all enclosing scopes, in this case, the container for the module. 
 
-In order to determine if a variable is accessed or modified, during the traversal we keep track of whether the current node is on the RHS or LHS of an assignment. In the example above, in the inner `if`, variables `y` and `x` are on the RHS only and consequently will be added to the accessed variables attribute of the container. Variables `g` and `z` are on the RHS and will be added to the modified variables attribute of the inner IF container. 
+In order to determine if a variable is accessed or modified, during the traversal we keep track of whether the current node is on the RHS or LHS of an assignment. In the example above, in the inner `if`, variables `y` and `x` are on the RHS only and consequently will be added to the `accessed_before_mod` attribute of the container. Variables `g` and `z` are on the RHS and will be added to the `modified_vars` attribute of the inner IF container. 
 
 ### A note on implementation details
 For ease of access, this pass records the modified, accessed before modified, and used variables for each container in a separate data structure called `ContainerData`. The class definition is shown below:
@@ -208,11 +208,11 @@ class ContainerData:
         self.used_vars = {}
 
 ```
-As the nodes are visited, any new containers are added to 1) a dictionary that maps container scope strings to `ContainerData`, and 2) a dictionary that maps container scope strings to container nodes. After visiting all nodes and collecting the variable usage information for all containers, the information in the dictionaries is written to the attributes of the container nodes.
+As the nodes are visited, any new containers are added to the following two dictionaries: 1) a dictionary that maps container scope strings to `ContainerData`, and 2) a dictionary that maps container scope strings to container nodes. After visiting all nodes and collecting the variable usage information for all containers, the information in the dictionaries is written to the attributes of the container nodes.
 
 ## variable_version_pass.py
 
-The version of a variable is dependent on its container scope and the number of assignments made to that variable within that scope and its specific lexical point of reference. This pass performs three tasks: 
+The version of a variable is dependent on its container scope and the number of assignments made to that variable within that scope. This pass performs three tasks: 
   - determines the version of each variable reference and stores that version in its respective `AnnCastName` node
   - stores the highest versions of the variables seen in each container scope
   - starts to populate the inputs and outputs of container interfaces
