@@ -94,10 +94,13 @@ The Annotated CAST node classes are defined in [`automates/program_analysis/CAST
       - grfn_assignment: GrfnAssignment
 
     AnnCastAttribute:
+      # No new fields added
       
     AnnCastBinaryOp:
-      
+      # No new fields added     
+ 
     AnnCastBoolean:
+      # No new fields added 
 
     AnnCastCall: 
     **TODO:** update if any removed
@@ -147,8 +150,10 @@ The Annotated CAST node classes are defined in [`automates/program_analysis/CAST
       - grfn_con_src_ref: GrfnContainerSrcRef
  
     AnnCastDict:
-
+      # No new fields added
+ 
     AnnCastExpr:
+      # No new fields added
 
     AnnCastFunctionDef: 
       # for bot_interface_in
@@ -241,7 +246,10 @@ The Annotated CAST node classes are defined in [`automates/program_analysis/CAST
       - grfn_con_src_ref: GrfnContainerSrcRef
 
     AnnCastModelBreak:
+      # No new fields added
+
     AnnCastModelContinue:  
+      # No new fields added
       
     AnnCastModelIf:
       # Container scope
@@ -289,7 +297,6 @@ The Annotated CAST node classes are defined in [`automates/program_analysis/CAST
       # metadata attributes
       - grfn_con_src_ref: GrfnContainerSrcRef
      
-
     AnnCastModelReturn:
       # Cache the FunctionDef node this return statement lies in
       - owning_func_def: Optional[AnnCastFunctionDef] 
@@ -316,15 +323,40 @@ The Annotated CAST node classes are defined in [`automates/program_analysis/CAST
       - self.grfn_id: grfn_var_id
 
     AnnCastNumber:
+      # No new fields added
        
     AnnCastSet:
+      # No new fields added
+
     AnnCastString:
+      # No new fields added
+
     AnnCastSubscript:
-    AnnCastTuple:
+      # No new fields added
+
+    AnnCastTuple: 
+      # No new fields added
+
     AnnCastUnaryOp:
+      # No new fields added
+
     AnnCastVar: 
+      # No new fields added
 
 
+What follows next is an implementation of the equiv and to_dict methods on an Annotated CAST node. Here is what they look like for the AnnCastModelIf class.
 
+    def to_dict(self):
+        result = super().to_dict()
+        result["expr"] = self.expr.to_dict()
+        result["body"] = [node.to_dict() for node in self.body]
+        result["orelse"] = [node.to_dict() for node in self.orelse]
+        result["con_scope"] = self.con_scope
+        result["base_func_scopestr"] = self.base_func_scopestr
+        # FUTURE: add attributes to enhance test coverage
+        return result
 
-
+    def equiv(self, other):
+        if not isinstance(other, AnnCastModelIf):
+            return False
+        return self.to_dict() == other.to_dict()
