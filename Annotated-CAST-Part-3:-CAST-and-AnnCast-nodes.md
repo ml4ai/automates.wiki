@@ -87,7 +87,9 @@ All of the above nodes `X` are converted to Annotated Cast nodes with names `Ann
 # Annotated CAST nodes
 For every CAST node `NodeName` there is an associated annotated CAST node called `AnnCastNodeName`, with the exception of `AnnCastNode`.  `AnnCastNode` is the annotated CAST analog of `AstNode`.  Each annotated CAST node has the same attributes as its associated CAST node, excluding the Swagger generated internal attributes.  Many annotated CAST nodes have additional attributes which are populated during the various annotated CAST passes.  Below, we list the attributes we have added to annotated CAST nodes.
 
-The Annotated CAST node classes are defined in [`automates/program_analysis/CAST2GrFN/visitors/annotated_cast.py`]FIX:(https://github.com/ml4ai/automates/blob/jobagy/annotated-cast/automates/program_analysis/CAST2GrFN/visitors/annotated_cast.py)
+In addition to the extra attributes added for individual Annotated CAST (AnnCast) nodes, each AnnCast node has an `equiv` and a `to_dict` method. `to_dict` is used to convert any AnnCast node into a dictionary and is implemented differently depending on which AnnCast node it is. These dictionaries are then used as part of the `equiv` method. The `equiv` method checks whether two AnnCast nodes are equivalent by comparing their respective dictionaries. The `equiv` method is particularly important when it comes to testing as it's used to double-check generated AnnCast against an expected AnnCast set. An example implementation of both `to_dict` and `equiv` is shown after the list of attributes added below. 
+
+The Annotated CAST node classes are defined in [`automates/program_analysis/CAST2GrFN/visitors/annotated_cast.py`](https://github.com/ml4ai/automates/blob/master/automates/program_analysis/CAST2GrFN/ann_cast/annotated_cast.py)
 
     
     AnnCastAssignment:
@@ -123,12 +125,12 @@ The Annotated CAST node classes are defined in [`automates/program_analysis/CAST
       - bot_interface_lambda: str
 
       # maps Name id to fullid
-      - globals_accessed_before_mod: Dict[var_id,fullid]
-      - used_globals:                Dict[var_id,fullid]
+      - globals_accessed_before_mod: Dict[var_id, fullid]
+      - used_globals:                Dict[var_id, fullid]
 
       # maps Name id to fullid
-      - in_ret_val:  Dict[var_id,fullid]
-      - out_ret_val: Dict[var_id,fullid]
+      - in_ret_val:  Dict[var_id, fullid]
+      - out_ret_val: Dict[var_id, fullid]
 
       # Determines if this is a GrFN 2.2 call
       # The associated FunctionDef is copied to make a GrFN 2.2 container
@@ -139,8 +141,8 @@ The Annotated CAST node classes are defined in [`automates/program_analysis/CAST
       - func_def_copy: typing.Optional[AnnCastFunctionDef]  
 
       # Maps argument index to created argument fullid
-      - arg_index_to_fullid:   Dict[,]
-      - param_index_to_fullid: Dict[,]
+      - arg_index_to_fullid:   Dict[int, fullid]
+      - param_index_to_fullid: Dict[int, fullid]
 
       # Maps positional index to GrfnAssignment
       # GrfnAssignment stores ASSIGN/LITERAL node, its inputs, and its outputs
@@ -164,7 +166,7 @@ The Annotated CAST node classes are defined in [`automates/program_analysis/CAST
       - in_ret_val: Dict[var_id, fullid]
       - out_ret_val: Dict[var_id, fullid]
    
-      - modified_vars: Dict[var_id, var_name]   # TODO: var_id = Ints?? var_name = strings?
+      - modified_vars: Dict[var_id, var_name]
       - vars_accessed_before_mod: Dict[var_id, var_name]
       - used_vars: Dict[var_id, var_id]
 
