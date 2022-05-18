@@ -291,12 +291,20 @@ The annotated cast node for the IF container is populated with the `fullids` of 
 
 <img width="1035" alt="ex_AnnCAST-interfaces" src="https://user-images.githubusercontent.com/34658942/161175408-e0d7f1b4-fe7a-4ee2-bb34-903e780ab97a.png">
 
+### GrFN variables
+The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. In the IF container shown above, the variables nodes are all the circles (or ovals) outlined in red. This pass begins creating some of the GrFN variable nodes
 
-
+A GrFN variable is represented by the `VariableNode` class, which is defined in networks.py. It consists of the following:
+  - `VariableIdentifier`: a GrFN identifier
+    - `namespace`: `str`
+    - `scope`: `str`
+    - `var_name`: `str`
+    - `index`: `int` (which is the version attribute in `AnnCastName` nodes)
+    - `metadata`: `List[TypedMetadata]` 
 
 ## grfn_var_creation_pass.py
 
-The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. In this pass, we will complete the creation of all of the nodes that represent GrFN variables. In the IF container shown above, the variables nodes are all the circles (or ovals) outlined in red.
+In this pass, we will complete the creation of all of the nodes that represent GrFN variables. 
 
 Specifically, this pass will
   - create GrFN variables nodes for all remaining variables
