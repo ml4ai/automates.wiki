@@ -293,6 +293,7 @@ For the outputs of the decision, per the convention, the versions will always be
 
 
 In addition, the outputs of the top IF interface will propagate to the if conditional expression, the if body, and the else body. 
+(TODO: explain top_interface_vars  and the bot_interface_vars, i.e., the top_interface_vars are the used_vars of the container and the bot_interface_vars are the modified_vars.)
 
 ### Interfaces
 
