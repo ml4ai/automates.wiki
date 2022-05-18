@@ -287,7 +287,7 @@ For a decision node of an IF container, the inputs will be the highest versions 
 
   - `inputs: x.2.2.module.main.if0.if-body, x.2.1.module.main.if0.else-body `
 
-For the outcome of the decision, the convention is that it will always be version 1, and will have the scope of the IF container. 
+For the outputs of the decision, per the convention, the versions will always be version 1 and will have the scope of the IF container. In this case, there is a single output shown below:
 
   - `output: x.2.1.module.main.if0`
 
@@ -322,7 +322,7 @@ As the comment indicates, the attributes store dictionaries mapping variable `id
 
 
 ### GrFN variables
-The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. During this pass, we begin to create some of the nodes of the GrFN, specifically a subset of the variable nodes.
+The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. During this pass, we begin to create some of the nodes of the GrFN, specifically, a subset of the variable nodes.
 
 A GrFN variable is represented by the `VariableNode` class, which is defined in networks.py. It consists of the following components:
   - `VariableIdentifier`: a GrFN identifier
