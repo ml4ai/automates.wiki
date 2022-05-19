@@ -151,7 +151,7 @@ For example, in an `if` statement, a variable can occur in the if expression, th
 ```
 We perform a similar refinement of scopes for loops.
 
-### Modified and accessed variables
+### Modified, accessed and used variables
 This pass determines the variables that are accessed, modified, or used by each container. For each container type, the corresponding `AnnCastNode` has attributes to store this information as well as the scope information for the container itself. Those attributes are shown below:
 
 ```python
