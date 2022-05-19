@@ -214,13 +214,13 @@ As the nodes are visited, any new containers are added to the following two dict
 In the GrFN, nodes for containers have source reference information, which consists of the beginning and ending line numbers of the container and the source file it is contained in. To collect this information, each visit method returns either `None` or a `GrfnContainerSrcRef` with data copied from the node's `source_refs` attribute. For nodes that recursively visit sub-nodes, the `GrfnContainerSrcRef` returned by recursive visits are combined.
 
 The `GrfnContainerSrcRef` class definition is shown below:
-
+```python
 @dataclass
 class GrfnContainerSrcRef:
     line_begin: typing.Optional[int]
     line_end: typing.Optional[int]
     source_file_name: typing.Optional[str]
-
+```
 In this pass, the `GrfnContainerSrcRef` data is stored in an attribute of the container and is used a later when creating metadata for the container.
 
 ## variable_version_pass.py
