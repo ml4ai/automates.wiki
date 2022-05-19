@@ -117,7 +117,7 @@ Once all the nodes have been visited, the dictionary of cached calling scopes to
 
 ## container_scope_pass.py
 
-This pass traverses the annotated CAST to determine scoping information for all variables and containers. In addition, for each container, it keeps track of which variables are modified or accessed within the container and stores that in the container attributes accordingly.
+This pass traverses the annotated CAST to determine scoping information for all variables and containers. In addition, for each container, it keeps track of which variables are modified or accessed within the container and stores that in the container attributes accordingly. It also creates source reference information for all of the containers.
 
 ### Scoping
 As mentioned, we distinguish each instance of a variable reference with its `fullid`, which consists of the variable name and its numerical id, version, and scope. The scoping information created for FUNCTION-DEF containers follows the scoping rules of the source language. For example, all functions in C are contained in the top-level namespace which we call `module`. The scopes for `x` and `y` in the snippet below are shown in the comments:
@@ -209,6 +209,19 @@ class ContainerData:
 
 ```
 As the nodes are visited, any new containers are added to the following two dictionaries: 1) a dictionary that maps container scope strings to `ContainerData`, and 2) a dictionary that maps container scope strings to container nodes. After visiting all nodes and collecting the variable usage information for all containers, the information in the dictionaries is written to the attributes of the container nodes.
+
+### Source reference information
+In the GrFN, nodes for containers have source reference information, which consists of the beginning and ending line numbers of the container and the source file it is contained in. To collect this information, each visit method returns either `None` or a `GrfnContainerSrcRef` with data copied from the node's `source_refs` attribute. For nodes that recursively visit sub-nodes, the `GrfnContainerSrcRef` returned by recursive visits are combined.
+
+The `GrfnContainerSrcRef` class definition is shown below:
+
+@dataclass
+class GrfnContainerSrcRef:
+    line_begin: typing.Optional[int]
+    line_end: typing.Optional[int]
+    source_file_name: typing.Optional[str]
+
+In this pass, the `GrfnContainerSrcRef` data is stored in an attribute of the container and is used a later when creating metadata for the container.
 
 ## variable_version_pass.py
 
