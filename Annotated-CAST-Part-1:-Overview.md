@@ -348,7 +348,7 @@ Specifically, this pass will
 The remaining GrFN nodes for the interfaces, decisions, and conditions will be created in later passes.
 
   
-(Note: In Loop and Conditional containers, we will need to store the same GrFN `VariableNodes` at different `AnnCastName` nodes.  For example, the version 0 of a variable in the If scope should be used for version 0 of ifbody and elsebody scope. We also want to start on what `VariableNode`s will be on each side of an interface or decision node, and  create the conditional `VariableNode`s.)
+(Note: In Loop and Conditional containers, we will need to store the same GrFN `VariableNodes` at different `AnnCastName` nodes.  For example, the version 0 of a variable in the If scope should be used for version 0 of ifbody and elsebody scope. We also store the GrFN `VariableNode`s that are oneach side of an interface or decision node, and  create the conditional `VariableNode`s.)
 
 TODO: Move this to the correct place. The annotated cast node for the IF container is populated with the `fullids` of all incoming and outgoing variables for each of its primitive `boxes` by the end of this pass. The annotated CAST with the fully populated IF interface is shown here:
 
