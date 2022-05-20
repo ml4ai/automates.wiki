@@ -367,6 +367,12 @@ TODO: Move this to the correct place. The annotated cast node for the IF contain
 
 <img width="1035" alt="ex_AnnCAST-interfaces" src="https://user-images.githubusercontent.com/34658942/161175408-e0d7f1b4-fe7a-4ee2-bb34-903e780ab97a.png">
 
+## grfn_assignment_pass.py
+This pass does the following:
+  - creates GrFN nodes for the literal assignments that appear in the code
+  - creates GrFN nodes for the assignment of arguments to parameters
+  - creates a GrFN node for the return value of a function
+
 
 ## lambda_expression_pass.py
 This pass creates the lambda expressions that are used to represent computations in the source code and also those lambda expressions that are required to implement the control flow paths of execution.
