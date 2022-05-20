@@ -372,6 +372,12 @@ TODO: Move this to the correct place. The annotated cast node for the IF contain
 This pass creates the lambda expressions that are used to represent computations in the source code and also those lambda expressions that are required to implement the control flow paths of execution.
 
 ## to_grfn_pass.py
-This pass uses the GrFN variables created previously to create a NetworkX graph. All of the GrFN variables are added as nodes to a NetworkX directed graph. The annotated CAST is then traversed in order to create the additional nodes needed for containers (i.e., interfaces, decisions, and conditions) and for assignments. The information stored at each annotated CAST node of a container or assignment is used to add the necessary edges to the directed graph. 
+This pass uses the GrFN variables created previously to create a NetworkX graph. All of the GrFN variables are added as nodes to a NetworkX directed graph. The annotated CAST is then traversed in order to create the additional nodes needed for containers (i.e., interfaces, decisions, and conditions) and for assignments. The information stored at each annotated CAST node of a container or assignment is used to add the necessary edges to the directed graph. Specifically, this pass
+
+  - creates a NetworkX directed grapp
+  - adds all GrFN `VariableNodes` to the graph
+  - creates `LambdaNode`'s for each interface, decision, and condition
+  - creates `HyperEdges` between GrFN `VariableNode`'s and `LambdaNode`s
+  - creates subgraphs for each container, adding nodes to the appropriate subgraph
 
 
