@@ -281,6 +281,30 @@ To maintain this information, the `AnnCastModelIf` node for the IF container has
 ```
 Other containers have analogous attributes to maintain the highest versions of the variables used in the container.
 
+### Interfaces
+
+The GrFN node types that have input and output variables as described above are the following:
+  - interface
+  - loop top interface
+  - condition
+  - decision
+
+For ease of discussion, we loosely refer to all of these as interfaces. The `AnnCast` nodes of the container types each have attributes to store the variables of their respective interfaces. For example, the `AnnCastModelIf` node has the following additional attributes:
+```python
+        # dicts mapping a variable id to its fullid
+        self.top_interface_in = {}
+        self.top_interface_out = {}
+        self.bot_interface_in = {}
+        self.bot_interface_out = {}
+        self.condition_in = {}
+        self.condition_out = {}
+        self.decision_in = {}
+        self.decision_out = {}
+```
+
+As the comment indicates, the attributes store dictionaries mapping variable `id`'s to `fullids`. 
+
+
 ### Variable version conventions
 A container consists of a grouping of `primitive nodes` and, possibly, nested containers. For example, the container for the if statement above is shown here:
 
@@ -305,8 +329,13 @@ For the outputs of the decision, per the convention, the versions will always be
 
   - `output: x.2.1.module.main.if0`
 
+As mentioned, the interfaces are dictionaries mapping variable `id`s to `fullid`s. After visiting the if, the `top_interface_in` and `top_interface_out` for the `IF` container will be populated as follows:
+
+  - `top_interface_in`  is `{2: x.2.2.module.main_id0, 1: y.1.2.module.main_id0}` 
+  - `top_interface_out` is `{2: x.2.0.module.main_id0.if0, 1: y.1.0.module.main_id0.if0 }`
 
 In addition, the outputs of the top IF interface will propagate to the if conditional expression, the if body, and the else body. 
+
 
 ### Interfaces
 
@@ -338,7 +367,7 @@ As the comment indicates, the attributes store dictionaries mapping variable `id
 ### GrFN variables
 The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. During this pass, we begin to create some of the nodes of the GrFN, specifically, a subset of the variable nodes.
 
-A GrFN variable is represented by the `VariableNode` class, which is defined in networks.py. It consists of the following components:
+A GrFN variable is represented by the `VariableNode` class, which is defined in `networks.py`. It consists of the following components:
   - `VariableIdentifier`: a GrFN identifier
     - `namespace`: `str`
     - `scope`: `str`
@@ -347,6 +376,17 @@ A GrFN variable is represented by the `VariableNode` class, which is defined in 
     - `metadata`: `List[TypedMetadata]` 
 
 (TODO: explain making the GrFNs for arguments/calls and the modified variables.)
+For FunctionDef containers, we create an initial version for each argument and each formal parameter. These variables are linked through the top interface of the FuctionDef container. The top interface variables are the initial versions of the arguments and the bottom interface variables are the formal parameters.
+
+      Creates initial version for each argument and each formal parameter
+        Links these argument and parameters through the `top_interface_in` and `top_interface_out`
+        # populate FunctionDef nodes's top interface with arguments
+        # The pattern for the top interface is as follows:
+        # For each argument, we create a GrFN variable using the arguments index
+        # E.g. Arg0, Arg1, ...
+        # top interface inputs: Arg0, Arg1,...
+        # top interface outputs: NamedParam0, NamedParam1, ...
+
 
 ## grfn_var_creation_pass.py
 
