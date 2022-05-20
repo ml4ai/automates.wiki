@@ -233,6 +233,7 @@ This pass performs the following tasks:
   - starts to populate the inputs and outputs of container interfaces
   - creates GrFN variables for modified variables
   - creates GrFN variables for the arguments and parameters of function calls and the return value of a function (if present)
+  - collects and stores source reference information for containers
 
 ### Variable versions
 
@@ -306,7 +307,6 @@ For the outputs of the decision, per the convention, the versions will always be
 
 
 In addition, the outputs of the top IF interface will propagate to the if conditional expression, the if body, and the else body. 
-(TODO: explain top_interface_vars  and the bot_interface_vars, i.e., the top_interface_vars are the used_vars of the container and the bot_interface_vars are the modified_vars.)
 
 ### Interfaces
 
