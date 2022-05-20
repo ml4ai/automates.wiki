@@ -13,7 +13,9 @@ python ~/Desktop/automates/automates/scripts/program_analysis/run_gcc_to_grfn.py
     /Users/username/Desktop/automates/automates/automates/program_analysis/gcc_plugin/plugin/ast_dump.so -Cg -i example.c
 
 ```
-Note that the full pathname of the `plugin` must be provided. For GrFN 2.3, leave off the `--grfn_2_2` flag:
+Note that the full pathname of the `plugin` must be provided. 
+
+For GrFN 2.3, leave off the `--grfn_2_2` flag:
 ```python
 python ~/Desktop/automates/automates/scripts/program_analysis/run_gcc_to_grfn.py  -p 
     /Users/username/Desktop/automates/automates/automates/program_analysis/gcc_plugin/plugin/ast_dump.so -Cg -i example.c
