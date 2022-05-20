@@ -6,7 +6,7 @@ The scripts to run the pipeline or portions of the pipeline are in the following
 
 ### C source to GrFN
 
-To run the entire pipeline and generate the GrFN json and pdf files from a C source file, use the script `run_gcc_to_grfn.py`. This script has an optional flag that determines whether GrFN 2.2 will be generated. Below is an example of its use for GrFN 2.2:
+To run the entire pipeline and generate the GrFN json and pdf files from a C source file, use the script `run_gcc_to_grfn.py`. This script has an optional flag that is used when generating GrFN 2.2. Below is an example of its use for GrFN 2.2:
 
 ```python
 python ~/Desktop/automates/automates/scripts/program_analysis/run_gcc_to_grfn.py --grfn_2_2 -p 
