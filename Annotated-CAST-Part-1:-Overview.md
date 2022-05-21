@@ -313,10 +313,10 @@ As the comment indicates, the attributes store dictionaries mapping variable `id
 
 To connect the variables of the inputs and outputs of interfaces, we use the following conventions:
   - for the top interface 
-         the inputs will be the current highest version of the variables in the enclosing scope
+         the inputs will be the current highest version of the variables in the enclosing scope and 
          the outputs will be version 0 in the current scope of the container
   - for a decision
-         the inputs will be the highest versions of the variables along the possible execution paths 
+         the inputs will be the highest versions of the variables along the possible execution paths and 
          the outputs will be version 1 of the container scope
 
 To illustrate this, we will use the if expression example above. We can see from the annotated CAST that the current highest versions of `x` and `y` coming in to the if from the enclosing scope are `x.2.2.module.main_id0` and `y.1.2.module.main_id0` respectively. The IF container top interface will have the following input and output variables:
