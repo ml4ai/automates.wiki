@@ -324,8 +324,6 @@ To illustrate this, we will use the if expression example above. We can see from
   - inputs:  `x.2.2.module.main_id0`, `y.1.2.module.main_id0`
   - outputs: `x.2.0.module.main_id0.if0`, `y.1.0.module.main_id0.if0`
 
-The outputs of the top IF interface will propagate to the if conditional expression, the if body, and the else body. 
-
 For the decision node of the If container, the inputs will be the highest versions of the `x` from the if body and else body paths execution paths:
 
   - `inputs: x.2.2.module.main.if0.if-body, x.2.1.module.main.if0.else-body `
@@ -341,6 +339,17 @@ As mentioned, the interfaces are dictionaries mapping variable `id`s to `fullid`
 
 In addition, the outputs of the top IF interface will propagate to the if conditional expression, the if body, and the else body. 
 
+For FunctionDef containers, we create an initial version for each argument and each formal parameter. These variables are linked through the top interface of the FunctionDef container. The top interface variables are the initial versions of the arguments and the bottom interface variables are the formal parameters.
+
+      Creates initial version for each argument and each formal parameter
+        Links these argument and parameters through the `top_interface_in` and `top_interface_out`
+        # populate FunctionDef nodes's top interface with arguments
+        # The pattern for the top interface is as follows:
+        # For each argument, we create a GrFN variable using the arguments index
+        # E.g. Arg0, Arg1, ...
+        # top interface inputs: Arg0, Arg1,...
+        # top interface outputs: NamedParam0, NamedParam1, ...
+
 ### GrFN variables
 The GrFN is a data flow representation of the original source file. As such, the GrFN is a collection of nodes with directed edges representing the data flow. During this pass, we begin to create some of the nodes of the GrFN, specifically, a subset of the variable nodes.
 
@@ -353,16 +362,6 @@ A GrFN variable is represented by the `VariableNode` class, which is defined in 
     - `metadata`: `List[TypedMetadata]` 
 
 (TODO: explain making the GrFNs for arguments/calls and the modified variables.)
-For FunctionDef containers, we create an initial version for each argument and each formal parameter. These variables are linked through the top interface of the FuctionDef container. The top interface variables are the initial versions of the arguments and the bottom interface variables are the formal parameters.
-
-      Creates initial version for each argument and each formal parameter
-        Links these argument and parameters through the `top_interface_in` and `top_interface_out`
-        # populate FunctionDef nodes's top interface with arguments
-        # The pattern for the top interface is as follows:
-        # For each argument, we create a GrFN variable using the arguments index
-        # E.g. Arg0, Arg1, ...
-        # top interface inputs: Arg0, Arg1,...
-        # top interface outputs: NamedParam0, NamedParam1, ...
 
 
 ## grfn_var_creation_pass.py
