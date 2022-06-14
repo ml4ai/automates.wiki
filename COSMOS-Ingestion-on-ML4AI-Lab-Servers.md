@@ -17,6 +17,10 @@ The following is a list of required software (paired with setup guides) that wil
 8. Restart the Docker daemon
 9. Verify that the installed GPUs are reachable in docker using the following command:
 
+```bash
+sudo docker run --rm --gpus all nvidia/cuda:11.0.3-base-ubuntu20.04 nvidia-smi
+```
+
 ## Ingestion pipeline setup
 - Ensure your user account is in the `ai` and `docker` user groups
 - Clone the [Cosmos repository](https://github.com/UW-COSMOS/Cosmos) to a location in your home directory (for this working example we will use `/home/my_username/Cosmos` to refer to that location)
