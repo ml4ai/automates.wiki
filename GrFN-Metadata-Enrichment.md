@@ -2,9 +2,10 @@
 GrFN metadata enrichment is the process of taking results from text reading and combining the extracted information into the relevant parts of a GrFN. This results in the different components of a GrFN (containers, variables, etc.) having metadata fields of different types associated to them. Every metadata object will have a field under  `"provenance" -> "method"` that indicates where the metadata came from. In this process, it will be filled in as `“TEXT_READING”`.
 
 The core code for metadata enrichment of a GrFN is located in a few files: 
+(NOTE: Currently the file `text_reading_linker.py` is only available under the branch `grfn-links-fixes-fixed`)
 * `automates/model_assembly/linking.py`
 * `automates/model_assembly/interfaces.py`
-* `automates/model_assembly/text_reading_linker.py`  # currently under branch `grfn-links-fixes-fixed`
+* `automates/model_assembly/text_reading_linker.py`
 * `automates/model_assembly/metadata.py`
 
 ## How it works
