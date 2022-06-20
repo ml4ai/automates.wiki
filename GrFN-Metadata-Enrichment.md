@@ -4,7 +4,7 @@ GrFN metadata enrichment is the process of taking results from text reading and 
 The core code for metadata enrichment of a GrFN is located in a few files: 
 * `automates/model_assembly/linking.py`
 * `automates/model_assembly/interfaces.py`
-* `automates/model_assembly/text_reading_linker.py`
+* `automates/model_assembly/text_reading_linker.py`  # currently under branch `grfn-links-fixes-fixed`
 * `automates/model_assembly/metadata.py`
 
 ## How it works
