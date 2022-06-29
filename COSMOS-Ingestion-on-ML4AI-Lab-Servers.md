@@ -35,9 +35,9 @@ sudo docker run --rm --gpus all nvidia/cuda:11.0.3-base-ubuntu20.04 nvidia-smi
     - This is necessary for COSMOS to read/write data in these dirs (execution access (x) is also needed for some reason)
 - Create the file `.env` within the COSMOS deployment directory (which in our working example would be: `/home/my_username/Cosmos/deployment/`) with the content that follows. NOTE: you will need to replace the `<absolute_path_to_COSMOS_data>` for INPUT_DIR, TMP_DIR, and OUTPUT_DIR with the appropriate absolute path, which in our working example here is `/home/my_username/COSMOS-data`.
 ```
-BASE_IMAGE=uwcosmos/cosmos-base-cu111:latest
-DETECT_IMAGE=uwcosmos/cosmos-ingestion-cu111:latest
-WORKER_IMAGE=uwcosmos/cosmos-ingestion-cu111:latest
+BASE_IMAGE=uwcosmos/cosmos-base-cu11:latest
+DETECT_IMAGE=uwcosmos/cosmos-ingestion-cu11:latest
+WORKER_IMAGE=uwcosmos/cosmos-ingestion-cu11:latest
 RETRIEVAL_IMAGE=uwcosmos/cosmos-retrieval:latest
 EXTRACTION_IMAGE=ankurgos/cosmos-extraction:latest
 VISUALIZER_IMAGE=uwcosmos/visualizer_kb:latest
@@ -52,9 +52,9 @@ NUM_PROCESSES=$WORKER_PROCS
 WORKER_PROCS=4
 DETECT_PROCS=1
 
-# Default to GPU
-DEVICE=cuda
-RERANKING_DEVICE=cuda
+# Default to GPU.  On Kraken: use either :0 or :1 to choose specific GPU
+DEVICE=cuda:1
+RERANKING_DEVICE=cuda:1
 
 # Uncomment to use CPUs
 #DEVICE=cpu
