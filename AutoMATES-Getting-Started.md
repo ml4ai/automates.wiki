@@ -43,6 +43,7 @@ At the root level of the repository there are several relevant directories:
 
 * `automates` - Contains the core AutoMATES library code. There are distinctions within the subdirectories here that are outlined below.
 * `scripts` - This directory has subdirectories that mirror the subdirectories of automates. They all contain scripts which make development, testing, and demoing easier. These are separate from automates as they are not tested by the CI/CD pipeline and testing framework.
+* `notebooks` - Similar to `scripts`, except containing jupyter notebooks.
 * `tests` - This has subdirectories that mirror automates. Each one of these subdirectories contains python test files that use the purest framework. There is one extra directory under `tests` called `data` that contains any relevant data files (typically json files) needed to test our code. 
 
 The relevant directories under automates are:
