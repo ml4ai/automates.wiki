@@ -16,8 +16,8 @@ The first step to running code from the AutoMATES project is setting up your vir
 
 1. Have python virtual environment installed. 
 2. Change directory into the root of your clone of the automates repository. 
-3. Run something along the lines of  `python3 -m venv ~/.venvs/pdfalign` and replace `~/.venv/pdfalign` with your preferred venv location.
-4. Run `source ~/.ve.nv/pdfalign/activate` (replace the path with the path you used)
+3. Run something along the lines of  `python3 -m venv ~/.venvs/automates` and replace `~/.venv/automates` with your preferred venv location.
+4. Run `source ~/.venv/automates/activate` (replace the path with the path you used)
 5. Install Graphviz as described below
 6. Install required dependencies by running `pip install -e .` in the root directory of the repo
 
